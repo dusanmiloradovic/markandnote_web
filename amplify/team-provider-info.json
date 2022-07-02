@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-tagitweb-dev-202710-authRole",
+      "UnauthRoleArn": "arn:aws:iam::204191505584:role/amplify-tagitweb-dev-202710-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::204191505584:role/amplify-tagitweb-dev-202710-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-tagitweb-dev-202710-deployment",
+      "UnauthRoleName": "amplify-tagitweb-dev-202710-unauthRole",
+      "StackName": "amplify-tagitweb-dev-202710",
+      "StackId": "arn:aws:cloudformation:us-east-1:204191505584:stack/amplify-tagitweb-dev-202710/d4e130d0-fa23-11ec-a925-1286e6a3c6a7",
+      "AmplifyAppId": "dtujapm7o35jf"
+    },
+    "categories": {
+      "auth": {
+        "tagitwebfb80094f": {}
+      }
+    }
+  }
+}

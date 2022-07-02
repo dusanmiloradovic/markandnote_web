@@ -1,26 +1,45 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+import "./App.css";
+import { Amplify } from "aws-amplify";
 
-function App() {
+import { withAuthenticator } from "@aws-amplify/ui-react";
+import "@aws-amplify/ui-react/styles.css";
+import awsExports from "./aws-exports";
+import { AuthenticatorProps } from "@aws-amplify/ui-react/dist/types/components/Authenticator/Authenticator";
+
+const updatedAwsExports = {
+  ...awsExports,
+  redirectSignIn: "localhost:3000",
+  redirectSignOut: "localhost:3000",
+};
+Amplify.configure(updatedAwsExports);
+
+type AmplifyProps = {
+  isPassedToWithAuthenticator?: any;
+  signOut?: any;
+  user?: any;
+};
+
+function App(props?: AmplifyProps) {
+  if (!props) return <div />;
+  const { isPassedToWithAuthenticator, signOut, user } = props!;
+  if (!isPassedToWithAuthenticator) {
+    console.log(`isPassedToWithAuthenticator was not provided`);
+  }
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <>
+      <h1>Hello {user.username}</h1>
+      <button onClick={signOut}>Sign out</button>
+    </>
   );
 }
 
-export default App;
+export default withAuthenticator<AmplifyProps>(App);
+
+export async function getStaticProps() {
+  return {
+    props: {
+      isPassedToWithAuthenticator: true,
+    },
+  };
+}
