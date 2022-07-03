@@ -33,10 +33,16 @@ function App(props?: AmplifyProps) {
       name?: string;
     } = userSession.getIdToken().decodePayload();
 
-    setUserInfo({
+    const _userInfo: UserInfo = {
       name: idTokenPayload.name,
       jwt: userSession.getAccessToken().getJwtToken(),
+    };
+    setUserInfo(_userInfo);
+
+    const customEvent = new CustomEvent<UserInfo>("cognitoUserInfo", {
+      detail: _userInfo,
     });
+    window.dispatchEvent(customEvent);
   };
 
   const { isPassedToWithAuthenticator, signOut, user } = props!;
