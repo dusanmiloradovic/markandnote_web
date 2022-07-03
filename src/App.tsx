@@ -6,7 +6,6 @@ import { useEffect, useState } from "react";
 import { withAuthenticator } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
 import awsExports from "./aws-exports";
-import { AuthenticatorProps } from "@aws-amplify/ui-react/dist/types/components/Authenticator/Authenticator";
 
 const updatedAwsExports = {
   ...awsExports,
@@ -21,16 +20,28 @@ type AmplifyProps = {
   user?: any;
 };
 
+type UserInfo = {
+  name?: string;
+  jwt: string;
+};
+
 function App(props?: AmplifyProps) {
-  let [jwt, setJwt] = useState<string | null>(null);
-  const setUathJwt = async () => {
+  let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
+  const getUserInfo = async () => {
     const userSession: CognitoUserSession = await Auth.currentSession();
-    setJwt(userSession.getAccessToken().getJwtToken());
+    let idTokenPayload: {
+      name?: string;
+    } = userSession.getIdToken().decodePayload();
+
+    setUserInfo({
+      name: idTokenPayload.name,
+      jwt: userSession.getAccessToken().getJwtToken(),
+    });
   };
 
   const { isPassedToWithAuthenticator, signOut, user } = props!;
   useEffect(() => {
-    setUathJwt();
+    getUserInfo();
   }, [user]);
   if (!props) return <div />;
   if (!isPassedToWithAuthenticator) {
@@ -39,8 +50,8 @@ function App(props?: AmplifyProps) {
 
   return (
     <>
-      <h1>Hello {user.username}</h1>
-      <h2>{jwt}</h2>
+      <h1>Hello {userInfo?.name}</h1>
+      <h2>{userInfo?.jwt}</h2>
       <button onClick={signOut}>Sign out</button>
     </>
   );
