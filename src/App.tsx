@@ -1,5 +1,7 @@
 import "./App.css";
-import { Amplify } from "aws-amplify";
+import { Amplify, Auth } from "aws-amplify";
+import { CognitoUserSession } from "amazon-cognito-identity-js";
+import { useEffect, useState } from "react";
 
 import { withAuthenticator } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
@@ -20,8 +22,17 @@ type AmplifyProps = {
 };
 
 function App(props?: AmplifyProps) {
-  if (!props) return <div />;
+  let [jwt, setJwt] = useState<string | null>(null);
+  const setUathJwt = async () => {
+    const userSession: CognitoUserSession = await Auth.currentSession();
+    setJwt(userSession.getAccessToken().getJwtToken());
+  };
+
   const { isPassedToWithAuthenticator, signOut, user } = props!;
+  useEffect(() => {
+    setUathJwt();
+  }, [user]);
+  if (!props) return <div />;
   if (!isPassedToWithAuthenticator) {
     console.log(`isPassedToWithAuthenticator was not provided`);
   }
@@ -29,6 +40,7 @@ function App(props?: AmplifyProps) {
   return (
     <>
       <h1>Hello {user.username}</h1>
+      <h2>{jwt}</h2>
       <button onClick={signOut}>Sign out</button>
     </>
   );
