@@ -39,10 +39,6 @@ function App(props?: AmplifyProps) {
     };
     setUserInfo(_userInfo);
     localStorage.setItem("congniteUserInfo", JSON.stringify(_userInfo));
-    const customEvent = new CustomEvent<UserInfo>("cognitoUserInfo", {
-      detail: _userInfo,
-    });
-    window.dispatchEvent(customEvent);
   };
 
   const { isPassedToWithAuthenticator, signOut, user } = props!;
@@ -72,15 +68,11 @@ export async function getStaticProps() {
     },
   };
 }
-function sendCognitoLogOff() {
-  window.dispatchEvent(new Event("cognitoLogout"));
-}
 
 Hub.listen("auth", (data) => {
   switch (data.payload.event) {
     case "signOut":
       localStorage.removeItem("cognitoUserInfo");
-      sendCognitoLogOff();
       break;
     case "oAuthSignOut":
       localStorage.removeItem("cognitoUserInfo");
@@ -88,7 +80,6 @@ Hub.listen("auth", (data) => {
       break;
     case "signIn_failure":
       localStorage.removeItem("cognitoUserInfo");
-      sendCognitoLogOff();
       break;
   }
 });
