@@ -63,6 +63,14 @@ function App(props?: AmplifyProps) {
   );
 }
 
+declare global {
+  interface Window {
+    secret: string;
+  }
+}
+
+window.secret = "secret is with me";
+
 export default withAuthenticator<AmplifyProps>(App);
 
 export async function getStaticProps() {
