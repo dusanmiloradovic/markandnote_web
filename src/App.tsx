@@ -1,5 +1,5 @@
 import "./App.css";
-import { Amplify, Auth } from "aws-amplify";
+import { Amplify, Auth, Hub } from "aws-amplify";
 import { CognitoUserSession } from "amazon-cognito-identity-js";
 import { useEffect, useState } from "react";
 
@@ -38,11 +38,7 @@ function App(props?: AmplifyProps) {
       jwt: userSession.getAccessToken().getJwtToken(),
     };
     setUserInfo(_userInfo);
-
-    const customEvent = new CustomEvent<UserInfo>("cognitoUserInfo", {
-      detail: _userInfo,
-    });
-    window.dispatchEvent(customEvent);
+    localStorage.setItem("congniteUserInfo", JSON.stringify(_userInfo));
   };
 
   const { isPassedToWithAuthenticator, signOut, user } = props!;
@@ -80,3 +76,18 @@ export async function getStaticProps() {
     },
   };
 }
+
+Hub.listen("auth", (data) => {
+  switch (data.payload.event) {
+    case "signOut":
+      localStorage.removeItem("cognitoUserInfo");
+      break;
+    case "oAuthSignOut":
+      localStorage.removeItem("cognitoUserInfo");
+      alert("sign out");
+      break;
+    case "signIn_failure":
+      localStorage.removeItem("cognitoUserInfo");
+      break;
+  }
+});
