@@ -65,8 +65,6 @@ declare global {
   }
 }
 
-window.secret = "secret is with me";
-
 export default withAuthenticator<AmplifyProps>(App);
 
 export async function getStaticProps() {
@@ -84,7 +82,6 @@ Hub.listen("auth", (data) => {
       break;
     case "oAuthSignOut":
       localStorage.removeItem("cognitoUserInfo");
-      alert("sign out");
       break;
     case "signIn_failure":
       localStorage.removeItem("cognitoUserInfo");
