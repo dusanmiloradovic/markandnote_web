@@ -38,7 +38,7 @@ function App(props?: AmplifyProps) {
       jwt: userSession.getAccessToken().getJwtToken(),
     };
     setUserInfo(_userInfo);
-    localStorage.setItem("congniteUserInfo", JSON.stringify(_userInfo));
+    localStorage.setItem("cognitoUserInfo", JSON.stringify(_userInfo));
   };
 
   const { isPassedToWithAuthenticator, signOut, user } = props!;
