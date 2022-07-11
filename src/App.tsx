@@ -23,6 +23,7 @@ type AmplifyProps = {
 type UserInfo = {
   name?: string;
   jwt: string;
+  sub: string;
 };
 
 function App(props?: AmplifyProps) {
@@ -31,10 +32,13 @@ function App(props?: AmplifyProps) {
     const userSession: CognitoUserSession = await Auth.currentSession();
     let idTokenPayload: {
       name?: string;
+      sub?: string;
     } = userSession.getIdToken().decodePayload();
 
+    console.log(userSession.getIdToken().decodePayload());
     const _userInfo: UserInfo = {
       name: idTokenPayload.name,
+      sub: idTokenPayload.sub ?? "invalidsub",
       jwt: userSession.getAccessToken().getJwtToken(),
     };
     setUserInfo(_userInfo);
