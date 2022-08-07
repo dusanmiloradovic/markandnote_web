@@ -82,6 +82,7 @@ export async function getStaticProps() {
 Hub.listen("auth", (data) => {
   switch (data.payload.event) {
     case "signOut":
+      console.log("removing congitoUserInfo");
       localStorage.removeItem("cognitoUserInfo");
       break;
     case "oAuthSignOut":
