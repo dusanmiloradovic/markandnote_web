@@ -1,11 +1,14 @@
 import "./App.css";
-import { Amplify, Auth, Hub } from "aws-amplify";
-import { CognitoUserSession } from "amazon-cognito-identity-js";
-import { useEffect, useState } from "react";
+import {Amplify, Auth, Hub} from "aws-amplify";
+import {CognitoUserSession} from "amazon-cognito-identity-js";
+import {useEffect, useState} from "react";
 
-import { withAuthenticator } from "@aws-amplify/ui-react";
+import {withAuthenticator} from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
 import awsExports from "./aws-exports";
+import ThreadDisplay from "./app/components/ThreadDisplay";
+
+const docbookmarkExtensionId = "gdapoalmkloljfchbcfakocnffcpongf";//what happend for multiple browsers
 
 const updatedAwsExports = {
   ...awsExports,
@@ -26,6 +29,26 @@ type UserInfo = {
   sub: string;
 };
 
+// TODO check if the extension is installed in chrome
+// also check what happens if the user browser is edge
+
+function sendLoginInfoToExtenison(userInfo: UserInfo) {
+  try {
+    chrome.runtime.sendMessage(docbookmarkExtensionId, {message: "login", userInfo});
+  } catch (error) {
+    console.log("error when sending the login information to the extension");
+    console.log(error);
+  }
+}
+
+function sendLogoffToExtension() {
+  try {
+    chrome.runtime.sendMessage(docbookmarkExtensionId, {message: "logoff"});
+  } catch (error) {
+    console.log("error when sending the logof information to the extension");
+  }
+}
+
 function App(props?: AmplifyProps) {
   let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const getUserInfo = async () => {
@@ -43,13 +66,14 @@ function App(props?: AmplifyProps) {
     };
     setUserInfo(_userInfo);
     localStorage.setItem("cognitoUserInfo", JSON.stringify(_userInfo));
+    sendLoginInfoToExtenison(_userInfo);
   };
 
-  const { isPassedToWithAuthenticator, signOut, user } = props!;
+  const {isPassedToWithAuthenticator, signOut, user} = props!;
   useEffect(() => {
     getUserInfo();
   }, [user]);
-  if (!props) return <div />;
+  if (!props) return <div/>;
   if (!isPassedToWithAuthenticator) {
     console.log(`isPassedToWithAuthenticator was not provided`);
   }
@@ -59,6 +83,7 @@ function App(props?: AmplifyProps) {
       <h1>Hello {userInfo?.name}</h1>
       <h2>{userInfo?.jwt}</h2>
       <button onClick={signOut}>Sign out</button>
+      <ThreadDisplay/>
     </>
   );
 }
@@ -84,9 +109,11 @@ Hub.listen("auth", (data) => {
     case "signOut":
       console.log("removing congitoUserInfo");
       localStorage.removeItem("cognitoUserInfo");
+      sendLogoffToExtension();
       break;
     case "oAuthSignOut":
       localStorage.removeItem("cognitoUserInfo");
+      sendLogoffToExtension();
       break;
     case "signIn_failure":
       localStorage.removeItem("cognitoUserInfo");
