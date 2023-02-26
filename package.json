@@ -5,6 +5,7 @@
   "dependencies": {
     "@aws-amplify/ui-react": "^3.0.3",
     "@reduxjs/toolkit": "^1.9.2",
+    "@shoelace-style/shoelace": "^2.0.0",
     "@testing-library/jest-dom": "^5.16.4",
     "@testing-library/react": "^13.3.0",
     "@testing-library/user-event": "^13.5.0",
@@ -47,5 +48,5 @@
   "devDependencies": {
     "@types/chrome": "^0.0.200"
   },
-  "proxy": "https://49lrqmkokc.execute-api.us-east-1.amazonaws.com"
+  "proxy": "https://hbte0mu35f.execute-api.us-east-1.amazonaws.com/"
 }

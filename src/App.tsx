@@ -1,14 +1,20 @@
 import "./App.css";
-import {Amplify, Auth, Hub} from "aws-amplify";
-import {CognitoUserSession} from "amazon-cognito-identity-js";
-import {useEffect, useState} from "react";
+import "@shoelace-style/shoelace/dist/themes/light.css";
+import { setBasePath } from "@shoelace-style/shoelace/dist/utilities/base-path";
 
-import {withAuthenticator} from "@aws-amplify/ui-react";
+import { Amplify, Auth, Hub } from "aws-amplify";
+import { CognitoUserSession } from "amazon-cognito-identity-js";
+import { useEffect, useState } from "react";
+
+import { withAuthenticator } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
 import awsExports from "./aws-exports";
-import ThreadDisplay from "./app/components/ThreadDisplay";
+import AppHolder from "./app/components/AppHolder";
 
-const docbookmarkExtensionId = "gdapoalmkloljfchbcfakocnffcpongf";//what happend for multiple browsers
+setBasePath(
+  "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/"
+);
+const docbookmarkExtensionId = "gdapoalmkloljfchbcfakocnffcpongf"; //what happend for multiple browsers
 
 const updatedAwsExports = {
   ...awsExports,
@@ -34,7 +40,10 @@ type UserInfo = {
 
 function sendLoginInfoToExtenison(userInfo: UserInfo) {
   try {
-    chrome.runtime.sendMessage(docbookmarkExtensionId, {message: "login", userInfo});
+    chrome.runtime.sendMessage(docbookmarkExtensionId, {
+      message: "login",
+      userInfo,
+    });
   } catch (error) {
     console.log("error when sending the login information to the extension");
     console.log(error);
@@ -43,7 +52,7 @@ function sendLoginInfoToExtenison(userInfo: UserInfo) {
 
 function sendLogoffToExtension() {
   try {
-    chrome.runtime.sendMessage(docbookmarkExtensionId, {message: "logoff"});
+    chrome.runtime.sendMessage(docbookmarkExtensionId, { message: "logoff" });
   } catch (error) {
     console.log("error when sending the logof information to the extension");
   }
@@ -69,23 +78,16 @@ function App(props?: AmplifyProps) {
     sendLoginInfoToExtenison(_userInfo);
   };
 
-  const {isPassedToWithAuthenticator, signOut, user} = props!;
+  const { isPassedToWithAuthenticator, signOut, user } = props!;
   useEffect(() => {
     getUserInfo();
   }, [user]);
-  if (!props) return <div/>;
+  if (!props) return <div />;
   if (!isPassedToWithAuthenticator) {
     console.log(`isPassedToWithAuthenticator was not provided`);
   }
 
-  return (
-    <>
-      <h1>Hello {userInfo?.name}</h1>
-      <h2>{userInfo?.jwt}</h2>
-      <button onClick={signOut}>Sign out</button>
-      <ThreadDisplay/>
-    </>
-  );
+  return <AppHolder />;
 }
 
 declare global {

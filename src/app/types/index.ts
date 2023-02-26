@@ -7,4 +7,6 @@ export interface ThreadInfo {
   owner: string;
   ownerName: string;
   threadId: string;
+  pageTitle: string;
+  thumbnailKey?: string;
 }
