@@ -76,7 +76,7 @@ export default () => {
   }
 
   return (
-    <div>
+    <div className="areagridcontent">
       {threads.map((t) => {
         return <ThreadDisplay {...t} />;
         // return (
