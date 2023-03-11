@@ -1,6 +1,12 @@
 import ThreadDisplay from "./ThreadDisplay";
+import { RootState } from "../store";
+import { useSelector } from "react-redux";
+import { Comments } from "./Comments";
 
 export default function AppHolder() {
+  const currentThread = useSelector(
+    (state: RootState) => state.threadInfo.currentThread
+  );
   return (
     <div className="root">
       <header className="header">
@@ -15,7 +21,9 @@ export default function AppHolder() {
         <ThreadDisplay />
       </div>
       <div className="righto">
-        <div className="comment-content"></div>
+        <div className="comment-content">
+          {currentThread && <Comments {...currentThread} />}
+        </div>
       </div>
       <nav className="nav">
         <div>Recent</div>

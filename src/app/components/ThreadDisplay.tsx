@@ -1,29 +1,17 @@
 import { useGetAllAccessibleThreadsQuery } from "../apis/threads";
+
 import {
   SlButton,
   SlCard,
   SlRating,
 } from "@shoelace-style/shoelace/dist/react";
 import { ThreadInfo } from "../types";
+import ThreadDisplayActions from "./ThreadDisplayActions";
+import { useState } from "react";
 
 const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
 
 function ThreadDisplay(threadInfo: ThreadInfo) {
-  const css = `
-  .card-overview {
-    max-width: 300px;
-  }
-
-  .card-overview small {
-    color: var(--sl-color-neutral-500);
-  }
-
-  .card-overview [slot="footer"] {
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center;
-  }
-`;
   return (
     <>
       <SlCard className="card-overview">
@@ -41,18 +29,13 @@ function ThreadDisplay(threadInfo: ThreadInfo) {
         {threadInfo.description}
         <br />
         {threadInfo.pageTitle}
-        <small>
-          {threadInfo.siteurl} {threadInfo.started}
+        <small className="thread-start">
+          {new Date(threadInfo.started).toLocaleDateString()}
         </small>
         <div slot="footer">
-          <SlButton variant="primary" pill>
-            More Info
-          </SlButton>
-          <SlRating></SlRating>
+          <ThreadDisplayActions threadInfo={threadInfo} />
         </div>
       </SlCard>
-
-      <style>{css}</style>
     </>
   );
 }
@@ -65,6 +48,7 @@ export default () => {
     isError,
     error,
   } = useGetAllAccessibleThreadsQuery();
+
   if (isLoading) {
     return <div>Loading</div>;
   }
@@ -79,13 +63,6 @@ export default () => {
     <div className="areagridcontent">
       {threads.map((t) => {
         return <ThreadDisplay {...t} />;
-        // return (
-        //   <div>
-        //     <div>{t.siteurl}</div>
-        //     <div>{t.threadName}</div>
-        //     <div>{t.description}</div>
-        //   </div>
-        // );
       })}
     </div>
   );
