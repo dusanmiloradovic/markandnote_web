@@ -32,24 +32,32 @@ export function Comments(threadInfo: ThreadInfo) {
     error,
   } = useGetCommentsQuery(threadInfo.threadId);
   console.log(comments);
-  if (isLoading) {
-    return <CommentsSkeleton />;
-  }
   return (
     <div className={"visibleComments"}>
-      <div onClick={() => dispatch(removeCurrentThread())}>
+      <div
+        className="closeButton"
+        onClick={() => dispatch(removeCurrentThread())}
+      >
         <SlIcon name={"x-lg"} />
       </div>
-      {threadInfo.description}
-      {comments?.map((c: Comment) => {
-        return (
-          <div>
-            <div>{c.highlighted}</div>
-            <div>{c.comment}</div>
-            <div>{c.displayname}</div>
-          </div>
-        );
-      })}
+      {isLoading ? (
+        <div className={"inner-visible-comments"}>
+          <CommentsSkeleton />
+        </div>
+      ) : (
+        <div className={"inner-visible-comments"}>
+          {threadInfo.description}
+          {comments?.map((c: Comment) => {
+            return (
+              <div>
+                <div>{c.highligthedRange?.selection}</div>
+                <div>{c.comment}</div>
+                <div>{c.displayname}</div>
+              </div>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }

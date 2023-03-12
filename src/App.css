@@ -93,7 +93,11 @@
 .visibleComments{
   background:white;
   z-index: 9999;
-  margin:2rem;
+  margin:0.5rem;
+}
+
+.inner-visible-comments{
+  margin:1.5rem;
 }
 
 .comments-skeleton-paragraphs sl-skeleton {
@@ -112,6 +116,14 @@
   width: 50%;
 }
 
+.closeButton{
+  cursor:pointer;
+  color:var(--sl-color-primary-600);
+}
+
+.closeButton:hover{
+  color:var(--sl-color-primary-500);
+}
 
 @media (max-width:400px){
   .nav{
