@@ -33,8 +33,9 @@
   grid-row: 2;
   z-index:1;
 }
-.rigtho.selected{
+.righto.selected{
   z-index:9;
+  background: white;
 }
 .area {
   grid-column: 2 /6 ;
@@ -88,6 +89,29 @@
   flex-direction: row;
   justify-content: space-around;
 }
+
+.visibleComments{
+  background:white;
+  z-index: 9999;
+  margin:2rem;
+}
+
+.comments-skeleton-paragraphs sl-skeleton {
+  margin-bottom: 1rem;
+}
+
+.comments-skeleton-paragraphs sl-skeleton:nth-child(2) {
+  width: 95%;
+}
+
+.comments-skeleton-paragraphs sl-skeleton:nth-child(4) {
+  width: 90%;
+}
+
+.comments-skeleton-paragraphs sl-skeleton:last-child {
+  width: 50%;
+}
+
 
 @media (max-width:400px){
   .nav{

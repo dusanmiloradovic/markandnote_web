@@ -20,10 +20,8 @@ export default function AppHolder() {
       <div className="area">
         <ThreadDisplay />
       </div>
-      <div className="righto">
-        <div className="comment-content">
-          {currentThread && <Comments {...currentThread} />}
-        </div>
+      <div className={currentThread ? "righto selected" : "righto"}>
+        {currentThread && <Comments {...currentThread} />}
       </div>
       <nav className="nav">
         <div>Recent</div>

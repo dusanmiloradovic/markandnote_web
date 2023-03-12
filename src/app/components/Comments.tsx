@@ -1,8 +1,29 @@
 import { ThreadInfo } from "../types";
 import { useGetCommentsQuery } from "../apis/threads";
 import { Comment } from "../types";
+import {
+  SlIcon,
+  SlSkeleton,
+  SlButton,
+} from "@shoelace-style/shoelace/dist/react";
+import { removeCurrentThread } from "../slices/threadInfo";
+import { useDispatch } from "react-redux";
+import React from "react";
+
+function CommentsSkeleton() {
+  return (
+    <div className="comments-skeleton-paragraphs">
+      <SlSkeleton effect={"sheen"} />
+      <SlSkeleton effect={"sheen"} />
+      <SlSkeleton effect={"sheen"} />
+      <SlSkeleton effect={"sheen"} />
+      <SlSkeleton effect={"sheen"} />
+    </div>
+  );
+}
 
 export function Comments(threadInfo: ThreadInfo) {
+  const dispatch = useDispatch();
   const {
     data: comments,
     isLoading,
@@ -10,8 +31,15 @@ export function Comments(threadInfo: ThreadInfo) {
     isError,
     error,
   } = useGetCommentsQuery(threadInfo.threadId);
+  console.log(comments);
+  if (isLoading) {
+    return <CommentsSkeleton />;
+  }
   return (
-    <div>
+    <div className={"visibleComments"}>
+      <div onClick={() => dispatch(removeCurrentThread())}>
+        <SlIcon name={"x-lg"} />
+      </div>
       {threadInfo.description}
       {comments?.map((c: Comment) => {
         return (
