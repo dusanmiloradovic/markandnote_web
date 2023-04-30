@@ -58,6 +58,17 @@ function sendLogoffToExtension() {
   }
 }
 
+async function verifyUser() {
+  // Instead of creating the Cognito callback in aws(very difficult), we call this after login to insert the user data if not already exist
+  const currentSession = await Auth.currentSession();
+  const accessToken = currentSession.getAccessToken()?.getJwtToken();
+  await fetch(`${process.env.REACT_APP_ROOT_API_URL}/verify-user`, {
+    credentials: "include",
+    method: "POST",
+    headers: new Headers({ authorization: `Bearer ${accessToken}` }),
+  });
+}
+
 function App(props?: AmplifyProps) {
   let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const getUserInfo = async () => {
@@ -74,6 +85,7 @@ function App(props?: AmplifyProps) {
       jwt: userSession.getAccessToken().getJwtToken(),
     };
     setUserInfo(_userInfo);
+    await verifyUser();
     localStorage.setItem("cognitoUserInfo", JSON.stringify(_userInfo));
     sendLoginInfoToExtenison(_userInfo);
   };
