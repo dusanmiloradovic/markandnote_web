@@ -3,7 +3,7 @@ import {
   SlTooltip,
   SlButton,
 } from "@shoelace-style/shoelace/dist/react";
-import { setCurrentThread } from "../slices/threadInfo";
+import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { ThreadInfo } from "../types";
 
@@ -30,7 +30,11 @@ export default function ThreadDisplayActions({
         </SlButton>
       </SlTooltip>
       <SlTooltip content={"Share discussion"}>
-        <SlButton variant={"text"} size={"large"}>
+        <SlButton
+          variant={"text"}
+          size={"large"}
+          onClick={() => dispatch(setThreadToShare(threadInfo))}
+        >
           <SlIcon name={SHARE} />
         </SlButton>
       </SlTooltip>

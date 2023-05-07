@@ -8,6 +8,7 @@ import {
 import { ThreadInfo } from "../types";
 import ThreadDisplayActions from "./ThreadDisplayActions";
 import { useState } from "react";
+import InviteDialog from "./InviteDialog";
 
 const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
 
@@ -60,10 +61,13 @@ export default () => {
   }
 
   return (
-    <div className="areagridcontent">
-      {threads.map((t) => {
-        return <ThreadDisplay {...t} />;
-      })}
-    </div>
+    <>
+      <div className="areagridcontent">
+        {threads.map((t) => {
+          return <ThreadDisplay {...t} />;
+        })}
+      </div>
+      <InviteDialog />
+    </>
   );
 };
