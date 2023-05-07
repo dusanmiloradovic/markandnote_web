@@ -1,10 +1,21 @@
-import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
-import { ThreadInfo, Comment } from "../types";
+import {
+  createApi,
+  fetchBaseQuery,
+  TagDescription,
+} from "@reduxjs/toolkit/query/react";
+import {
+  ThreadInfo,
+  Comment,
+  ThreadWithInvite,
+  Invite,
+  AcceptInvite,
+} from "../types";
 import { Auth } from "aws-amplify";
 
 const rootApiURL = process.env.REACT_APP_ROOT_API_URL;
 export const threadInfoApi = createApi({
   reducerPath: "threadInfoApi",
+  tagTypes: ["Threads", "Invites", "Invited", "Comments"],
   baseQuery: fetchBaseQuery({
     baseUrl: rootApiURL,
     credentials: "include",
@@ -21,12 +32,40 @@ export const threadInfoApi = createApi({
   endpoints: (builder) => ({
     getAllAccessibleThreads: builder.query<ThreadInfo[], void>({
       query: () => `get-threads`,
+      providesTags: (result, error, arg) => ["Threads"],
     }),
     getThreadsForUrl: builder.query<ThreadInfo[], string>({
       query: (url: string) => `get-threads/${url}`,
+      providesTags: (result, error, arg) => [{ type: "Threads", id: arg }],
     }),
     getComments: builder.query<Comment[], string>({
       query: (threadId: string) => `get-bookmark-data?threadId=${threadId}`,
+      providesTags: (result, error, arg) => [{ type: "Comments", id: arg }],
+    }),
+    getInvites: builder.query<ThreadInfo[], string>({
+      query: (temporaryUser?: string) =>
+        temporaryUser ? `get-invites?user=${temporaryUser}` : `get-invites`,
+      providesTags: ["Invites"],
+    }),
+    getInvited: builder.query<ThreadWithInvite[], void>({
+      query: () => `get-invited`,
+      providesTags: ["Invited"],
+    }),
+    inviteUser: builder.mutation<string, Invite>({
+      query: (invitation: Invite) => ({
+        url: "invite-user",
+        method: "POST",
+        body: invitation,
+      }),
+      invalidatesTags: ["Invited"],
+    }),
+    acceptOrRejectInvitation: builder.mutation<void, AcceptInvite>({
+      query: (acceptInvite: AcceptInvite) => ({
+        url: "accept-or-reject-thread-invitation",
+        method: "POST",
+        body: acceptInvite,
+      }),
+      invalidatesTags: ["Invites"],
     }),
   }),
 });
@@ -35,4 +74,8 @@ export const {
   useGetAllAccessibleThreadsQuery,
   useGetThreadsForUrlQuery,
   useGetCommentsQuery,
+  useGetInvitesQuery,
+  useGetInvitedQuery,
+  useInviteUserMutation,
+  useAcceptOrRejectInvitationMutation,
 } = threadInfoApi;
