@@ -5,14 +5,14 @@ import {
   SlCard,
   SlRating,
 } from "@shoelace-style/shoelace/dist/react";
-import { ThreadInfo } from "../types";
+import { ThreadInfo, ThreadInfoWithAccept, ThreadsDisplay } from "../types";
 import ThreadDisplayActions from "./ThreadDisplayActions";
 import { useState } from "react";
 import InviteDialog from "./InviteDialog";
 
 const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
 
-function ThreadDisplay(threadInfo: ThreadInfo) {
+function ThreadDisplay(threadInfo: ThreadInfoWithAccept) {
   return (
     <>
       <SlCard className="card-overview">
@@ -41,20 +41,18 @@ function ThreadDisplay(threadInfo: ThreadInfo) {
   );
 }
 
-export default () => {
-  const {
-    data: threads,
-    isLoading,
-    isSuccess,
-    isError,
-    error,
-  } = useGetAllAccessibleThreadsQuery();
-
+export default ({
+  threads,
+  isLoading,
+  isError,
+  error,
+  showAccept,
+}: ThreadsDisplay) => {
   if (isLoading) {
     return <div>Loading</div>;
   }
   if (isError) {
-    return <div>Error:{error.toString()}</div>;
+    return <div>Error:{error?.toString()}</div>;
   }
   if (!threads) {
     return null;
@@ -64,7 +62,7 @@ export default () => {
     <>
       <div className="areagridcontent">
         {threads.map((t) => {
-          return <ThreadDisplay {...t} />;
+          return <ThreadDisplay {...t} showAccept={showAccept} />;
         })}
       </div>
       <InviteDialog />

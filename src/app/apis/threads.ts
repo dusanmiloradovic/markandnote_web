@@ -42,8 +42,11 @@ export const threadInfoApi = createApi({
       providesTags: (result, error, arg) => [{ type: "Comments", id: arg }],
     }),
     getInvites: builder.query<ThreadInfo[], string>({
-      query: (temporaryUser?: string) =>
-        temporaryUser ? `get-invites?user=${temporaryUser}` : `get-invites`,
+      query: () => `get-invites`,
+      providesTags: ["Invites"],
+    }),
+    getInviteForATemporaryUser: builder.query<ThreadInfo[], string>({
+      query: (temporaryUser: string) => `get-invites?user=${temporaryUser}`,
       providesTags: ["Invites"],
     }),
     getInvited: builder.query<ThreadWithInvite[], void>({
@@ -74,6 +77,7 @@ export const {
   useGetThreadsForUrlQuery,
   useGetCommentsQuery,
   useGetInvitesQuery,
+  useGetInviteForATemporaryUserQuery,
   useGetInvitedQuery,
   useInviteUserMutation,
   useAcceptOrRejectInvitationMutation,

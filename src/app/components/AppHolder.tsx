@@ -2,6 +2,7 @@ import ThreadDisplay from "./ThreadDisplay";
 import { RootState } from "../store";
 import { useSelector } from "react-redux";
 import { Comments } from "./Comments";
+import { Outlet } from "react-router";
 
 export default function AppHolder() {
   const currentThread = useSelector(
@@ -18,7 +19,7 @@ export default function AppHolder() {
         <div className="profile">Account</div>
       </div>
       <div className="area">
-        <ThreadDisplay />
+        <Outlet />
       </div>
       <div className={currentThread ? "righto selected" : "righto"}>
         {currentThread && <Comments {...currentThread} />}

@@ -1,3 +1,6 @@
+import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
+import { SerializedError } from "@reduxjs/toolkit";
+
 type ISODateTime = string;
 
 export interface ThreadInfo {
@@ -11,6 +14,8 @@ export interface ThreadInfo {
   pageTitle: string;
   thumbnailKey?: string;
 }
+
+export type ThreadInfoWithAccept = ThreadInfo & { showAccept?: boolean };
 
 type CommentStatus =
   | "posted"
@@ -65,4 +70,13 @@ export interface AcceptInvite {
   threadId: string;
   invitedUser: string;
   accept: boolean;
+}
+
+export interface ThreadsDisplay {
+  threads: ThreadInfo[] | undefined;
+  isLoading: boolean;
+  isSuccess: boolean;
+  isError: boolean;
+  error: FetchBaseQueryError | SerializedError | undefined;
+  showAccept?: boolean;
 }
