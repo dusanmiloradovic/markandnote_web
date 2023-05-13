@@ -23,7 +23,6 @@ export const threadInfoApi = createApi({
       const currentSession = await Auth.currentSession();
       const accessToken = currentSession.getAccessToken()?.getJwtToken();
       if (accessToken) {
-        console.log(`Setting the access token to ${accessToken}`);
         headers.set("authorization", "Bearer " + accessToken);
       }
       return headers;

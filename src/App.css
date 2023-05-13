@@ -125,6 +125,10 @@
   color:var(--sl-color-primary-500);
 }
 
+.alertMessages{
+  margin-top: 2rem;
+}
+
 @media (max-width:400px){
   .nav{
     grid-column: 1/7;
