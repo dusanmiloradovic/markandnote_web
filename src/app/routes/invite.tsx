@@ -1,9 +1,6 @@
-import {
-  useGetAllAccessibleThreadsQuery,
-  useGetInviteForATemporaryUserQuery,
-  useGetInvitesQuery,
-} from "../apis/threads";
+import { useGetInviteForATemporaryUserQuery } from "../apis/threads";
 import { useParams } from "react-router";
+import ThreadDisplay from "../components/ThreadDisplay";
 
 export function Invite() {
   const { userId } = useParams();
@@ -19,4 +16,14 @@ export function Invite() {
   if (!userId) {
     return <div>Nothing here, move along</div>;
   }
+  return (
+    <ThreadDisplay
+      threads={threads}
+      isLoading={isLoading}
+      isSuccess={isSuccess}
+      isError={isError}
+      error={error}
+      showAccept={true}
+    />
+  );
 }

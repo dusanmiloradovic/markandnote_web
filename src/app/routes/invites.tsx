@@ -1,3 +1,22 @@
-export function Invites() {
-  return <div />;
+import { useGetAllInvitesQuery } from "../apis/threads";
+import ThreadDisplay from "../components/ThreadDisplay";
+
+export default function Invites() {
+  const {
+    data: threads,
+    isLoading,
+    isSuccess,
+    isError,
+    error,
+  } = useGetAllInvitesQuery();
+  return (
+    <ThreadDisplay
+      threads={threads}
+      isLoading={isLoading}
+      isSuccess={isSuccess}
+      isError={isError}
+      error={error}
+      showAccept={true}
+    />
+  );
 }

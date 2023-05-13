@@ -41,7 +41,7 @@ export const threadInfoApi = createApi({
       query: (threadId: string) => `get-bookmark-data?threadId=${threadId}`,
       providesTags: (result, error, arg) => [{ type: "Comments", id: arg }],
     }),
-    getInvites: builder.query<ThreadInfo[], string>({
+    getAllInvites: builder.query<ThreadInfo[], void>({
       query: () => `get-invites`,
       providesTags: ["Invites"],
     }),
@@ -76,7 +76,7 @@ export const {
   useGetAllAccessibleThreadsQuery,
   useGetThreadsForUrlQuery,
   useGetCommentsQuery,
-  useGetInvitesQuery,
+  useGetAllInvitesQuery,
   useGetInviteForATemporaryUserQuery,
   useGetInvitedQuery,
   useInviteUserMutation,

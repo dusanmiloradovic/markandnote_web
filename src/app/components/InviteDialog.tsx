@@ -25,7 +25,7 @@ export default function InviteDialog() {
 
   useEffect(() => {
     if (invitedUserId) {
-      const inviteUrl = `${process.env.REACT_APP_APPLICATION_ROOT}/invite/${threadToShare?.threadId}/${invitedUserId}`;
+      const inviteUrl = `${process.env.REACT_APP_APPLICATION_ROOT}/invite/${invitedUserId}`; //temporary use has access to only that thread , no need to specify it
       navigator.clipboard.writeText(inviteUrl).then((_) => {
         console.log("Invited user copied to clipboard, check");
         // closeDialog();
