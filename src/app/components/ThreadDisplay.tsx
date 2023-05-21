@@ -1,14 +1,8 @@
-import { useGetAllAccessibleThreadsQuery } from "../apis/threads";
-
-import {
-  SlButton,
-  SlCard,
-  SlRating,
-} from "@shoelace-style/shoelace/dist/react";
-import { ThreadInfo, ThreadInfoWithAccept, ThreadsDisplay } from "../types";
+import { SlAlert, SlCard, SlIcon } from "@shoelace-style/shoelace/dist/react";
+import { ThreadInfoWithAccept, ThreadsDisplay } from "../types";
 import ThreadDisplayActions from "./ThreadDisplayActions";
-import { useState } from "react";
 import InviteDialog from "./InviteDialog";
+import SkeletonThreads from "./SkeletonThreads";
 
 const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
 
@@ -33,6 +27,9 @@ function ThreadDisplay(threadInfo: ThreadInfoWithAccept) {
         <small className="thread-start">
           {new Date(threadInfo.started).toLocaleDateString()}
         </small>
+        {threadInfo.showAccept && (
+          <div className={"inviteText"}>{threadInfo.ownerName} invited you</div>
+        )}
         <div slot="footer">
           <ThreadDisplayActions threadInfo={threadInfo} />
         </div>
@@ -44,15 +41,11 @@ function ThreadDisplay(threadInfo: ThreadInfoWithAccept) {
 export default ({
   threads,
   isLoading,
-  isError,
-  error,
   showAccept,
+  invitedUser,
 }: ThreadsDisplay) => {
   if (isLoading) {
-    return <div>Loading</div>;
-  }
-  if (isError) {
-    return <div>Error:{error?.toString()}</div>;
+    return <SkeletonThreads />;
   }
   if (!threads) {
     return null;
@@ -62,7 +55,13 @@ export default ({
     <>
       <div className="areagridcontent">
         {threads.map((t) => {
-          return <ThreadDisplay {...t} showAccept={showAccept} />;
+          return (
+            <ThreadDisplay
+              {...t}
+              showAccept={showAccept}
+              invitedUser={invitedUser}
+            />
+          );
         })}
       </div>
       <InviteDialog />

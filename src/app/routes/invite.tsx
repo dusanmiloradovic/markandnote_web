@@ -1,6 +1,7 @@
 import { useGetInviteForATemporaryUserQuery } from "../apis/threads";
 import { useParams } from "react-router";
 import ThreadDisplay from "../components/ThreadDisplay";
+import { SlAlert, SlIcon } from "@shoelace-style/shoelace/dist/react";
 
 export function Invite() {
   const { userId } = useParams();
@@ -14,16 +15,27 @@ export function Invite() {
   } = useGetInviteForATemporaryUserQuery(_userId);
 
   if (!userId) {
-    return <div>Nothing here, move along</div>;
+    return null;
   }
   return (
-    <ThreadDisplay
-      threads={threads}
-      isLoading={isLoading}
-      isSuccess={isSuccess}
-      isError={isError}
-      error={error}
-      showAccept={true}
-    />
+    <>
+      <ThreadDisplay
+        threads={threads}
+        isLoading={isLoading}
+        isSuccess={isSuccess}
+        isError={isError}
+        error={error}
+        invitedUser={_userId}
+        showAccept={true}
+      />
+      {isError && (
+        <SlAlert variant="danger" open>
+          <SlIcon slot="icon" name="exclamation-octagon" />
+          <strong>Your account has been deleted</strong>
+          <br />
+          We're very sorry to see you go!
+        </SlAlert>
+      )}
+    </>
   );
 }

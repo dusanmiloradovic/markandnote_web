@@ -129,6 +129,11 @@
   margin-top: 2rem;
 }
 
+.inviteText{
+  margin-top: 1rem;
+  color:var(--sl-color-primary-400);
+}
+
 @media (max-width:400px){
   .nav{
     grid-column: 1/7;

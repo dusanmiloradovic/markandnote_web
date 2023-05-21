@@ -15,7 +15,10 @@ export interface ThreadInfo {
   thumbnailKey?: string;
 }
 
-export type ThreadInfoWithAccept = ThreadInfo & { showAccept?: boolean };
+export type ThreadInfoWithAccept = ThreadInfo & {
+  showAccept?: boolean;
+  invitedUser?: string;
+};
 
 type CommentStatus =
   | "posted"
@@ -68,7 +71,7 @@ export interface Invite {
 
 export interface AcceptInvite {
   threadId: string;
-  invitedUser: string;
+  invitedUser?: string; //invited user is the temporary user id we get when we create an invitation link
   accept: boolean;
 }
 
@@ -79,4 +82,5 @@ export interface ThreadsDisplay {
   isError: boolean;
   error: FetchBaseQueryError | SerializedError | undefined;
   showAccept?: boolean;
+  invitedUser?: string;
 }
