@@ -53,7 +53,11 @@ export default function InviteDialog() {
   }
 
   return (
-    <SlDialog open={!!threadToShare} label={"Share the discussion"}>
+    <SlDialog
+      open={!!threadToShare}
+      label={"Share the discussion"}
+      onSlHide={closeDialog}
+    >
       Copy the link or send an email
       {!invitedUserId && !error && (
         <>
@@ -85,7 +89,7 @@ export default function InviteDialog() {
         </SlAlert>
         <SlAlert variant={"danger"} open={!!error}>
           <SlIcon slot="icon" name="exclamation-octagon" />
-          <strong>{error?.toString()}</strong>
+          <strong>{"System error, please try later"}</strong>
         </SlAlert>
       </div>
     </SlDialog>
