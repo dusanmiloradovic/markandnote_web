@@ -5,13 +5,14 @@ import {
   SlSpinner,
 } from "@shoelace-style/shoelace/dist/react";
 import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { ThreadInfoWithAccept } from "../types";
 import {
   useAcceptOrRejectInvitationMutation,
   useInviteUserMutation,
 } from "../apis/threads";
 import { useEffect } from "react";
+import { RootState } from "../store";
 
 const DELETE = "trash";
 const VISIT = "box-arrow-up-right";
@@ -28,6 +29,9 @@ export default function ThreadDisplayActions({
 }) {
   const dispatch = useDispatch();
 
+  const currentUser = useSelector(
+    (state: RootState) => state.threadInfo.currentUserName
+  );
   const [
     acceptOrReject,
     { data: acceptOrRejectConfirmation, isLoading, isSuccess, error, reset },
@@ -101,15 +105,18 @@ export default function ThreadDisplayActions({
               <SlIcon name={COMMENTS} />
             </SlButton>
           </SlTooltip>
-          <SlTooltip content={"Share discussion"}>
-            <SlButton
-              variant={"text"}
-              size={"large"}
-              onClick={() => dispatch(setThreadToShare(threadInfo))}
-            >
-              <SlIcon name={SHARE} />
-            </SlButton>
-          </SlTooltip>
+          {(threadInfo.threadId.endsWith("_public") ||
+            threadInfo.owner === currentUser) && (
+            <SlTooltip content={"Share discussion"}>
+              <SlButton
+                variant={"text"}
+                size={"large"}
+                onClick={() => dispatch(setThreadToShare(threadInfo))}
+              >
+                <SlIcon name={SHARE} />
+              </SlButton>
+            </SlTooltip>
+          )}
           <SlTooltip content={"Visit the page"}>
             <SlButton
               variant={"text"}

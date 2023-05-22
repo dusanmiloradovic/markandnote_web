@@ -11,6 +11,9 @@ import "@aws-amplify/ui-react/styles.css";
 import awsExports from "./aws-exports";
 import AppHolder from "./app/components/AppHolder";
 
+import { setCurrentUser } from "./app/slices/threadInfo";
+import { useDispatch } from "react-redux";
+
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/"
 );
@@ -70,15 +73,18 @@ async function verifyUser() {
 }
 
 function App(props?: AmplifyProps) {
+  const dispatch = useDispatch();
   let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const getUserInfo = async () => {
     const userSession: CognitoUserSession = await Auth.currentSession();
+    const decodedTokenPayload = userSession.getIdToken().decodePayload();
     let idTokenPayload: {
       name?: string;
       sub?: string;
-    } = userSession.getIdToken().decodePayload();
+    } = decodedTokenPayload;
 
-    console.log(userSession.getIdToken().decodePayload());
+    const userName = decodedTokenPayload["congnito:username"];
+    console.log(decodedTokenPayload);
     const _userInfo: UserInfo = {
       name: idTokenPayload.name,
       sub: idTokenPayload.sub ?? "invalidsub",
@@ -92,6 +98,9 @@ function App(props?: AmplifyProps) {
 
   const { isPassedToWithAuthenticator, signOut, user } = props!;
   useEffect(() => {
+    console.log(`Get user info for the user ${user}`);
+    console.log(user);
+    dispatch(setCurrentUser(user.username));
     getUserInfo();
   }, [user]);
   if (!props) return <div />;

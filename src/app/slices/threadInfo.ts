@@ -5,11 +5,13 @@ import { ThreadInfo } from "../types";
 export interface Threads {
   currentThread: ThreadInfo | undefined;
   threadToShare: ThreadInfo | undefined;
+  currentUserName: string | undefined;
 }
 
 const initialState: Threads = {
   currentThread: undefined,
   threadToShare: undefined,
+  currentUserName: undefined,
 };
 
 export const threadSlice = createSlice({
@@ -28,6 +30,9 @@ export const threadSlice = createSlice({
     removeThreadToShare: (state) => {
       state.threadToShare = undefined;
     },
+    setCurrentUser: (state, action: PayloadAction<string>) => {
+      state.currentUserName = action.payload;
+    },
   },
 });
 
@@ -37,6 +42,7 @@ export const {
   removeCurrentThread,
   setThreadToShare,
   removeThreadToShare,
+  setCurrentUser,
 } = threadSlice.actions;
 
 export default threadSlice.reducer;
