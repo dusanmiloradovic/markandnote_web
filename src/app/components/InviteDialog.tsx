@@ -3,23 +3,114 @@ import {
   SlButton,
   SlIcon,
   SlAlert,
+  SlInput,
 } from "@shoelace-style/shoelace/dist/react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store";
 import { removeThreadToShare } from "../slices/threadInfo";
-import { useInviteUserMutation } from "../apis/threads";
-import { useEffect } from "react";
+import { useGetInvitedQuery, useInviteUserMutation } from "../apis/threads";
+import { useEffect, useState } from "react";
+import Autosuggest from "react-autosuggest";
+
+interface Contact {
+  userId: string;
+  displayName: string;
+}
+
+function ContactsAutocomplete({
+  contacts,
+  onSelectedContact,
+}: {
+  contacts: Contact[];
+  onSelectedContact: (contact: Contact | undefined) => void;
+}) {
+  const [suggestions, setSuggestions] = useState<Contact[]>([]);
+  const [value, setValue] = useState<string>("");
+  const getSuggestions = (value: string) => {
+    const inputValue = value?.trim()?.toLowerCase();
+    if (inputValue.length === 0) {
+      return [];
+    }
+    return contacts.filter(
+      ({ displayName }) => displayName.toLowerCase().indexOf(inputValue) !== -1
+    );
+  };
+
+  const renderSuggestion = (contact: Contact) => (
+    <div>{contact.displayName}</div>
+  );
+
+  const onSuggestionsFetchRequested = ({ value }: { value: string }) => {
+    onSelectedContact(undefined);
+    setSuggestions(getSuggestions(value));
+  };
+
+  // Autosuggest will call this function every time you need to clear suggestions.
+  const onSuggestionsClearRequested = () => {
+    setSuggestions([]);
+  };
+  const getSuggestionValue = (contact: Contact) => contact.displayName;
+
+  const inputProps = {
+    placeholder: "Enter your contact",
+    value,
+    onChange: (_: any, { newValue }: { newValue: string }) => {
+      setValue(newValue);
+    },
+  };
+
+  return (
+    <Autosuggest
+      suggestions={suggestions}
+      onSuggestionsFetchRequested={onSuggestionsFetchRequested}
+      onSuggestionsClearRequested={onSuggestionsClearRequested}
+      getSuggestionValue={getSuggestionValue}
+      renderSuggestion={renderSuggestion}
+      onSuggestionSelected={(event: any, { suggestion }) =>
+        onSelectedContact(suggestion)
+      }
+      // @ts-ignore
+      inputProps={inputProps}
+    />
+  );
+}
 
 export default function InviteDialog() {
   const threadToShare = useSelector(
     (state: RootState) => state.threadInfo.threadToShare
   );
+  const {
+    data: invited,
+    isLoading: getInvitationsIsLoading,
+    isSuccess: isGetInvitationsSuccess,
+    isError: isGetInvitationsError,
+    error: getInvitationsError,
+  } = useGetInvitedQuery();
 
   const dispatch = useDispatch();
+  const [showContacts, setShowContacts] = useState(false);
+  const [selectedContact, setSelectedContact] = useState<Contact | undefined>(
+    undefined
+  );
 
   const [invite, { data: invitedUserId, isLoading, error, reset }] =
     useInviteUserMutation();
 
+  let invitedMap: Record<string, string> = {};
+  let normalizedList: Contact[] = [];
+  for (const { invitedUser } of invited || []) {
+    if (!invitedUser.userId || !invitedUser.displayName) {
+      continue;
+    }
+    const userId = invitedUser.userId!;
+    if (!invitedMap[userId]) {
+      normalizedList = [
+        ...normalizedList,
+        { userId, displayName: invitedUser.displayName },
+      ];
+    }
+    invitedMap[userId] = invitedUser.displayName;
+  }
   const successMessage = "The invitation link is copied to clipboard";
   // TODO for sending email, the message will be different
 
@@ -35,6 +126,7 @@ export default function InviteDialog() {
 
   function closeDialog() {
     reset();
+    setShowContacts(false);
     dispatch(removeThreadToShare());
   }
 
@@ -52,14 +144,20 @@ export default function InviteDialog() {
     }
   }
 
-  return (
-    <SlDialog
-      open={!!threadToShare}
-      label={"Share the discussion"}
-      onSlHide={closeDialog}
-    >
-      Copy the link or send an email
-      {!invitedUserId && !error && (
+  const Buttons = () => {
+    if (showContacts && normalizedList && normalizedList.length > 0) {
+      return (
+        <SlButton
+          slot={"footer"}
+          variant={"primary"}
+          disabled={!selectedContact}
+        >
+          Send
+        </SlButton>
+      );
+    }
+    if (!invitedUserId && !error) {
+      return (
         <>
           <SlButton
             slot="footer"
@@ -72,13 +170,30 @@ export default function InviteDialog() {
           <SlButton
             slot="footer"
             variant="primary"
-            onClick={closeDialog}
+            onClick={() => setShowContacts(true)}
             disabled={isLoading}
           >
-            Send Email
+            Contacts
           </SlButton>
         </>
+      );
+    }
+    return null;
+  };
+  return (
+    <SlDialog
+      open={!!threadToShare}
+      label={"Share the discussion"}
+      onSlHide={closeDialog}
+    >
+      Copy the link or share with your contacts
+      {showContacts && normalizedList && normalizedList.length > 0 && (
+        <ContactsAutocomplete
+          contacts={normalizedList}
+          onSelectedContact={setSelectedContact}
+        />
       )}
+      <Buttons />
       <SlButton slot="footer" onClick={closeDialog} disabled={isLoading}>
         Close
       </SlButton>
@@ -90,6 +205,17 @@ export default function InviteDialog() {
         <SlAlert variant={"danger"} open={!!error}>
           <SlIcon slot="icon" name="exclamation-octagon" />
           <strong>{"System error, please try later"}</strong>
+        </SlAlert>
+        <SlAlert
+          variant={"warning"}
+          open={
+            showContacts && (!normalizedList || normalizedList.length === 0)
+          }
+        >
+          <SlIcon slot="icon" name="exclamation-triangle" />
+          <strong>You don't have any contacts yet</strong>
+          <br />
+          Send the invitation link to someone you know
         </SlAlert>
       </div>
     </SlDialog>
