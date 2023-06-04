@@ -1,7 +1,7 @@
 import { useGetAllInvitesQuery } from "../apis/threads";
 import ThreadDisplay from "../components/ThreadDisplay";
 
-export default function Invites() {
+export default function Invitations() {
   const {
     data: threads,
     isLoading,

@@ -57,7 +57,7 @@ function sendLogoffToExtension() {
   try {
     chrome.runtime.sendMessage(docbookmarkExtensionId, { message: "logoff" });
   } catch (error) {
-    console.log("error when sending the logof information to the extension");
+    console.log("error when sending the log off information to the extension");
   }
 }
 

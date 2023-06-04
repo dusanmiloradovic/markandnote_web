@@ -3,6 +3,7 @@ import { RootState } from "../store";
 import { useSelector } from "react-redux";
 import { Comments } from "./Comments";
 import { Outlet } from "react-router";
+import { Link } from "react-router-dom";
 
 export default function AppHolder() {
   const currentThread = useSelector(
@@ -25,9 +26,15 @@ export default function AppHolder() {
         {currentThread && <Comments {...currentThread} />}
       </div>
       <nav className="nav">
-        <div>Recent</div>
-        <div>Invitations</div>
-        <div>Contacts</div>
+        <div>
+          <Link to="/">Discussions</Link>
+        </div>
+        <div>
+          <Link to={"/invitations"}>Invitations</Link>
+        </div>
+        <div>
+          <Link to={"/invited-contacts"}>Contacts</Link>
+        </div>
       </nav>
     </div>
   );

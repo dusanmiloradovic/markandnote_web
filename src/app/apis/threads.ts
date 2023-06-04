@@ -15,7 +15,7 @@ import { Auth } from "aws-amplify";
 const rootApiURL = process.env.REACT_APP_ROOT_API_URL;
 export const threadInfoApi = createApi({
   reducerPath: "threadInfoApi",
-  tagTypes: ["Threads", "Invites", "Invited", "Comments"],
+  tagTypes: ["Threads", "Invitations", "Invited", "Comments"],
   baseQuery: fetchBaseQuery({
     baseUrl: rootApiURL,
     credentials: "include",
@@ -43,11 +43,11 @@ export const threadInfoApi = createApi({
     }),
     getAllInvites: builder.query<ThreadInfo[], void>({
       query: () => `get-invites`,
-      providesTags: ["Invites"],
+      providesTags: ["Invitations"],
     }),
     getInviteForATemporaryUser: builder.query<ThreadInfo[], string>({
       query: (temporaryUser: string) => `get-invites?user=${temporaryUser}`,
-      providesTags: ["Invites"],
+      providesTags: ["Invitations"],
     }),
     getInvited: builder.query<ThreadWithInvite[], void>({
       query: () => `get-invited`,
@@ -67,7 +67,7 @@ export const threadInfoApi = createApi({
         method: "POST",
         body: acceptInvite,
       }),
-      invalidatesTags: ["Invites"],
+      invalidatesTags: ["Invitations"],
     }),
   }),
 });

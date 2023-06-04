@@ -7,8 +7,9 @@ import { store } from "./app/store";
 import { Provider } from "react-redux";
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Home from "./app/routes/Home";
-import Invites from "./app/routes/invites";
+import Invitations from "./app/routes/invitations";
 import { Invite } from "./app/routes/invite";
+import InvitedContacts from "./app/routes/invitedContacts";
 
 const root = ReactDOM.createRoot(
   document.getElementById("root") as HTMLElement
@@ -24,12 +25,16 @@ const router = createBrowserRouter([
         element: <Home />,
       },
       {
-        path: "/invites",
-        element: <Invites />,
+        path: "/invitations",
+        element: <Invitations />,
       },
       {
         path: "/invite/:userId",
         element: <Invite />,
+      },
+      {
+        path: "/invited-contacts",
+        element: <InvitedContacts />,
       },
     ],
   },

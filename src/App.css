@@ -44,6 +44,24 @@
   overflow: auto;
   scrollbar-width: thin;
 }
+.area::-webkit-scrollbar{
+  background-color:blueviolet;
+  width: 5px;
+}
+
+.area::-webkit-scrollbar-track {
+  background:white;
+  border-radius: 3px;
+}
+
+.area::-webkit-scrollbar-thumb{
+  background: blueviolet;
+}
+
+area::-webkit-scrollbar-thumb {
+  border-radius: 3px;
+  -webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.5);
+}
 .nav {
   grid-column: 1;
   grid-row: 2;

@@ -52,7 +52,7 @@ function ContactsAutocomplete({
   const getSuggestionValue = (contact: Contact) => contact.displayName;
 
   const inputProps = {
-    placeholder: "Enter your contact",
+    placeholder: "Enter your contact name",
     value,
     onChange: (_: any, { newValue }: { newValue: string }) => {
       setValue(newValue);
@@ -111,7 +111,9 @@ export default function InviteDialog() {
     }
     invitedMap[userId] = invitedUser.displayName;
   }
-  const successMessage = "The invitation link is copied to clipboard";
+  const successMessage = showContacts
+    ? "The invitation is sent to the user"
+    : "The invitation link is copied to clipboard";
   // TODO for sending email, the message will be different
 
   useEffect(() => {
@@ -144,6 +146,21 @@ export default function InviteDialog() {
     }
   }
 
+  async function inviteContact() {
+    try {
+      if (!threadToShare) {
+        return;
+      }
+      await invite({
+        threadId: threadToShare.threadId,
+        url: threadToShare.siteurl,
+        invitedUser: selectedContact?.userId,
+      });
+    } catch (error: any) {
+      console.error("Error when sending the invictaion to the user");
+    }
+  }
+
   const Buttons = () => {
     if (showContacts && normalizedList && normalizedList.length > 0) {
       return (
@@ -151,6 +168,8 @@ export default function InviteDialog() {
           slot={"footer"}
           variant={"primary"}
           disabled={!selectedContact}
+          loading={isLoading}
+          onClick={inviteContact}
         >
           Send
         </SlButton>
