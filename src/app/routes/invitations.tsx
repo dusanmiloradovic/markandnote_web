@@ -17,6 +17,7 @@ export default function Invitations() {
       isError={isError}
       error={error}
       showAccept={true}
+      emptyText={"No pending invitations"}
     />
   );
 }

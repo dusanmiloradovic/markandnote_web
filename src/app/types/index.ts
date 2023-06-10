@@ -83,4 +83,5 @@ export interface ThreadsDisplay {
   error: FetchBaseQueryError | SerializedError | undefined;
   showAccept?: boolean;
   invitedUser?: string;
+  emptyText: string;
 }

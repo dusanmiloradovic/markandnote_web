@@ -27,6 +27,7 @@ export function Invite() {
         error={error}
         invitedUser={_userId}
         showAccept={true}
+        emptyText={"No invitation"}
       />
       {isError && (
         <SlAlert variant="danger" open>

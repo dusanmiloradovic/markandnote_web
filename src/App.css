@@ -193,6 +193,15 @@ area::-webkit-scrollbar-thumb {
 .react-autosuggest__suggestion--focused {
   background-color: #ddd;
 }
+.threadHighlighted{
+  padding: 10px;
+  font-size: 12px;
+}
+
+.oneComment{
+  margin-bottom: 5px;
+  font-size:14px;
+}
 
 
 @media (max-width:400px){

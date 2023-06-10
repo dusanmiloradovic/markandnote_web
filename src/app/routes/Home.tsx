@@ -17,6 +17,7 @@ export default function Home() {
       isSuccess={isSuccess}
       isError={isError}
       showAccept={false}
+      emptyText={"You have no discussions yet"}
     />
   );
 }
