@@ -36,6 +36,7 @@ type UserInfo = {
   name?: string;
   jwt: string;
   sub: string;
+  refreshToken: string;
 };
 
 // TODO check if the extension is installed in chrome
@@ -89,10 +90,13 @@ function App(props?: AmplifyProps) {
       name: idTokenPayload.name,
       sub: idTokenPayload.sub ?? "invalidsub",
       jwt: userSession.getAccessToken().getJwtToken(),
+      refreshToken: userSession.getRefreshToken().getToken(),
     };
     setUserInfo(_userInfo);
     await verifyUser();
     localStorage.setItem("cognitoUserInfo", JSON.stringify(_userInfo));
+    const devices = await Auth.currentSession();
+    console.log(devices);
     sendLoginInfoToExtenison(_userInfo);
   };
 
