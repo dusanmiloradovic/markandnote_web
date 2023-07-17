@@ -13,11 +13,13 @@ import AppHolder from "./app/components/AppHolder";
 
 import { setCurrentUser } from "./app/slices/threadInfo";
 import { useDispatch } from "react-redux";
+import {useLocation} from "react-router";
+import {getSearchParamsForLocation} from "react-router-dom/dist/dom";
 
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/"
 );
-const docbookmarkExtensionId = "gdapoalmkloljfchbcfakocnffcpongf"; //what happend for multiple browsers
+//const docbookmarkExtensionId = "gdapoalmkloljfchbcfakocnffcpongf"; //what happend for multiple browsers
 
 const updatedAwsExports = {
   ...awsExports,
@@ -43,8 +45,13 @@ type UserInfo = {
 // also check what happens if the user browser is edge
 
 function sendLoginInfoToExtenison(userInfo: UserInfo) {
+  const docbookmarkExtensionId = localStorage.getItem("extensionId");
+  if (!docbookmarkExtensionId) {
+    console.log("Could not find an extension to send the login message to");
+    return;
+  }
   try {
-    chrome.runtime.sendMessage(docbookmarkExtensionId, {
+    chrome.runtime.sendMessage(docbookmarkExtensionId!, {
       message: "login",
       userInfo,
     });
@@ -55,6 +62,11 @@ function sendLoginInfoToExtenison(userInfo: UserInfo) {
 }
 
 function sendLogoffToExtension() {
+  const docbookmarkExtensionId = localStorage.getItem("extensionId");
+  if (!docbookmarkExtensionId) {
+    console.log("Could not find an extension to send the login message to");
+    return;
+  }
   try {
     chrome.runtime.sendMessage(docbookmarkExtensionId, { message: "logoff" });
   } catch (error) {
@@ -75,6 +87,10 @@ async function verifyUser() {
 
 function App(props?: AmplifyProps) {
   const dispatch = useDispatch();
+  const location = useLocation();
+  console.log("Change of the location");
+  console.log(location);
+
   let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const getUserInfo = async () => {
     const userSession: CognitoUserSession = await Auth.currentSession();
@@ -107,10 +123,20 @@ function App(props?: AmplifyProps) {
     dispatch(setCurrentUser(user.username));
     getUserInfo();
   }, [user]);
+  useEffect(()=>{
+    if (location.search && location.search?.indexOf("extensionId")){
+      console.log("!!!!");
+      const searchParams = new URLSearchParams(location.search);
+      localStorage.setItem("extensionId",searchParams.get("extensionId")!);
+      localStorage.setItem("searchQry",location.search);
+    }
+  },[location])
   if (!props) return <div />;
   if (!isPassedToWithAuthenticator) {
     console.log(`isPassedToWithAuthenticator was not provided`);
   }
+
+
 
   return <AppHolder />;
 }
