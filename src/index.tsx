@@ -11,9 +11,7 @@ import Invitations from "./app/routes/invitations";
 import { Invite } from "./app/routes/invite";
 import InvitedContacts from "./app/routes/invitedContacts";
 
-const root = ReactDOM.createRoot(
-  document.getElementById("root") as HTMLElement
-);
+const rootDomEl = document.getElementById("root") as HTMLElement;
 
 const router = createBrowserRouter([
   {
@@ -39,13 +37,20 @@ const router = createBrowserRouter([
     ],
   },
 ]);
-root.render(
+
+const AppContainer = () => (
   <Provider store={store}>
     <React.StrictMode>
       <RouterProvider router={router} />
     </React.StrictMode>
   </Provider>
 );
+
+const root = rootDomEl.hasChildNodes()
+  ? ReactDOM.hydrateRoot(rootDomEl, <AppContainer />)
+  : ReactDOM.createRoot(rootDomEl);
+
+root.render(<AppContainer />);
 
 declare global {
   interface Window {

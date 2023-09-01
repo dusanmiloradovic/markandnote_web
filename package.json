@@ -28,7 +28,8 @@
     "start": "react-scripts start",
     "build": "react-scripts build",
     "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "eject": "react-scripts eject",
+    "postbuild": "react-snap"
   },
   "eslintConfig": {
     "extends": [
@@ -50,7 +51,8 @@
   },
   "devDependencies": {
     "@types/chrome": "^0.0.200",
-    "@types/react-autosuggest": "^10.1.6"
+    "@types/react-autosuggest": "^10.1.6",
+    "react-snap": "^1.23.0"
   },
   "proxy": "https://hbte0mu35f.execute-api.us-east-1.amazonaws.com/"
 }

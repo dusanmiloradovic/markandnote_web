@@ -4,7 +4,7 @@ import { setBasePath } from "@shoelace-style/shoelace/dist/utilities/base-path";
 
 import { Amplify, Auth, Hub } from "aws-amplify";
 import { CognitoUserSession } from "amazon-cognito-identity-js";
-import { useEffect, useState } from "react";
+import {useEffect, useLayoutEffect, useState} from "react";
 
 import { withAuthenticator } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
@@ -131,6 +131,13 @@ function App(props?: AmplifyProps) {
       localStorage.setItem("searchQry",location.search);
     }
   },[location])
+  useLayoutEffect(()=>{
+    const el = document.getElementsByTagName("display-comments")[0] as HTMLElement;
+    const extensionId = el?.dataset.extid
+    if (extensionId){
+      localStorage.setItem("extensionId",extensionId);
+    }
+  });
   if (!props) return <div />;
   if (!isPassedToWithAuthenticator) {
     console.log(`isPassedToWithAuthenticator was not provided`);
