@@ -47,18 +47,23 @@ export function Comments(threadInfo: ThreadInfo) {
       ) : (
         <div className={"inner-visible-comments"}>
           <div className={"threadDescription"}>{threadInfo.description}</div>
-          <div className={"threadHighlighted"}>
-            {comments && comments[0]?.highligthedRange?.selection}
-          </div>
+
           {comments?.map((c: Comment) => {
             return (
-              <div className={"oneComment"}>
-                <div>{c.comment}</div>
-                <div>{c.displayname}</div>
-                <small className="thread-start">
-                  {new Date(c.commentDate).toLocaleDateString()}
-                </small>
-              </div>
+              <>
+                <div className={"threadHighlighted"}>
+                  {c?.highligthedRange?.selection}
+                </div>
+                <div className={"oneComment"}>
+                  <div dangerouslySetInnerHTML={{ __html: c.comment }}></div>
+                  <div className={"author"}>
+                    <div>{c.displayname}</div>
+                    <small className="thread-start">
+                      {new Date(c.commentDate).toLocaleDateString()}
+                    </small>
+                  </div>
+                </div>
+              </>
             );
           })}
         </div>

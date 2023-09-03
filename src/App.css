@@ -201,6 +201,14 @@ area::-webkit-scrollbar-thumb {
 .oneComment{
   margin-bottom: 5px;
   font-size:14px;
+  background: var(--sl-color-gray-100);
+  padding:5px
+}
+
+.oneComment .author{
+  font-size:10px;
+  font-style:italic;
+  margin-top:10px;
 }
 
 
