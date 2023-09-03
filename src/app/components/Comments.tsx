@@ -8,6 +8,7 @@ import {
 } from "@shoelace-style/shoelace/dist/react";
 import { removeCurrentThread } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
+import { sanitize } from "isomorphic-dompurify";
 import React from "react";
 
 function CommentsSkeleton() {
@@ -55,7 +56,9 @@ export function Comments(threadInfo: ThreadInfo) {
                   {c?.highligthedRange?.selection}
                 </div>
                 <div className={"oneComment"}>
-                  <div dangerouslySetInnerHTML={{ __html: c.comment }}></div>
+                  <div
+                    dangerouslySetInnerHTML={{ __html: sanitize(c.comment) }}
+                  ></div>
                   <div className={"author"}>
                     <div>{c.displayname}</div>
                     <small className="thread-start">
