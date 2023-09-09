@@ -1,7 +1,8 @@
 import { ThreadInfoWithAccept } from "../types";
 import { SlCard } from "@shoelace-style/shoelace/dist/react";
 import ThreadDisplayActions from "./ThreadDisplayActions";
-import { PropsWithChildren } from "react";
+import { PropsWithChildren, useState } from "react";
+import penandpaper from "../../assets/penandpaper.jpg";
 
 export function ThreadDisplayItem(threadInfo: ThreadInfoWithAccept) {
   const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
@@ -16,16 +17,18 @@ export function ThreadDisplayItemHolder(
   threadInfo: PropsWithChildren<ThreadInfoWithAccept>
 ) {
   const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
+  const [invalidImage, setInvalidImage] = useState(false);
   return (
     <>
       <SlCard className="card-overview">
         <img
           slot="image"
           src={
-            threadInfo.thumbnailKey
+            threadInfo.thumbnailKey && !invalidImage
               ? thumbnailRoot + threadInfo.thumbnailKey
-              : "https://images.unsplash.com/photo-1559209172-0ff8f6d49ff7?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=500&q=80"
+              : penandpaper
           }
+          onError={() => setInvalidImage(true)}
           alt={threadInfo.description}
         />
         <strong>{threadInfo.threadName}</strong>
