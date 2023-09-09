@@ -4,7 +4,7 @@ import { setBasePath } from "@shoelace-style/shoelace/dist/utilities/base-path";
 
 import { Amplify, Auth, Hub } from "aws-amplify";
 import { CognitoUserSession } from "amazon-cognito-identity-js";
-import {useEffect, useLayoutEffect, useState} from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 
 import { withAuthenticator } from "@aws-amplify/ui-react";
 import "@aws-amplify/ui-react/styles.css";
@@ -13,8 +13,8 @@ import AppHolder from "./app/components/AppHolder";
 
 import { setCurrentUser } from "./app/slices/threadInfo";
 import { useDispatch } from "react-redux";
-import {useLocation} from "react-router";
-import {getSearchParamsForLocation} from "react-router-dom/dist/dom";
+import { useLocation } from "react-router";
+import { getSearchParamsForLocation } from "react-router-dom/dist/dom";
 
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/"
@@ -92,6 +92,7 @@ function App(props?: AmplifyProps) {
   console.log(location);
 
   let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
+  const [noExtension, setNoExtension] = useState(false);
   const getUserInfo = async () => {
     const userSession: CognitoUserSession = await Auth.currentSession();
     const decodedTokenPayload = userSession.getIdToken().decodePayload();
@@ -123,19 +124,24 @@ function App(props?: AmplifyProps) {
     dispatch(setCurrentUser(user.username));
     getUserInfo();
   }, [user]);
-  useEffect(()=>{
-    if (location.search && location.search?.indexOf("extensionId")){
+  useEffect(() => {
+    if (location.search && location.search?.indexOf("extensionId")) {
       console.log("!!!!");
       const searchParams = new URLSearchParams(location.search);
-      localStorage.setItem("extensionId",searchParams.get("extensionId")!);
-      localStorage.setItem("searchQry",location.search);
+      localStorage.setItem("extensionId", searchParams.get("extensionId")!);
+      localStorage.setItem("searchQry", location.search);
     }
-  },[location])
-  useLayoutEffect(()=>{
-    const el = document.getElementsByTagName("display-comments")[0] as HTMLElement;
-    const extensionId = el?.dataset.extid
-    if (extensionId){
-      localStorage.setItem("extensionId",extensionId);
+  }, [location]);
+  useLayoutEffect(() => {
+    const el = document.getElementsByTagName(
+      "display-comments"
+    )[0] as HTMLElement;
+    const extensionId = el?.dataset.extid;
+    if (extensionId) {
+      localStorage.setItem("extensionId", extensionId);
+    } else {
+      setNoExtension(true);
+      localStorage.setItem("noExtension", "true"); // for the webpage (outside this application) to display this
     }
   });
   if (!props) return <div />;
@@ -143,9 +149,7 @@ function App(props?: AmplifyProps) {
     console.log(`isPassedToWithAuthenticator was not provided`);
   }
 
-
-
-  return <AppHolder />;
+  return <AppHolder noExtension={noExtension} />;
 }
 
 declare global {

@@ -1,24 +1,31 @@
-import ThreadDisplay from "./ThreadDisplay";
 import { RootState } from "../store";
 import { useSelector } from "react-redux";
 import { Comments } from "./Comments";
-import { Outlet } from "react-router";
+import { Outlet, useMatch } from "react-router";
 import { Link } from "react-router-dom";
+import AddToBrowser from "./AddToBrowser";
 
-export default function AppHolder() {
+export default function AppHolder({ noExtension }: { noExtension: boolean }) {
   const currentThread = useSelector(
     (state: RootState) => state.threadInfo.currentThread
   );
+  const isInvitations = useMatch("/invitations");
+  const isContacts = useMatch("/invited-contacts");
+
   return (
     <div className="root">
       <header className="header">
-        <div className="logo">Tag This Site</div>
-        <div className="home">Home</div>
-        <div className="yourPages">Pages</div>
+        <div key="logo" className="logo">
+          Link And Note
+        </div>
       </header>
+      <div className={"noExtension"}>
+        {noExtension && <AddToBrowser key={"addToBrowser"} />}
+      </div>
       <div className="userInfo">
         <div className="profile">Account</div>
       </div>
+
       <div className="area">
         <Outlet />
       </div>
@@ -26,13 +33,13 @@ export default function AppHolder() {
         {currentThread && <Comments {...currentThread} />}
       </div>
       <nav className="nav">
-        <div>
+        <div className={!isContacts && !isInvitations ? "menuSelected" : ""}>
           <Link to="/">Discussions</Link>
         </div>
-        <div>
+        <div className={isInvitations ? "menuSelected" : ""}>
           <Link to={"/invitations"}>Invitations</Link>
         </div>
-        <div>
+        <div className={isContacts ? "menuSelected" : ""}>
           <Link to={"/invited-contacts"}>Contacts</Link>
         </div>
       </nav>
