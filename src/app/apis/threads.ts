@@ -69,6 +69,13 @@ export const threadInfoApi = createApi({
       }),
       invalidatesTags: ["Invitations"],
     }),
+    removeThread: builder.mutation<void, ThreadInfo>({
+      query: (threadInfo: ThreadInfo) => ({
+        url: `delete-thread?threadId=${threadInfo.threadId}`,
+        method: "POST",
+      }),
+      invalidatesTags: ["Threads"],
+    }),
   }),
 });
 
@@ -81,4 +88,5 @@ export const {
   useGetInvitedQuery,
   useInviteUserMutation,
   useAcceptOrRejectInvitationMutation,
+  useRemoveThreadMutation,
 } = threadInfoApi;

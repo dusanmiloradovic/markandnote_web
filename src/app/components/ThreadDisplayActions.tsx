@@ -9,7 +9,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { ThreadInfoWithAccept } from "../types";
 import {
   useAcceptOrRejectInvitationMutation,
-  useInviteUserMutation,
+  useRemoveThreadMutation,
 } from "../apis/threads";
 import { useEffect } from "react";
 import { RootState } from "../store";
@@ -37,13 +37,16 @@ export default function ThreadDisplayActions({
     { data: acceptOrRejectConfirmation, isLoading, isSuccess, error, reset },
   ] = useAcceptOrRejectInvitationMutation();
 
+  const [removeThread, { isLoading: removeThreadIsLoading }] =
+    useRemoveThreadMutation();
+
   useEffect(() => {
     if (isSuccess) {
       const applicationRoot = process.env.REACT_APP_APPLICATION_ROOT;
       window.location.href = applicationRoot!;
     }
   }, [isSuccess]);
-  if (isLoading) {
+  if (isLoading || removeThreadIsLoading) {
     return (
       <div className={"threadDisplayAction"}>
         <SlSpinner />
@@ -127,7 +130,11 @@ export default function ThreadDisplayActions({
             </SlButton>
           </SlTooltip>
           <SlTooltip content={"Stop following the discussion"}>
-            <SlButton variant={"text"} size={"large"}>
+            <SlButton
+              variant={"text"}
+              size={"large"}
+              onClick={() => removeThread(threadInfo)}
+            >
               <SlIcon name={DELETE} />
             </SlButton>
           </SlTooltip>
