@@ -19,17 +19,17 @@ export default function InvitedContacts() {
   }
   return (
     <div className={"areagridcontent"}>
-      {threads?.map((d: ThreadWithInvite) => {
+      {threads?.map((d) => {
         return (
-          <ThreadDisplayItemHolder {...(d as ThreadInfo)}>
+          <ThreadDisplayItemHolder {...d}>
             <div>
-              {d.invitedUser?.displayName ? (
-                <div>Invited {d.invitedUser.displayName} on</div>
+              {d.invitedUserDisplayName ? (
+                <div>Invited {d.invitedUserDisplayName} on</div>
               ) : (
                 <div>Sent an invitation link</div>
               )}
               <small className="thread-start">
-                {new Date(d.sentDate).toLocaleDateString()}
+                {new Date(d.actionDate).toLocaleDateString()}
               </small>
               <small className={"thread-start"}>
                 {d.accepted

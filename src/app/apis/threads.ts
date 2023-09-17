@@ -8,7 +8,9 @@ import {
   Comment,
   ThreadWithInvite,
   Invite,
-  AcceptInvite, ThreadInfoDisplayWithAccept, ThreadInfoDisplay,
+  AcceptInvite,
+  ThreadInfoDisplayWithAccept,
+  ThreadInfoDisplay,
 } from "../types";
 import { Auth } from "aws-amplify";
 
@@ -33,7 +35,7 @@ export const threadInfoApi = createApi({
       query: () => `get-threads`,
       providesTags: (result, error, arg) => ["Threads"],
     }),
-    getThreadsForUrl: builder.query<ThreadInfo[], string>({
+    getThreadsForUrl: builder.query<ThreadInfoDisplay[], string>({
       query: (url: string) => `get-threads/${url}`,
       providesTags: (result, error, arg) => [{ type: "Threads", id: arg }],
     }),
@@ -41,18 +43,18 @@ export const threadInfoApi = createApi({
       query: (threadId: string) => `get-bookmark-data?threadId=${threadId}`,
       providesTags: (result, error, arg) => [{ type: "Comments", id: arg }],
     }),
-    getOneThread:builder.query<ThreadInfo[], string>({
+    getOneThread: builder.query<ThreadInfo, string>({
       query: (threadId: string) => `get-one-thread?threadId=${threadId}`,
     }),
-    getAllInvites: builder.query<ThreadInfo[], void>({
+    getAllInvites: builder.query<ThreadInfoDisplay[], void>({
       query: () => `get-invites`,
       providesTags: ["Invitations"],
     }),
-    getInviteForATemporaryUser: builder.query<ThreadInfo[], string>({
+    getInviteForATemporaryUser: builder.query<ThreadInfoDisplay[], string>({
       query: (temporaryUser: string) => `get-invites?user=${temporaryUser}`,
       providesTags: ["Invitations"],
     }),
-    getInvited: builder.query<ThreadWithInvite[], void>({
+    getInvited: builder.query<ThreadInfoDisplayWithAccept[], void>({
       query: () => `get-invited`,
       providesTags: ["Invited"],
     }),
@@ -93,4 +95,5 @@ export const {
   useAcceptOrRejectInvitationMutation,
   useRemoveThreadMutation,
   useLazyGetOneThreadQuery,
+  useGetOneThreadQuery,
 } = threadInfoApi;

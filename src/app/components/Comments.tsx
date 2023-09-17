@@ -1,5 +1,5 @@
-import {ThreadInfo, ThreadInfoDisplay} from "../types";
-import {useGetCommentsQuery, useLazyGetOneThreadQuery} from "../apis/threads";
+import { ThreadInfo, ThreadInfoDisplay } from "../types";
+import { useGetCommentsQuery, useGetOneThreadQuery } from "../apis/threads";
 import { Comment } from "../types";
 import {
   SlIcon,
@@ -32,7 +32,10 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
     isError,
     error,
   } = useGetCommentsQuery(threadInfo.threadId);
-  const r = useLazyGetOneThreadQuery(threadInfo.threadId);
+
+  const { data: oneThread, isLoading: oneThreadLoading } = useGetOneThreadQuery(
+    threadInfo.threadId
+  );
   console.log(comments);
   return (
     <div className={"visibleComments"}>
@@ -42,34 +45,35 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
       >
         <SlIcon name={"x-lg"} />
       </div>
-      {isLoading ? (
+      {isLoading || oneThreadLoading ? (
         <div className={"inner-visible-comments"}>
           <CommentsSkeleton />
         </div>
       ) : (
         <div className={"inner-visible-comments"}>
-          <div className={"threadDescription"}>{threadInfo.description}</div>
+          <div className={"threadDescription"}>{oneThread?.description}</div>
 
-          {comments?.map((c: Comment) => {
-            return (
-              <>
-                <div className={"threadHighlighted"}>
-                  {c?.highligthedRange?.selection}
-                </div>
-                <div className={"oneComment"}>
-                  <div
-                    dangerouslySetInnerHTML={{ __html: sanitize(c.comment) }}
-                  ></div>
-                  <div className={"author"}>
-                    <div>{c.displayname}</div>
-                    <small className="thread-start">
-                      {new Date(c.commentDate).toLocaleDateString()}
-                    </small>
+          {oneThread &&
+            comments?.map((c: Comment) => {
+              return (
+                <>
+                  <div className={"threadHighlighted"}>
+                    {c?.highligthedRange?.selection}
                   </div>
-                </div>
-              </>
-            );
-          })}
+                  <div className={"oneComment"}>
+                    <div
+                      dangerouslySetInnerHTML={{ __html: sanitize(c.comment) }}
+                    ></div>
+                    <div className={"author"}>
+                      <div>{c.displayname}</div>
+                      <small className="thread-start">
+                        {new Date(c.commentDate).toLocaleDateString()}
+                      </small>
+                    </div>
+                  </div>
+                </>
+              );
+            })}
         </div>
       )}
     </div>

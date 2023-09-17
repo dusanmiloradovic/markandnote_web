@@ -6,9 +6,10 @@ import {
 } from "@shoelace-style/shoelace/dist/react";
 import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
 import { useDispatch, useSelector } from "react-redux";
-import {ThreadInfoDisplayWithAccept, ThreadInfoWithAccept} from "../types";
+import { ThreadInfoDisplayWithAccept, ThreadInfoWithAccept } from "../types";
 import {
   useAcceptOrRejectInvitationMutation,
+  useLazyGetOneThreadQuery,
   useRemoveThreadMutation,
 } from "../apis/threads";
 import { useEffect } from "react";
@@ -28,6 +29,7 @@ export default function ThreadDisplayActions({
   threadInfo: ThreadInfoDisplayWithAccept;
 }) {
   const dispatch = useDispatch();
+  const [trigger, result] = useLazyGetOneThreadQuery();
 
   // const currentUser = useSelector(
   //   (state: RootState) => state.threadInfo.currentUserName
@@ -40,12 +42,23 @@ export default function ThreadDisplayActions({
   const [removeThread, { isLoading: removeThreadIsLoading }] =
     useRemoveThreadMutation();
 
+  async function clickTrigger() {
+    await trigger(threadInfo.threadId, true);
+  }
+
   useEffect(() => {
     if (isSuccess) {
       const applicationRoot = process.env.REACT_APP_APPLICATION_ROOT;
       window.location.href = applicationRoot!;
     }
   }, [isSuccess]);
+
+  useEffect(() => {
+    const data = result?.data;
+    if (data?.siteurl) {
+      window.open(data.siteurl, "_true");
+    }
+  }, [result]);
   if (isLoading || removeThreadIsLoading) {
     return (
       <div className={"threadDisplayAction"}>
@@ -108,8 +121,7 @@ export default function ThreadDisplayActions({
               <SlIcon name={COMMENTS} />
             </SlButton>
           </SlTooltip>
-          {(threadInfo.threadId.endsWith("_public") ||
-            threadInfo.isOwner) && (
+          {(threadInfo.threadId.endsWith("_public") || threadInfo.isOwner) && (
             <SlTooltip content={"Share discussion"}>
               <SlButton
                 variant={"text"}
@@ -124,7 +136,7 @@ export default function ThreadDisplayActions({
             <SlButton
               variant={"text"}
               size={"large"}
-              onClick={() => console.log("not working yet")}
+              onClick={() => clickTrigger()}
             >
               <SlIcon name={VISIT} />
             </SlButton>

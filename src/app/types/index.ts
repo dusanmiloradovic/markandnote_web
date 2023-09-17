@@ -20,7 +20,7 @@ export type ThreadInfoWithAccept = ThreadInfo & {
   invitedUser?: string;
 };
 
-export interface ThreadInfoDisplay{
+export interface ThreadInfoDisplay {
   threadName: string;
   pageTitle: string; // compressed
   actionDate: number; // depending on the context, the date when the user accepted, we don't care when the thread was created
@@ -32,9 +32,11 @@ export interface ThreadInfoDisplay{
 export type ThreadInfoDisplayWithAccept = ThreadInfoDisplay & {
   showAccept?: boolean;
   invitedUser?: string;
-  invitedUserDisplayName?:string;
-  inviter?:string;
-  inviterDisplayName?:string;
+  invitedUserDisplayName?: string;
+  inviter?: string;
+  inviterDisplayName?: string;
+  accepted?: boolean;
+  declined?: boolean;
 };
 
 type CommentStatus =

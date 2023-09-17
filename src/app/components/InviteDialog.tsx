@@ -1,14 +1,17 @@
 import {
-  SlDialog,
-  SlButton,
-  SlIcon,
   SlAlert,
-  SlInput,
+  SlButton,
+  SlDialog,
+  SlIcon,
 } from "@shoelace-style/shoelace/dist/react";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store";
 import { removeThreadToShare } from "../slices/threadInfo";
-import { useGetInvitedQuery, useInviteUserMutation } from "../apis/threads";
+import {
+  useGetInvitedQuery,
+  useInviteUserMutation,
+  useLazyGetOneThreadQuery,
+} from "../apis/threads";
 import { useEffect, useState } from "react";
 import Autosuggest from "react-autosuggest";
 
@@ -92,24 +95,31 @@ export default function InviteDialog() {
   const [selectedContact, setSelectedContact] = useState<Contact | undefined>(
     undefined
   );
+  const [trigger, result] = useLazyGetOneThreadQuery();
 
   const [invite, { data: invitedUserId, isLoading, error, reset }] =
     useInviteUserMutation();
 
+  useEffect(() => {
+    if (threadToShare?.threadId) {
+      trigger(threadToShare.threadId, true);
+    }
+  }, [trigger, threadToShare]);
+
   let invitedMap: Record<string, string> = {};
   let normalizedList: Contact[] = [];
-  for (const { invitedUser } of invited || []) {
-    if (!invitedUser.userId || !invitedUser.displayName) {
+  for (const { invitedUser, invitedUserDisplayName } of invited || []) {
+    if (!invitedUser || !invitedUserDisplayName) {
       continue;
     }
-    const userId = invitedUser.userId!;
+    const userId = invitedUser;
     if (!invitedMap[userId]) {
       normalizedList = [
         ...normalizedList,
-        { userId, displayName: invitedUser.displayName },
+        { userId, displayName: invitedUserDisplayName },
       ];
     }
-    invitedMap[userId] = invitedUser.displayName;
+    invitedMap[userId] = invitedUserDisplayName;
   }
   const successMessage = showContacts
     ? "The invitation is sent to the user"
@@ -120,7 +130,7 @@ export default function InviteDialog() {
     if (invitedUserId) {
       const inviteUrl = `${process.env.REACT_APP_APPLICATION_ROOT}/invite/${invitedUserId}`; //temporary use has access to only that thread , no need to specify it
       navigator.clipboard.writeText(inviteUrl).then((_) => {
-        console.log("Invited user copied to clipboard, check");
+        console.log(`${inviteUrl} copied to clipboard`);
         // closeDialog();
       });
     }
@@ -133,13 +143,13 @@ export default function InviteDialog() {
   }
 
   async function getInviteLink() {
-    if (!threadToShare) {
+    if (!threadToShare || !result?.data) {
       return;
     }
     try {
       await invite({
         threadId: threadToShare.threadId,
-        url: threadToShare.siteurl,
+        url: result.data.siteurl,
       });
     } catch (error: any) {
       console.error("Error when sharing the invite link");
@@ -148,12 +158,12 @@ export default function InviteDialog() {
 
   async function inviteContact() {
     try {
-      if (!threadToShare) {
+      if (!threadToShare || !result?.data) {
         return;
       }
       await invite({
         threadId: threadToShare.threadId,
-        url: threadToShare.siteurl,
+        url: result.data.siteurl,
         invitedUser: selectedContact?.userId,
       });
     } catch (error: any) {
