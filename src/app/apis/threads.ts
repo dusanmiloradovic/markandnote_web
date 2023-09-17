@@ -8,7 +8,7 @@ import {
   Comment,
   ThreadWithInvite,
   Invite,
-  AcceptInvite,
+  AcceptInvite, ThreadInfoDisplayWithAccept, ThreadInfoDisplay,
 } from "../types";
 import { Auth } from "aws-amplify";
 
@@ -29,7 +29,7 @@ export const threadInfoApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    getAllAccessibleThreads: builder.query<ThreadInfo[], void>({
+    getAllAccessibleThreads: builder.query<ThreadInfoDisplay[], void>({
       query: () => `get-threads`,
       providesTags: (result, error, arg) => ["Threads"],
     }),
@@ -40,6 +40,9 @@ export const threadInfoApi = createApi({
     getComments: builder.query<Comment[], string>({
       query: (threadId: string) => `get-bookmark-data?threadId=${threadId}`,
       providesTags: (result, error, arg) => [{ type: "Comments", id: arg }],
+    }),
+    getOneThread:builder.query<ThreadInfo[], string>({
+      query: (threadId: string) => `get-one-thread?threadId=${threadId}`,
     }),
     getAllInvites: builder.query<ThreadInfo[], void>({
       query: () => `get-invites`,
@@ -69,8 +72,8 @@ export const threadInfoApi = createApi({
       }),
       invalidatesTags: ["Invitations"],
     }),
-    removeThread: builder.mutation<void, ThreadInfo>({
-      query: (threadInfo: ThreadInfo) => ({
+    removeThread: builder.mutation<void, ThreadInfoDisplay>({
+      query: (threadInfo: ThreadInfoDisplay) => ({
         url: `delete-thread?threadId=${threadInfo.threadId}`,
         method: "POST",
       }),
@@ -89,4 +92,5 @@ export const {
   useInviteUserMutation,
   useAcceptOrRejectInvitationMutation,
   useRemoveThreadMutation,
+  useLazyGetOneThreadQuery,
 } = threadInfoApi;

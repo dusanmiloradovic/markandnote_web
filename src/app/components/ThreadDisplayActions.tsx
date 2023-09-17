@@ -6,7 +6,7 @@ import {
 } from "@shoelace-style/shoelace/dist/react";
 import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
 import { useDispatch, useSelector } from "react-redux";
-import { ThreadInfoWithAccept } from "../types";
+import {ThreadInfoDisplayWithAccept, ThreadInfoWithAccept} from "../types";
 import {
   useAcceptOrRejectInvitationMutation,
   useRemoveThreadMutation,
@@ -25,13 +25,13 @@ const applicationRoot = process.env.REACT_APP_APPLICATION_ROOT;
 export default function ThreadDisplayActions({
   threadInfo,
 }: {
-  threadInfo: ThreadInfoWithAccept;
+  threadInfo: ThreadInfoDisplayWithAccept;
 }) {
   const dispatch = useDispatch();
 
-  const currentUser = useSelector(
-    (state: RootState) => state.threadInfo.currentUserName
-  );
+  // const currentUser = useSelector(
+  //   (state: RootState) => state.threadInfo.currentUserName
+  // );
   const [
     acceptOrReject,
     { data: acceptOrRejectConfirmation, isLoading, isSuccess, error, reset },
@@ -91,7 +91,7 @@ export default function ThreadDisplayActions({
             <SlButton
               variant={"text"}
               size={"large"}
-              onClick={() => window.open(threadInfo.siteurl, "_blank")}
+              onClick={() => console.log("Not working yet")}
             >
               <SlIcon name={VISIT} />
             </SlButton>
@@ -109,7 +109,7 @@ export default function ThreadDisplayActions({
             </SlButton>
           </SlTooltip>
           {(threadInfo.threadId.endsWith("_public") ||
-            threadInfo.owner === currentUser) && (
+            threadInfo.isOwner) && (
             <SlTooltip content={"Share discussion"}>
               <SlButton
                 variant={"text"}
@@ -124,7 +124,7 @@ export default function ThreadDisplayActions({
             <SlButton
               variant={"text"}
               size={"large"}
-              onClick={() => window.open(threadInfo.siteurl, "_blank")}
+              onClick={() => console.log("not working yet")}
             >
               <SlIcon name={VISIT} />
             </SlButton>

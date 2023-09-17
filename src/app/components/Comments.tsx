@@ -1,5 +1,5 @@
-import { ThreadInfo } from "../types";
-import { useGetCommentsQuery } from "../apis/threads";
+import {ThreadInfo, ThreadInfoDisplay} from "../types";
+import {useGetCommentsQuery, useLazyGetOneThreadQuery} from "../apis/threads";
 import { Comment } from "../types";
 import {
   SlIcon,
@@ -23,7 +23,7 @@ function CommentsSkeleton() {
   );
 }
 
-export function Comments(threadInfo: ThreadInfo) {
+export function Comments(threadInfo: ThreadInfoDisplay) {
   const dispatch = useDispatch();
   const {
     data: comments,
@@ -32,6 +32,7 @@ export function Comments(threadInfo: ThreadInfo) {
     isError,
     error,
   } = useGetCommentsQuery(threadInfo.threadId);
+  const r = useLazyGetOneThreadQuery(threadInfo.threadId);
   console.log(comments);
   return (
     <div className={"visibleComments"}>

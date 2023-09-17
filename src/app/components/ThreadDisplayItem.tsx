@@ -1,10 +1,11 @@
-import { ThreadInfoWithAccept } from "../types";
-import { SlCard } from "@shoelace-style/shoelace/dist/react";
+import {ThreadInfoDisplayWithAccept, ThreadInfoWithAccept} from "../types";
+import {SlCard} from "@shoelace-style/shoelace/dist/react";
 import ThreadDisplayActions from "./ThreadDisplayActions";
-import { PropsWithChildren, useState } from "react";
+import {PropsWithChildren, useState} from "react";
 import penandpaper from "../../assets/penandpaper.jpg";
+import {decompressFromBase64} from "lz-string";
 
-export function ThreadDisplayItem(threadInfo: ThreadInfoWithAccept) {
+export function ThreadDisplayItem(threadInfo: ThreadInfoDisplayWithAccept) {
   const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
   return (
     <ThreadDisplayItemHolder {...threadInfo}>
@@ -14,7 +15,7 @@ export function ThreadDisplayItem(threadInfo: ThreadInfoWithAccept) {
 }
 
 export function ThreadDisplayItemHolder(
-  threadInfo: PropsWithChildren<ThreadInfoWithAccept>
+  threadInfo: PropsWithChildren<ThreadInfoDisplayWithAccept>
 ) {
   const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
   const [invalidImage, setInvalidImage] = useState(false);
@@ -29,18 +30,15 @@ export function ThreadDisplayItemHolder(
               : penandpaper
           }
           onError={() => setInvalidImage(true)}
-          alt={threadInfo.description}
+          alt={threadInfo.pageTitle}
         />
         <strong>{threadInfo.threadName}</strong>
-        <br />
-        {threadInfo.description}
-        <br />
-        {threadInfo.pageTitle}
+        {decompressFromBase64(threadInfo.pageTitle)}
         <small className="thread-start">
-          {new Date(threadInfo.started).toLocaleDateString()}
+          {new Date(threadInfo.actionDate).toLocaleDateString()}
         </small>
         {threadInfo.showAccept && (
-          <div className={"inviteText"}>{threadInfo.ownerName} invited you</div>
+          <div className={"inviteText"}>{threadInfo.inviterDisplayName} invited you</div>
         )}
         <div slot="footer">{threadInfo.children}</div>
       </SlCard>

@@ -20,6 +20,23 @@ export type ThreadInfoWithAccept = ThreadInfo & {
   invitedUser?: string;
 };
 
+export interface ThreadInfoDisplay{
+  threadName: string;
+  pageTitle: string; // compressed
+  actionDate: number; // depending on the context, the date when the user accepted, we don't care when the thread was created
+  threadId: string;
+  thumbnailKey?: string;
+  isOwner: boolean;
+}
+
+export type ThreadInfoDisplayWithAccept = ThreadInfoDisplay & {
+  showAccept?: boolean;
+  invitedUser?: string;
+  invitedUserDisplayName?:string;
+  inviter?:string;
+  inviterDisplayName?:string;
+};
+
 type CommentStatus =
   | "posted"
   | "pendingPost"
@@ -76,7 +93,7 @@ export interface AcceptInvite {
 }
 
 export interface ThreadsDisplay {
-  threads: ThreadInfo[] | undefined;
+  threads: ThreadInfoDisplay[] | undefined;
   isLoading: boolean;
   isSuccess: boolean;
   isError: boolean;

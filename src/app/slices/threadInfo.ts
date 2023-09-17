@@ -1,10 +1,10 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import { ThreadInfo } from "../types";
+import {ThreadInfo, ThreadInfoDisplay} from "../types";
 
 export interface Threads {
-  currentThread: ThreadInfo | undefined;
-  threadToShare: ThreadInfo | undefined;
+  currentThread: ThreadInfoDisplay | undefined;
+  threadToShare: ThreadInfoDisplay | undefined;
   currentUserName: string | undefined;
 }
 
@@ -18,13 +18,13 @@ export const threadSlice = createSlice({
   name: "threads",
   initialState,
   reducers: {
-    setCurrentThread: (state, action: PayloadAction<ThreadInfo>) => {
+    setCurrentThread: (state, action: PayloadAction<ThreadInfoDisplay>) => {
       state.currentThread = action.payload;
     },
     removeCurrentThread: (state) => {
       state.currentThread = undefined;
     },
-    setThreadToShare: (state, action: PayloadAction<ThreadInfo>) => {
+    setThreadToShare: (state, action: PayloadAction<ThreadInfoDisplay>) => {
       state.threadToShare = action.payload;
     },
     removeThreadToShare: (state) => {
