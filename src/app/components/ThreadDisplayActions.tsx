@@ -104,7 +104,7 @@ export default function ThreadDisplayActions({
             <SlButton
               variant={"text"}
               size={"large"}
-              onClick={() => console.log("Not working yet")}
+              onClick={() => clickTrigger()}
             >
               <SlIcon name={VISIT} />
             </SlButton>

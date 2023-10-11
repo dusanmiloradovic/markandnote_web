@@ -19,7 +19,6 @@ import { getSearchParamsForLocation } from "react-router-dom/dist/dom";
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/"
 );
-//const docbookmarkExtensionId = "gdapoalmkloljfchbcfakocnffcpongf"; //what happend for multiple browsers
 
 const updatedAwsExports = {
   ...awsExports,

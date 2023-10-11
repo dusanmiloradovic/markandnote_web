@@ -16,7 +16,7 @@ export default function AppHolder({ noExtension }: { noExtension: boolean }) {
     <div className="root">
       <header className="header">
         <div key="logo" className="logo">
-          Link And Note
+          Mark And Note
         </div>
       </header>
       <div className={"noExtension"}>

@@ -1,9 +1,9 @@
-import {ThreadInfoDisplayWithAccept, ThreadInfoWithAccept} from "../types";
-import {SlCard} from "@shoelace-style/shoelace/dist/react";
+import { ThreadInfoDisplayWithAccept, ThreadInfoWithAccept } from "../types";
+import { SlCard } from "@shoelace-style/shoelace/dist/react";
 import ThreadDisplayActions from "./ThreadDisplayActions";
-import {PropsWithChildren, useState} from "react";
+import { PropsWithChildren, useState } from "react";
 import penandpaper from "../../assets/penandpaper.jpg";
-import {decompressFromBase64} from "lz-string";
+import { decompressFromBase64 } from "lz-string";
 
 export function ThreadDisplayItem(threadInfo: ThreadInfoDisplayWithAccept) {
   const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
@@ -32,13 +32,17 @@ export function ThreadDisplayItemHolder(
           onError={() => setInvalidImage(true)}
           alt={threadInfo.pageTitle}
         />
+        <div>
+          <small>{threadInfo.pageTitle}</small>
+        </div>
         <strong>{threadInfo.threadName}</strong>
-        {decompressFromBase64(threadInfo.pageTitle)}
         <small className="thread-start">
           {new Date(threadInfo.actionDate).toLocaleDateString()}
         </small>
         {threadInfo.showAccept && (
-          <div className={"inviteText"}>{threadInfo.inviterDisplayName} invited you</div>
+          <div className={"inviteText"}>
+            {threadInfo.inviterDisplayName} invited you
+          </div>
         )}
         <div slot="footer">{threadInfo.children}</div>
       </SlCard>

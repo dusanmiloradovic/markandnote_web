@@ -29,6 +29,9 @@ function ContactsAutocomplete({
 }) {
   const [suggestions, setSuggestions] = useState<Contact[]>([]);
   const [value, setValue] = useState<string>("");
+  const [errorMessage, setErrorMessage] = useState<string | undefined>(
+    undefined
+  );
   const getSuggestions = (value: string) => {
     const inputValue = value?.trim()?.toLowerCase();
     if (inputValue.length === 0) {
@@ -209,6 +212,14 @@ export default function InviteDialog() {
     }
     return null;
   };
+  let errMsg: string | undefined;
+  if (error) {
+    if ("status" in error) {
+      errMsg = (error as any).data.message;
+    } else {
+      errMsg = error.message;
+    }
+  }
   return (
     <SlDialog
       open={!!threadToShare}
@@ -233,7 +244,7 @@ export default function InviteDialog() {
         </SlAlert>
         <SlAlert variant={"danger"} open={!!error}>
           <SlIcon slot="icon" name="exclamation-octagon" />
-          <strong>{"System error, please try later"}</strong>
+          <strong>{errMsg}</strong>
         </SlAlert>
         <SlAlert
           variant={"warning"}
