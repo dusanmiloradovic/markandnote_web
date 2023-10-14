@@ -104,3 +104,7 @@ export interface ThreadsDisplay {
   invitedUser?: string;
   emptyText: string;
 }
+
+export interface Location {
+  location: string;
+}

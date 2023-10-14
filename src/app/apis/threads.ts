@@ -11,8 +11,10 @@ import {
   AcceptInvite,
   ThreadInfoDisplayWithAccept,
   ThreadInfoDisplay,
+  Location,
 } from "../types";
 import { Auth } from "aws-amplify";
+import { BaseQueryArg } from "@reduxjs/toolkit/dist/query/baseQueryTypes";
 
 const rootApiURL = process.env.REACT_APP_ROOT_API_URL;
 export const threadInfoApi = createApi({
@@ -81,6 +83,12 @@ export const threadInfoApi = createApi({
       }),
       invalidatesTags: ["Threads"],
     }),
+    startSubscription: builder.mutation<Location, string>({
+      query: (productId: string) => ({
+        url: `start-subscription?productid=${productId}`,
+        method: "POST",
+      }),
+    }),
   }),
 });
 
@@ -96,4 +104,5 @@ export const {
   useRemoveThreadMutation,
   useLazyGetOneThreadQuery,
   useGetOneThreadQuery,
+  useStartSubscriptionMutation,
 } = threadInfoApi;

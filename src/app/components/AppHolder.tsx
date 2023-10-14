@@ -23,7 +23,9 @@ export default function AppHolder({ noExtension }: { noExtension: boolean }) {
         {noExtension && <AddToBrowser key={"addToBrowser"} />}
       </div>
       <div className="userInfo">
-        <div className="profile">Account</div>
+        <div className="profile">
+          <Link to={"/subscribe"}>Account</Link>
+        </div>
       </div>
 
       <div className="area">

@@ -10,6 +10,7 @@ import Home from "./app/routes/Home";
 import Invitations from "./app/routes/invitations";
 import { Invite } from "./app/routes/invite";
 import InvitedContacts from "./app/routes/invitedContacts";
+import SubscriptionCheckout from "./app/routes/SubscriptionCheckout";
 
 const rootDomEl = document.getElementById("root") as HTMLElement;
 
@@ -34,6 +35,7 @@ const router = createBrowserRouter([
         path: "/invited-contacts",
         element: <InvitedContacts />,
       },
+      { path: "/subscribe", element: <SubscriptionCheckout /> },
     ],
   },
 ]);
