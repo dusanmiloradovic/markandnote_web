@@ -12,6 +12,7 @@ import {
   ThreadInfoDisplayWithAccept,
   ThreadInfoDisplay,
   Location,
+  SubscriptionInfo,
 } from "../types";
 import { Auth } from "aws-amplify";
 import { BaseQueryArg } from "@reduxjs/toolkit/dist/query/baseQueryTypes";
@@ -19,7 +20,13 @@ import { BaseQueryArg } from "@reduxjs/toolkit/dist/query/baseQueryTypes";
 const rootApiURL = process.env.REACT_APP_ROOT_API_URL;
 export const threadInfoApi = createApi({
   reducerPath: "threadInfoApi",
-  tagTypes: ["Threads", "Invitations", "Invited", "Comments"],
+  tagTypes: [
+    "Threads",
+    "Invitations",
+    "Invited",
+    "Comments",
+    "SubscriptionInfo",
+  ],
   baseQuery: fetchBaseQuery({
     baseUrl: rootApiURL,
     credentials: "include",
@@ -83,11 +90,23 @@ export const threadInfoApi = createApi({
       }),
       invalidatesTags: ["Threads"],
     }),
+    getSubscriptionInfo: builder.query<SubscriptionInfo, void>({
+      query: () => `get-user-data`,
+      providesTags: ["SubscriptionInfo"],
+    }),
     startSubscription: builder.mutation<Location, string>({
       query: (productId: string) => ({
         url: `start-subscription?productid=${productId}`,
         method: "POST",
       }),
+      invalidatesTags: ["SubscriptionInfo"],
+    }),
+    changeSubscription: builder.mutation<Location, void>({
+      query: () => ({
+        url: `update-subscription`,
+        method: "POST",
+      }),
+      invalidatesTags: ["SubscriptionInfo"],
     }),
   }),
 });
@@ -105,4 +124,6 @@ export const {
   useLazyGetOneThreadQuery,
   useGetOneThreadQuery,
   useStartSubscriptionMutation,
+  useGetSubscriptionInfoQuery,
+  useChangeSubscriptionMutation,
 } = threadInfoApi;
