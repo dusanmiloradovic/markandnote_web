@@ -5,11 +5,14 @@ import {
   useStartSubscriptionMutation,
   useGetSubscriptionInfoQuery,
   useChangeSubscriptionMutation,
+  useUpgradeSubscriptionMutation,
 } from "../apis/threads";
 import { useEffect } from "react";
 import { SubscriptionInfo } from "../types";
+import { useNavigate } from "react-router-dom";
+import { SlAlert } from "@shoelace-style/shoelace/dist/react";
 
-const subscriptionIds: Record<"tier1" | "tier2", string> = {
+const subscriptionPriceIds: Record<"tier1" | "tier2", string> = {
   tier1: process.env.REACT_APP_PRODUCT_TIER1!,
   tier2: process.env.REACT_APP_PRODUCT_TIER2!,
 };
@@ -36,26 +39,17 @@ interface TierSubscription {
   planDetails: string[];
 }
 
-const SubscriptionCard = ({
-  tier,
-  planLabel,
+function SubscripitonInfoCard({
   planDetails,
-}: TierSubscription) => {
-  const [startSubscription, { data, isLoading, isSuccess, error }] =
-    useStartSubscriptionMutation();
-
-  const startSubscriptionEvent = () => {
-    startSubscription(subscriptionIds[tier]);
-  };
-
-  useEffect(() => {
-    console.log("Got the location to redirect from stripe");
-    console.log(data);
-    if (data?.location) {
-      window.location.replace(data.location);
-    }
-  }, [data]);
-
+  planLabel,
+  loading,
+  startSubscriptionEvent,
+}: {
+  planDetails: string[];
+  planLabel: string;
+  loading: boolean;
+  startSubscriptionEvent: () => void;
+}) {
   return (
     <>
       <SlCard className="card-overview">
@@ -73,7 +67,7 @@ const SubscriptionCard = ({
             variant="primary"
             pill
             onClick={startSubscriptionEvent}
-            loading={isLoading}
+            loading={loading}
           >
             Subscribe
           </SlButton>
@@ -83,7 +77,69 @@ const SubscriptionCard = ({
       <style>{css}</style>
     </>
   );
+}
+
+const SubscriptionCard = ({
+  tier,
+  planLabel,
+  planDetails,
+}: TierSubscription) => {
+  const [startSubscription, { data, isLoading, isSuccess, error }] =
+    useStartSubscriptionMutation();
+
+  const startSubscriptionEvent = () => {
+    startSubscription(subscriptionPriceIds[tier]);
+  };
+
+  useEffect(() => {
+    console.log("Got the location to redirect from stripe");
+    console.log(data);
+    if (data?.location) {
+      window.location.replace(data.location);
+    }
+  }, [data]);
+
+  return (
+    <SubscripitonInfoCard
+      planDetails={planDetails}
+      planLabel={planLabel}
+      loading={isLoading}
+      startSubscriptionEvent={startSubscriptionEvent}
+    />
+  );
 };
+
+function UpgradeSubscriptionCard({
+  tier,
+  planLabel,
+  planDetails,
+}: TierSubscription) {
+  const [upgradeSubscription, { isLoading, isSuccess }] =
+    useUpgradeSubscriptionMutation();
+
+  const navigate = useNavigate();
+
+  const startSubscriptionEvent = () => {
+    upgradeSubscription(subscriptionPriceIds[tier]);
+  };
+
+  if (isSuccess) {
+    return (
+      <div>
+        <SlAlert>Subscription successfully updated</SlAlert>
+        <SlButton onClick={() => navigate("/")}>Close</SlButton>
+      </div>
+    );
+  }
+  return (
+    <SubscripitonInfoCard
+      planDetails={planDetails}
+      planLabel={planLabel}
+      loading={isLoading}
+      startSubscriptionEvent={startSubscriptionEvent}
+    />
+  );
+}
 
 function getTierDisplayName(tier: string): string {
   switch (tier) {
@@ -151,7 +207,7 @@ function ChangeSubscriptionInfo() {
   }, [data]);
   return (
     <div>
-      <div>Change the payment method, upgrade or cancel the subscription</div>
+      <div>Change the payment method or cancel the subscription</div>
       <SlButton loading={isLoading} onClick={() => changeSubscription()}>
         Change
       </SlButton>

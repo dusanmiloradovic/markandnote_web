@@ -108,6 +108,13 @@ export const threadInfoApi = createApi({
       }),
       invalidatesTags: ["SubscriptionInfo"],
     }),
+    upgradeSubscription: builder.mutation<void, string>({
+      query: (priceId: string) => ({
+        url: `upgrade-subscription?priceId=${priceId}`,
+        method: "POST",
+      }),
+      invalidatesTags: ["SubscriptionInfo"],
+    }),
   }),
 });
 
@@ -126,4 +133,5 @@ export const {
   useStartSubscriptionMutation,
   useGetSubscriptionInfoQuery,
   useChangeSubscriptionMutation,
+  useUpgradeSubscriptionMutation,
 } = threadInfoApi;
