@@ -44,11 +44,13 @@ function SubscripitonInfoCard({
   planLabel,
   loading,
   startSubscriptionEvent,
+  buttonLabel,
 }: {
   planDetails: string[];
   planLabel: string;
   loading: boolean;
   startSubscriptionEvent: () => void;
+  buttonLabel?: string;
 }) {
   return (
     <>
@@ -69,7 +71,7 @@ function SubscripitonInfoCard({
             onClick={startSubscriptionEvent}
             loading={loading}
           >
-            Subscribe
+            {buttonLabel ?? "Subscribe"}
           </SlButton>
         </div>
       </SlCard>
@@ -137,6 +139,7 @@ function UpgradeSubscriptionCard({
       planLabel={planLabel}
       loading={isLoading}
       startSubscriptionEvent={startSubscriptionEvent}
+      buttonLabel={"Upgrade"}
     />
   );
 }
@@ -215,6 +218,27 @@ function ChangeSubscriptionInfo() {
   );
 }
 
+function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
+  // TODO this is valid until I introduce the tier 3
+  return (
+    <div>
+      <div>
+        You are currently subscribed to Private plan. Upgrade to get more of
+        Mark and Note
+      </div>
+      <UpgradeSubscriptionCard
+        tier={"tier2"}
+        planLabel={"Sharing plan"}
+        planDetails={[
+          "Private highlights and comments",
+          "Invite others",
+          "Share and discuss",
+        ]}
+      />
+    </div>
+  );
+}
+
 export default function SubscriptionCheckout() {
   const { data: subscriptionInfo, isLoading: subsriptionInfoLoading } =
     useGetSubscriptionInfoQuery();
@@ -235,7 +259,12 @@ export default function SubscriptionCheckout() {
       {subscriptionInfo.usertype === "freeTier" ? (
         <FreeTierSubscriptionInfo />
       ) : (
-        <ChangeSubscriptionInfo />
+        <div>
+          {subscriptionInfo.usertype === "tier1" ? (
+            <UpgradeSubscriptionInfo userInfo={subscriptionInfo} />
+          ) : null}
+          <ChangeSubscriptionInfo />
+        </div>
       )}
     </div>
   );
