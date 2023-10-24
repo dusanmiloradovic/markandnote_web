@@ -265,3 +265,27 @@ area::-webkit-scrollbar-thumb {
         grid-template-rows: 100px auto 50px;
     }
 }
+
+.subscriptionSection{
+    margin-top: 2em;
+}
+
+.subscriptionTitle{
+    margin-bottom: 1em;
+    font-weight: 600;
+}
+
+.subscriptionTitleThin{
+    margin-bottom: 1em;
+}
+
+.subscriptionCards{
+    display: flex;
+    justify-content: flex-start;
+
+    align-items: start;
+}
+
+.subscriptionCards > * {
+    margin-right: 2em;
+}

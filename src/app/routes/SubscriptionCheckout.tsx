@@ -11,6 +11,7 @@ import { useEffect } from "react";
 import { SubscriptionInfo } from "../types";
 import { useNavigate } from "react-router-dom";
 import { SlAlert } from "@shoelace-style/shoelace/dist/react";
+import SlDivider from "@shoelace-style/shoelace/dist/react/divider";
 
 const subscriptionPriceIds: Record<"tier1" | "tier2", string> = {
   tier1: process.env.REACT_APP_PRODUCT_TIER1!,
@@ -174,26 +175,28 @@ function UserSubscriptionDisplay({ userInfo }: { userInfo: SubscriptionInfo }) {
 
 function FreeTierSubscriptionInfo() {
   return (
-    <>
-      <div>
+    <div className={"subscriptionSection"}>
+      <div className={"subscriptionTitle"}>
         You are currently using the free plan. Switch to paid plan to get the
         most of Mark and Note
       </div>
-      <SubscriptionCard
-        tier={"tier1"}
-        planLabel={"Private plan"}
-        planDetails={["Private highlights and comments"]}
-      />
-      <SubscriptionCard
-        tier={"tier2"}
-        planLabel={"Sharing plan"}
-        planDetails={[
-          "Private highlights and comments",
-          "Invite others",
-          "Share and discuss",
-        ]}
-      />
-    </>
+      <div className={"subscriptionCards"}>
+        <SubscriptionCard
+          tier={"tier1"}
+          planLabel={"Private plan"}
+          planDetails={["Private highlights and comments"]}
+        />
+        <SubscriptionCard
+          tier={"tier2"}
+          planLabel={"Sharing plan"}
+          planDetails={[
+            "Private highlights and comments",
+            "Invite others",
+            "Share and discuss",
+          ]}
+        />
+      </div>
+    </div>
   );
 }
 
@@ -209,8 +212,10 @@ function ChangeSubscriptionInfo() {
     }
   }, [data]);
   return (
-    <div>
-      <div>Change the payment method or cancel the subscription</div>
+    <div className={"subscriptionSection"}>
+      <div className={"subscriptionTitleThin"}>
+        Change the payment method or cancel the subscription
+      </div>
       <SlButton loading={isLoading} onClick={() => changeSubscription()}>
         Change
       </SlButton>
@@ -221,8 +226,8 @@ function ChangeSubscriptionInfo() {
 function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
   // TODO this is valid until I introduce the tier 3
   return (
-    <div>
-      <div>
+    <div className={"subscriptionSection"}>
+      <div className={"subscriptionTitle"}>
         You are currently subscribed to Private plan. Upgrade to get more of
         Mark and Note
       </div>
@@ -256,6 +261,7 @@ export default function SubscriptionCheckout() {
   return (
     <div>
       <UserSubscriptionDisplay userInfo={subscriptionInfo} />
+      <SlDivider />
       {subscriptionInfo.usertype === "freeTier" ? (
         <FreeTierSubscriptionInfo />
       ) : (
@@ -263,6 +269,7 @@ export default function SubscriptionCheckout() {
           {subscriptionInfo.usertype === "tier1" ? (
             <UpgradeSubscriptionInfo userInfo={subscriptionInfo} />
           ) : null}
+          <SlDivider />
           <ChangeSubscriptionInfo />
         </div>
       )}

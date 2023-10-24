@@ -1,22 +1,19 @@
 import SlButton from "@shoelace-style/shoelace/dist/react/button";
-import SlCard from "@shoelace-style/shoelace/dist/react/card";
 import { detect } from "detect-browser";
 import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
 import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 
 const css = `
   .card-footer {
-    width:100%
-  }
-
-  .card-footer [slot="footer"] {
-    display: flex;
+    width:100%;
+    display:flex;
+    flex-direction: row;
     justify-content: space-between;
     align-items: center;
   }
 `;
 
-export default () => {
+export default function AddToBrowser() {
   if (/Android|iPhone/i.test(navigator.userAgent)) {
     // This checks if the current device is in fact mobile
     return null; // no extensions for mobile browsers (yet)
@@ -33,35 +30,27 @@ export default () => {
   }
   if (!buttonName) {
     return (
-      <>
-        <SlCard className="card-footer">
-          <SlAlert variant="warning" open>
-            <SlIcon slot="icon" name="exclamation-triangle" />
-            Link And Note currently doesn't work on your browser. Use Chrome or
-            Edge for now
-          </SlAlert>
-        </SlCard>
-
-        <style>{css}</style>
-      </>
+      <SlAlert variant="warning" open>
+        <SlIcon slot="icon" name="exclamation-triangle" />
+        Link And Note currently doesn't work on your browser. Use Chrome or Edge
+        for now
+      </SlAlert>
     );
   }
   return (
     <>
-      <SlCard className="card-footer">
-        <SlAlert variant="primary" open>
-          <SlIcon slot="icon" name="info-circle" />
-          Note, discuss and share. Works on any website.
-        </SlAlert>
-
-        <div slot="footer">
-          <SlButton slot="footer" variant="primary">
-            {buttonName && `Add to ${buttonName}`}
-          </SlButton>
+      <SlAlert variant="primary" open>
+        <SlIcon slot="icon" name="info-circle" />
+        <div className="card-footer">
+          <div>Note, discuss and share. Works on any website.</div>
+          <div>
+            <SlButton slot="footer" variant="primary">
+              {buttonName && `Add to ${buttonName}`}
+            </SlButton>
+          </div>
         </div>
-      </SlCard>
-
+      </SlAlert>
       <style>{css}</style>
     </>
   );
-};
+}
