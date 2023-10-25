@@ -10,7 +10,8 @@ import {
 import { useEffect } from "react";
 import { SubscriptionInfo } from "../types";
 import { useNavigate } from "react-router-dom";
-import { SlAlert } from "@shoelace-style/shoelace/dist/react";
+import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
+import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import SlDivider from "@shoelace-style/shoelace/dist/react/divider";
 
 const subscriptionPriceIds: Record<"tier1" | "tier2", string> = {
@@ -245,6 +246,7 @@ function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
 }
 
 export default function SubscriptionCheckout() {
+  const navigate = useNavigate();
   const { data: subscriptionInfo, isLoading: subsriptionInfoLoading } =
     useGetSubscriptionInfoQuery();
   if (subsriptionInfoLoading) {
@@ -260,6 +262,12 @@ export default function SubscriptionCheckout() {
 
   return (
     <div>
+      <div>
+        <SlButton variant="text" size="large" onClick={() => navigate(-1)}>
+          <SlIcon slot="prefix" name="arrow-left"></SlIcon>
+          Go Back
+        </SlButton>
+      </div>
       <UserSubscriptionDisplay userInfo={subscriptionInfo} />
       <SlDivider />
       {subscriptionInfo.usertype === "freeTier" ? (
