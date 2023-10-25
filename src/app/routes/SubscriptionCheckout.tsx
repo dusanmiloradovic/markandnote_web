@@ -267,9 +267,12 @@ export default function SubscriptionCheckout() {
       ) : (
         <div>
           {subscriptionInfo.usertype === "tier1" ? (
-            <UpgradeSubscriptionInfo userInfo={subscriptionInfo} />
+            <>
+              <UpgradeSubscriptionInfo userInfo={subscriptionInfo} />
+              <SlDivider />
+            </>
           ) : null}
-          <SlDivider />
+
           <ChangeSubscriptionInfo />
         </div>
       )}
