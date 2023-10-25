@@ -11,6 +11,7 @@ export default function AppHolder({ noExtension }: { noExtension: boolean }) {
   );
   const isInvitations = useMatch("/invitations");
   const isContacts = useMatch("/invited-contacts");
+  const isAccount = useMatch("/subscribe");
 
   return (
     <div className="root">
@@ -22,11 +23,13 @@ export default function AppHolder({ noExtension }: { noExtension: boolean }) {
       <div className={"noExtension"}>
         {noExtension && <AddToBrowser key={"addToBrowser"} />}
       </div>
-      <div className="userInfo">
-        <div className="profile">
-          <Link to={"/subscribe"}>Account</Link>
+      {!isAccount ? (
+        <div className="userInfo">
+          <div className="profile">
+            <Link to={"/subscribe"}>Account</Link>
+          </div>
         </div>
-      </div>
+      ) : null}
 
       <div className="area">
         <Outlet />
@@ -34,17 +37,19 @@ export default function AppHolder({ noExtension }: { noExtension: boolean }) {
       <div className={currentThread ? "righto selected" : "righto"}>
         {currentThread && <Comments {...currentThread} />}
       </div>
-      <nav className="nav">
-        <div className={!isContacts && !isInvitations ? "menuSelected" : ""}>
-          <Link to="/">Discussions</Link>
-        </div>
-        <div className={isInvitations ? "menuSelected" : ""}>
-          <Link to={"/invitations"}>Invitations</Link>
-        </div>
-        <div className={isContacts ? "menuSelected" : ""}>
-          <Link to={"/invited-contacts"}>Contacts</Link>
-        </div>
-      </nav>
+      {!isAccount ? (
+        <nav className="nav">
+          <div className={!isContacts && !isInvitations ? "menuSelected" : ""}>
+            <Link to="/">Discussions</Link>
+          </div>
+          <div className={isInvitations ? "menuSelected" : ""}>
+            <Link to={"/invitations"}>Invitations</Link>
+          </div>
+          <div className={isContacts ? "menuSelected" : ""}>
+            <Link to={"/invited-contacts"}>Contacts</Link>
+          </div>
+        </nav>
+      ) : null}
     </div>
   );
 }
