@@ -1,21 +1,15 @@
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import {
-  createApi,
-  fetchBaseQuery,
-  TagDescription,
-} from "@reduxjs/toolkit/query/react";
-import {
-  ThreadInfo,
-  Comment,
-  ThreadWithInvite,
-  Invite,
   AcceptInvite,
-  ThreadInfoDisplayWithAccept,
-  ThreadInfoDisplay,
+  Comment,
+  Invite,
   Location,
   SubscriptionInfo,
+  ThreadInfo,
+  ThreadInfoDisplay,
+  ThreadInfoDisplayWithAccept,
 } from "../types";
 import { Auth } from "aws-amplify";
-import { BaseQueryArg } from "@reduxjs/toolkit/dist/query/baseQueryTypes";
 
 const rootApiURL = process.env.REACT_APP_ROOT_API_URL;
 export const threadInfoApi = createApi({
