@@ -1,7 +1,8 @@
 import { useGetInviteForATemporaryUserQuery } from "../apis/threads";
 import { useParams } from "react-router";
 import ThreadDisplay from "../components/ThreadDisplay";
-import { SlAlert, SlIcon } from "@shoelace-style/shoelace/dist/react";
+import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
+import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 
 export function Invite() {
   const { userId } = useParams();

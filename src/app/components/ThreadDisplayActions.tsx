@@ -1,19 +1,16 @@
-import {
-  SlIcon,
-  SlTooltip,
-  SlButton,
-  SlSpinner,
-} from "@shoelace-style/shoelace/dist/react";
+import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
+import SlTooltip from "@shoelace-style/shoelace/dist/react/tooltip";
+import SlButton from "@shoelace-style/shoelace/dist/react/button";
+import SlSpinner from "@shoelace-style/shoelace/dist/react/spinner";
 import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
-import { useDispatch, useSelector } from "react-redux";
-import { ThreadInfoDisplayWithAccept, ThreadInfoWithAccept } from "../types";
+import { useDispatch } from "react-redux";
+import { ThreadInfoDisplayWithAccept } from "../types";
 import {
   useAcceptOrRejectInvitationMutation,
   useLazyGetOneThreadQuery,
   useRemoveThreadMutation,
 } from "../apis/threads";
 import { useEffect } from "react";
-import { RootState } from "../store";
 
 const DELETE = "trash";
 const VISIT = "box-arrow-up-right";
@@ -21,8 +18,6 @@ const SHARE = "share";
 const COMMENTS = "journal-text";
 const ACCEPT = "check2-square";
 const REJECT = "x-square";
-
-const applicationRoot = process.env.REACT_APP_APPLICATION_ROOT;
 export default function ThreadDisplayActions({
   threadInfo,
 }: {

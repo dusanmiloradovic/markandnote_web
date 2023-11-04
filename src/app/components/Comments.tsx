@@ -1,11 +1,7 @@
-import { ThreadInfo, ThreadInfoDisplay } from "../types";
+import { Comment, ThreadInfoDisplay } from "../types";
 import { useGetCommentsQuery, useGetOneThreadQuery } from "../apis/threads";
-import { Comment } from "../types";
-import {
-  SlIcon,
-  SlSkeleton,
-  SlButton,
-} from "@shoelace-style/shoelace/dist/react";
+import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
+import SlSkeleton from "@shoelace-style/shoelace/dist/react/skeleton";
 import { removeCurrentThread } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { sanitize } from "isomorphic-dompurify";

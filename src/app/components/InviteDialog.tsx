@@ -1,9 +1,7 @@
-import {
-  SlAlert,
-  SlButton,
-  SlDialog,
-  SlIcon,
-} from "@shoelace-style/shoelace/dist/react";
+import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
+import SlButton from "@shoelace-style/shoelace/dist/react/button";
+import SlDialog from "@shoelace-style/shoelace/dist/react/dialog";
+import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store";
 import { removeThreadToShare } from "../slices/threadInfo";

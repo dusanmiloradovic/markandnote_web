@@ -14,7 +14,6 @@ import AppHolder from "./app/components/AppHolder";
 import { setCurrentUser } from "./app/slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { useLocation } from "react-router";
-import { getSearchParamsForLocation } from "react-router-dom/dist/dom";
 
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/"
@@ -43,14 +42,14 @@ type UserInfo = {
 // TODO check if the extension is installed in chrome
 // also check what happens if the user browser is edge
 
-function sendLoginInfoToExtenison(userInfo: UserInfo) {
+async function sendLoginInfoToExtension(userInfo: UserInfo) {
   const docbookmarkExtensionId = localStorage.getItem("extensionId");
   if (!docbookmarkExtensionId) {
     console.log("Could not find an extension to send the login message to");
     return;
   }
   try {
-    chrome.runtime.sendMessage(docbookmarkExtensionId!, {
+    await chrome.runtime.sendMessage(docbookmarkExtensionId!, {
       message: "login",
       userInfo,
     });
@@ -60,14 +59,16 @@ function sendLoginInfoToExtenison(userInfo: UserInfo) {
   }
 }
 
-function sendLogoffToExtension() {
+async function sendLogoffToExtension() {
   const docbookmarkExtensionId = localStorage.getItem("extensionId");
   if (!docbookmarkExtensionId) {
     console.log("Could not find an extension to send the login message to");
     return;
   }
   try {
-    chrome.runtime.sendMessage(docbookmarkExtensionId, { message: "logoff" });
+    await chrome.runtime.sendMessage(docbookmarkExtensionId, {
+      message: "logoff",
+    });
   } catch (error) {
     console.log("error when sending the log off information to the extension");
   }
@@ -100,7 +101,7 @@ function App(props?: AmplifyProps) {
       sub?: string;
     } = decodedTokenPayload;
 
-    const userName = decodedTokenPayload["congnito:username"];
+    //const userName = decodedTokenPayload["congnito:username"];
     console.log(decodedTokenPayload);
     const _userInfo: UserInfo = {
       name: idTokenPayload.name,
@@ -113,7 +114,9 @@ function App(props?: AmplifyProps) {
     localStorage.setItem("cognitoUserInfo", JSON.stringify(_userInfo));
     const devices = await Auth.currentSession();
     console.log(devices);
-    sendLoginInfoToExtenison(_userInfo);
+    sendLoginInfoToExtension(_userInfo).catch((err) => {
+      console.error(err);
+    });
   };
 
   const { isPassedToWithAuthenticator, signOut, user } = props!;
@@ -121,11 +124,10 @@ function App(props?: AmplifyProps) {
     console.log(`Get user info for the user ${user}`);
     console.log(user);
     dispatch(setCurrentUser(user.username));
-    getUserInfo();
+    getUserInfo().catch((err) => console.error(err));
   }, [user]);
   useEffect(() => {
     if (location.search && location.search?.indexOf("extensionId")) {
-      console.log("!!!!");
       const searchParams = new URLSearchParams(location.search);
       localStorage.setItem("extensionId", searchParams.get("extensionId")!);
       localStorage.setItem("searchQry", location.search);
@@ -142,7 +144,7 @@ function App(props?: AmplifyProps) {
       setNoExtension(true);
       localStorage.setItem("noExtension", "true"); // for the webpage (outside this application) to display this
     }
-  });
+  }, []);
   if (!props) return <div />;
   if (!isPassedToWithAuthenticator) {
     console.log(`isPassedToWithAuthenticator was not provided`);
@@ -172,11 +174,11 @@ Hub.listen("auth", (data) => {
     case "signOut":
       console.log("removing congitoUserInfo");
       localStorage.removeItem("cognitoUserInfo");
-      sendLogoffToExtension();
+      sendLogoffToExtension().catch((err) => console.error(err));
       break;
     case "oAuthSignOut":
       localStorage.removeItem("cognitoUserInfo");
-      sendLogoffToExtension();
+      sendLogoffToExtension().catch((err) => console.error(err));
       break;
     case "signIn_failure":
       localStorage.removeItem("cognitoUserInfo");

@@ -100,7 +100,7 @@
     "@types/chrome": "^0.0.200",
     "@types/react-autosuggest": "^10.1.6"
   },
-  "proxy": "https://hbte0mu35f.execute-api.us-east-1.amazonaws.com/",
+  "proxy": "https://tagthissite.com/api",
   "jest": {
     "roots": [
       "<rootDir>/src"

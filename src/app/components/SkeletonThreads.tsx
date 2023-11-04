@@ -1,4 +1,4 @@
-import { SlSkeleton } from "@shoelace-style/shoelace/dist/react";
+import SlSkeleton from "@shoelace-style/shoelace/dist/react/skeleton";
 
 export default function SkeletonThreads() {
   const css = `.areagridcontent sl-skeleton{

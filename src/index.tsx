@@ -5,7 +5,7 @@ import App from "./App";
 import reportWebVitals from "./reportWebVitals";
 import { store } from "./app/store";
 import { Provider } from "react-redux";
-import { createBrowserRouter, RouterProvider } from "react-router-dom";
+import { createHashRouter, RouterProvider } from "react-router-dom";
 import Home from "./app/routes/Home";
 import Invitations from "./app/routes/invitations";
 import { Invite } from "./app/routes/invite";
@@ -14,7 +14,7 @@ import SubscriptionCheckout from "./app/routes/SubscriptionCheckout";
 
 const rootDomEl = document.getElementById("root") as HTMLElement;
 
-const router = createBrowserRouter([
+const router = createHashRouter([
   {
     path: "/",
     element: <App />,
