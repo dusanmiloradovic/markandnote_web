@@ -71,8 +71,8 @@ module.exports = {
   appWebpackCache: resolveApp("node_modules/.cache"),
   appTsBuildInfoFile: resolveApp("node_modules/.cache/tsconfig.tsbuildinfo"),
   swSrc: resolveModule(resolveApp, "src/service-worker"),
-  webSiteRootIndexJs: resolveApp("website/components/pageLoad"),
-  websitePlansIndexJs: resolveApp("website/components/pageLoad"),
+  webSiteRootIndexJs: resolveApp("src/website/components/pageLoad"),
+  websitePlansIndexJs: resolveApp("src/website/components/pageLoad"),
   publicUrlOrPath,
 };
 
