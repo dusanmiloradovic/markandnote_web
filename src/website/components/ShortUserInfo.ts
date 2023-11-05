@@ -1,4 +1,4 @@
-import { SubscriptionInfo } from "../../src/app/types";
+import { SubscriptionInfo } from "../../app/types";
 
 export class ShortUserInfo extends HTMLElement {
   constructor() {
