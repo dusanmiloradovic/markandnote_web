@@ -14,6 +14,7 @@ import AppHolder from "./app/components/AppHolder";
 import { setCurrentUser } from "./app/slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { useLocation } from "react-router";
+import { useGetSubscriptionInfoQuery } from "./app/apis/threads";
 
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/"
@@ -93,6 +94,9 @@ function App(props?: AmplifyProps) {
 
   let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const [noExtension, setNoExtension] = useState(false);
+  const { data: subscriptionInfo } = useGetSubscriptionInfoQuery(undefined, {
+    skip: !userInfo,
+  });
   const getUserInfo = async () => {
     const userSession: CognitoUserSession = await Auth.currentSession();
     const decodedTokenPayload = userSession.getIdToken().decodePayload();
@@ -133,6 +137,18 @@ function App(props?: AmplifyProps) {
       localStorage.setItem("searchQry", location.search);
     }
   }, [location]);
+  useEffect(() => {
+    if (subscriptionInfo) {
+      localStorage.setItem(
+        "subscriptionInfo",
+        JSON.stringify(subscriptionInfo)
+      );
+    }
+  }, [subscriptionInfo]);
+  useEffect(() => {
+    if (userInfo) {
+    }
+  }, [userInfo]);
   useLayoutEffect(() => {
     const el = document.getElementsByTagName(
       "display-comments"
