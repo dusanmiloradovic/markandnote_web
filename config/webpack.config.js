@@ -11,7 +11,8 @@ const TerserPlugin = require("terser-webpack-plugin");
 const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 const { WebpackManifestPlugin } = require("webpack-manifest-plugin");
-const InterpolateHtmlPlugin = require("react-dev-utils/InterpolateHtmlPlugin");
+//const InterpolateHtmlPlugin = require("react-dev-utils/InterpolateHtmlPlugin");
+const InterpolateHtmlPlugin = require("interpolate-html-plugin");
 const WorkboxWebpackPlugin = require("workbox-webpack-plugin");
 const ModuleScopePlugin = require("react-dev-utils/ModuleScopePlugin");
 const getCSSModuleLocalIdent = require("react-dev-utils/getCSSModuleLocalIdent");
@@ -200,11 +201,13 @@ module.exports = function (webpackEnv) {
       : isEnvDevelopment && "cheap-module-source-map",
     // These are the "entry points" to our application.
     // This means they will be the "root" imports that are included in JS bundle.
-    entry: {
-      main: paths.appIndexJs,
-      index: paths.webSiteRootIndexJs,
-      plans: paths.webSiteRootIndexJs,
-    },
+    entry: isEnvProduction
+      ? {
+          main: paths.appIndexJs,
+          index: paths.webSiteRootIndexJs,
+          plans: paths.webSiteRootIndexJs,
+        }
+      : { main: paths.appIndexJs },
     output: {
       // The build folder.
       path: paths.appBuild,
@@ -325,21 +328,21 @@ module.exports = function (webpackEnv) {
         }),
         ...(modules.webpackAliases || {}),
       },
-      // plugins: [
-      //   // Prevents users from importing files from outside of src/ (or node_modules/).
-      //   // This often causes confusion because we only process files within src/ with babel.
-      //   // To fix this, we prevent you from importing files out of src/ -- if you'd like to,
-      //   // please link the files into your node_modules/ and let module-resolution kick in.
-      //   // Make sure your source files are compiled, as they will not be processed in any way.
-      //   new ModuleScopePlugin(paths.appSrc, [
-      //     paths.appPackageJson,
-      //     reactRefreshRuntimeEntry,
-      //     reactRefreshWebpackPluginRuntimeEntry,
-      //     babelRuntimeEntry,
-      //     babelRuntimeEntryHelpers,
-      //     babelRuntimeRegenerator,
-      //   ]),
-      // ],
+      plugins: [
+        // Prevents users from importing files from outside of src/ (or node_modules/).
+        // This often causes confusion because we only process files within src/ with babel.
+        // To fix this, we prevent you from importing files out of src/ -- if you'd like to,
+        // please link the files into your node_modules/ and let module-resolution kick in.
+        // Make sure your source files are compiled, as they will not be processed in any way.
+        new ModuleScopePlugin(paths.appSrc, [
+          paths.appPackageJson,
+          reactRefreshRuntimeEntry,
+          reactRefreshWebpackPluginRuntimeEntry,
+          babelRuntimeEntry,
+          babelRuntimeEntryHelpers,
+          babelRuntimeRegenerator,
+        ]),
+      ],
     },
     module: {
       strictExportPresence: true,
@@ -596,18 +599,20 @@ module.exports = function (webpackEnv) {
             : undefined
         )
       ),
-      new HtmlWebpackPlugin({
-        inject: "body",
-        template: paths.webpageIndexHtml,
-        chunks: ["index"],
-        filename: "index.html",
-      }),
-      new HtmlWebpackPlugin({
-        inject: "body",
-        template: paths.webpageIndexHtml,
-        chunks: ["plans"],
-        filename: "plans.html",
-      }),
+      isEnvProduction &&
+        new HtmlWebpackPlugin({
+          inject: "body",
+          template: paths.webpageIndexHtml,
+          chunks: ["index"],
+          filename: "index.html",
+        }),
+      isEnvProduction &&
+        new HtmlWebpackPlugin({
+          inject: "body",
+          template: paths.webpageIndexHtml,
+          chunks: ["plans"],
+          filename: "plans.html",
+        }),
       // Inlines the webpack runtime script. This script is too small to warrant
       // a network request.
       // https://github.com/facebook/create-react-app/issues/5358
@@ -619,7 +624,8 @@ module.exports = function (webpackEnv) {
       // <link rel="icon" href="%PUBLIC_URL%/favicon.ico">
       // It will be an empty string unless you specify "homepage"
       // in `package.json`, in which case it will be the pathname of that URL.
-      // new InterpolateHtmlPlugin(HtmlWebpackPlugin, env.raw),
+      //new InterpolateHtmlPlugin(HtmlWebpackPlugin, env.raw),
+      new InterpolateHtmlPlugin({ PUBLIC_URL: "public" }),
       // This gives some necessary context to module not found errors, such as
       // the requesting resource.
       new ModuleNotFoundPlugin(paths.appPath),

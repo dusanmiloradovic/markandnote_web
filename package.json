@@ -72,7 +72,7 @@
     "typescript": "^4.9.5",
     "web-vitals": "^2.1.4",
     "webpack": "^5.76.0",
-    "webpack-dev-server": "^4.6.0",
+    "webpack-dev-server": "^4.15.1",
     "webpack-manifest-plugin": "^4.0.2",
     "workbox-webpack-plugin": "^6.4.1"
   },
@@ -93,11 +93,17 @@
       "not dead",
       "not op_mini all"
     ],
-    "development": []
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
   },
   "devDependencies": {
     "@types/chrome": "^0.0.200",
-    "@types/react-autosuggest": "^10.1.6"
+    "@types/react-autosuggest": "^10.1.6",
+    "interpolate-html-plugin": "^4.0.0",
+    "webpack-cli": "^5.1.4"
   },
   "proxy": "https://tagthissite.com/api",
   "jest": {
