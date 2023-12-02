@@ -609,7 +609,7 @@ module.exports = function (webpackEnv) {
       isEnvProduction &&
         new HtmlWebpackPlugin({
           inject: "body",
-          template: paths.webpageIndexHtml,
+          template: paths.webpagePlansHtml,
           chunks: ["plans"],
           filename: "plans.html",
         }),

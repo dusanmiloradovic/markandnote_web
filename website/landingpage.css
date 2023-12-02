@@ -1,0 +1,54 @@
+
+html,
+body,
+.container {
+    height: 100%;
+    margin:0;
+    box-sizing: border-box;
+}
+
+.container {
+    display: grid;
+    grid-template-columns: 2fr 12fr 2fr 4fr 20fr 1fr;
+    grid-template-rows: 3fr 7fr 1fr 2fr 9fr 2fr 1fr;
+    height: 100%;
+    grid-template-areas:
+            "header header header header header header"
+            ". download sharediscuss sharediscuss sharediscuss ."
+            ". download shareup-left share-middle share-right right-edge"
+            ". highlightup sharedown-left share-middle share-right right-edge"
+            ". highlight highlight . comment right-edge"
+            ". . . . comment right-edge"
+            "footer footer footer footer footer footer"
+      ;
+}
+
+.header{
+    grid-area: header;
+}
+
+.download{
+    grid-area: download;
+}
+
+.shareanddiscuss{
+    background-color: #D8F0F8;
+    grid-area: sharediscuss-start / sharediscuss-start / share-right-end / share-right-end;
+    z-index:3;
+}
+
+.footer{
+    grid-area: footer;
+}
+
+.highlight{
+    background-color: #FBE083;
+    grid-area: highlightup-start / highlightup-start / highlight-end / highlight-end;
+}
+
+.comment {
+    background-color: #FFACAC;
+    grid-area: share-right-start / share-right-start / comment-end / right-edge-end;
+}
+
+
