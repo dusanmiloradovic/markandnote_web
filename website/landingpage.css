@@ -3,8 +3,14 @@ html,
 body,
 .container {
     height: 100%;
-    margin:0;
+    margin: 0;
     box-sizing: border-box;
+    font-size: 20px;
+}
+
+img {
+    max-width: 100%;
+    max-height: 100%;
 }
 
 .container {
@@ -19,36 +25,196 @@ body,
             ". highlightup sharedown-left share-middle share-right right-edge"
             ". highlight highlight . comment right-edge"
             ". . . . comment right-edge"
-            "footer footer footer footer footer footer"
-      ;
+            "footer footer footer footer footer footer";
 }
 
-.header{
+.flexedImage {
+    object-fit: contain;
+}
+
+.header {
     grid-area: header;
+    height: 5rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    font-family: 'Bitter', serif;
 }
 
-.download{
+.header .left {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.header .left img {
+    max-height: 3rem;
+}
+
+.header .right {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+    align-items: center;
+    justify-content: space-around;
+}
+
+.header .empty-filler {
+    flex: 1;
+}
+
+.download {
     grid-area: download;
 }
 
-.shareanddiscuss{
+.shareanddiscuss {
     background-color: #D8F0F8;
     grid-area: sharediscuss-start / sharediscuss-start / share-right-end / share-right-end;
-    z-index:3;
+    z-index: 3;
+    display: flex;
+    flex-direction: row;
 }
 
-.footer{
+.shareanddiscuss .image {
+    flex: 1;
+    background-image: url("./img/discuss.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-left: 0.75rem;
+    margin-top: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.shareanddiscuss .text {
+    flex: 2;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Blinker', sans-serif;
+}
+
+.shareanddiscuss .text .title {
+    flex: 1;
+    font-size: 32px;
+    font-weight: bold;
+    margin-left: 1.5em;
+    margin-top: 0.5em;
+    opacity: 54%;
+}
+
+.shareanddiscuss .text .body {
+    flex: 1;
+    margin-left: 6em;
+    max-width: 30%;
+}
+
+.shareanddiscuss .text .empty {
+    flex: 2;
+}
+
+.footer {
     grid-area: footer;
 }
 
-.highlight{
+.highlight {
     background-color: #FBE083;
     grid-area: highlightup-start / highlightup-start / highlight-end / highlight-end;
+    display: flex;
+    flex-direction: column;
+}
+
+.highlight .image {
+    flex: 2;
+    margin: 1.25rem 4.5rem 0.75rem 0.75rem;
+    max-height: 100%;
+    max-width: 100%;
+    background-image: url("./img/highlight.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+
+.highlight .text {
+    flex: 1;
+    display: flex;
+    flex-direction: row;
+    font-family: 'Blinker', sans-serif;
+}
+
+.highlight .text .first-child {
+    align-self: flex-start;
+    font-size: 32px;
+    margin-left: 0.5em;
+    font-weight: bold;
+    opacity: 54%;
+}
+
+.highlight .text .last-child {
+    align-self: flex-end;
+    margin-bottom: 1em;
+    margin-right: 1em;
+    margin-left: 1em;
 }
 
 .comment {
     background-color: #FFACAC;
     grid-area: share-right-start / share-right-start / comment-end / right-edge-end;
+    display: flex;
+    flex-direction: row;
 }
 
+.comment .text {
+    flex: 1;
+    flex-direction: column;
+    font-family: 'Blinker', sans-serif;
+    display: flex;
+    margin-left: 2rem;
+}
+
+.comment .imageholder {
+    flex: 2;
+    padding-left: 20%;
+    padding-top: 0.5em;
+    padding-bottom: 4em;
+    position: relative;
+    padding-right: 30px;
+}
+
+.comment .imageholder .image {
+    background-image: url("./img/comment.png");
+    background-size: contain;
+    background-repeat: no-repeat;
+    height: 100%;
+    width: 100%;
+    position: relative;
+    z-index: 11;
+    right: 10%;
+    float: right;
+    right: 0;
+    background-position: right;
+    padding-right: 1em;
+}
+
+.comment .text .header {
+    flex: 1;
+    font-size: 32px;
+    opacity: 54%;
+    font-weight: bold;
+    margin-top: 1rem;
+}
+
+.comment .text .blanktop {
+    flex: 2;
+}
+
+.comment .text .body {
+    flex: 2;
+    margin-top: 1.5em;
+}
+
+.comment .text .footer {
+    flex: 3;
+}
 
