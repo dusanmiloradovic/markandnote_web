@@ -83,6 +83,7 @@ img {
     z-index: 3;
     display: flex;
     flex-direction: row;
+    border-radius: 10px;
 }
 
 .shareanddiscuss .image {
@@ -92,7 +93,7 @@ img {
     background-repeat: no-repeat;
     margin-left: 0.75rem;
     margin-top: 0.5rem;
-    margin-bottom: 2rem;
+    margin-bottom: 0.5rem;
 }
 
 .shareanddiscuss .text {
@@ -130,6 +131,7 @@ img {
     grid-area: highlightup-start / highlightup-start / highlight-end / highlight-end;
     display: flex;
     flex-direction: column;
+    border-radius:10px;
 }
 
 .highlight .image {
@@ -170,6 +172,7 @@ img {
     grid-area: share-right-start / share-right-start / comment-end / right-edge-end;
     display: flex;
     flex-direction: row;
+    border-radius: 10px;
 }
 
 .comment .text {
