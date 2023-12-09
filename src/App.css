@@ -235,6 +235,10 @@ area::-webkit-scrollbar-thumb {
     padding-left: 1em;
 }
 
+.logo img{
+    margin-left: 0.5em;
+    max-height: 3rem;
+}
 .nav div:hover {
     background: var(--sl-color-gray-100);
 }

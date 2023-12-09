@@ -4,6 +4,7 @@ import { Comments } from "./Comments";
 import { Outlet, useMatch } from "react-router";
 import { Link } from "react-router-dom";
 import AddToBrowser from "./AddToBrowser";
+import logoimg from "../../assets/logo-no-background.svg";
 
 export default function AppHolder({ noExtension }: { noExtension: boolean }) {
   const currentThread = useSelector(
@@ -17,7 +18,7 @@ export default function AppHolder({ noExtension }: { noExtension: boolean }) {
     <div className="root">
       <header className="header">
         <div key="logo" className="logo">
-          Mark And Note
+          <img src={logoimg} />
         </div>
       </header>
       <div className={"noExtension"}>
