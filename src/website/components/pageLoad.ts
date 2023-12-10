@@ -1,5 +1,4 @@
 import "./ShortUserInfo";
-import "../css/landingpage.css";
 import "./AddToBrowserButton";
 
 document.addEventListener("load", () => {
