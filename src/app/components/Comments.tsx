@@ -32,7 +32,7 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
   const { data: oneThread, isLoading: oneThreadLoading } = useGetOneThreadQuery(
     threadInfo.threadId
   );
-  console.log(comments);
+
   return (
     <div className={"visibleComments"}>
       <div

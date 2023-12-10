@@ -15,13 +15,12 @@ const css = `
 
 export default function AddToBrowser() {
   if (/Android|iPhone/i.test(navigator.userAgent)) {
-    // This checks if the current device is in fact mobile
+    // This checks if the current device is a mobile device
     return null; // no extensions for mobile browsers (yet)
   }
   const browser = detect();
   let buttonName: string | undefined = undefined;
   if (browser) {
-    console.log(browser);
     if (browser.name === "chrome") {
       buttonName = "Chrome";
     } else if (browser.name === "edge" || browser.name === "edge-chromium") {
