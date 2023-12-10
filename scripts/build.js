@@ -221,4 +221,8 @@ function copyPublicFolder() {
     dereference: true,
     filter: (file) => file !== paths.appHtml,
   });
+  fs.copySync(paths.webSitePath, paths.appBuild, {
+    dereference: true,
+    filter: (file) => !file.endsWith("html"),
+  });
 }

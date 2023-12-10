@@ -19,10 +19,24 @@ export class AddToBrowserButton extends HTMLElement {
         buttonName = "Edge";
       }
     }
+    const el = document.createElement("div");
     if (!buttonName) {
-      innerHTML = `<div>Your browser isn't supported yet. You can use Chrome or Edge for now</div>`;
+      innerHTML = `
+        <template>
+          <style>
+            :host{
+                max-width: 300px;
+                font-weight: normal;
+                margin-bottom: 1em;
+                font-size: 16px;
+            }
+           </style>
+         <div>Your browser isn't supported yet. You can use Chrome or Edge for now</div>
+        </template>`;
+      el.innerHTML = innerHTML;
     } else {
       innerHTML = `
+      <template>
         <style>
             :host {
                 width: 300px;
@@ -35,20 +49,20 @@ export class AddToBrowserButton extends HTMLElement {
                 margin-bottom: 0.5em;
             }
             :host div {
-                .downloadbutton div {
                 justify-content: center;
                 align-self: center;
                 width: 100%;
                 text-align: center;
-                }
             }
         </style>
             <div>Download for ${buttonName}</div>
+        </template>
         `;
-      const el = document.createElement("div");
       el.innerHTML = innerHTML;
-      return el.firstElementChild;
     }
+    return (el.firstElementChild as HTMLTemplateElement).content.cloneNode(
+      true
+    );
   }
 
   connectedCallback() {
