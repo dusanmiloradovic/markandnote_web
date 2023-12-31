@@ -56,7 +56,21 @@ export class ShortUserInfo extends HTMLElement {
             display: none;
         }
         .right.open{
-            display: block !important;
+            display: flex !important;
+            position: absolute;
+            z-index: 10;
+            background: #232f3e;
+            top: 3.5rem;
+            flex: ;
+            flex-direction: column;
+            width: 100%;
+            color: white;
+            padding-top: 1rem;
+        }
+        .right.open > a{
+            color: white;
+            height:2rem;
+            padding:0.25rem
         }
     }
     </style>
@@ -111,7 +125,7 @@ export class ShortUserInfo extends HTMLElement {
     const el = document.createElement("div");
     el.innerHTML = this.getTemplate();
     return (el.firstElementChild as HTMLTemplateElement).content.cloneNode(
-      true
+      true,
     );
   }
 
