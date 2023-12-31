@@ -51,6 +51,9 @@ export class ShortUserInfo extends HTMLElement {
     a:visited{
         color:black;
     }
+    .name {
+        
+    }
     @media (max-width:800px) {
         .right{
             display: none;
@@ -75,6 +78,10 @@ export class ShortUserInfo extends HTMLElement {
         }
         .right.open > a:last-child{
             padding-bottom: 8rem;
+        }
+        .name::after{
+            content: "${this.menuOpen ? " ▲" : " ▼"}";
+            font-size:10px;
         }
     }
     </style>
