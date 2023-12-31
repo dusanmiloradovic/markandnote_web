@@ -66,11 +66,15 @@ export class ShortUserInfo extends HTMLElement {
             width: 100%;
             color: white;
             padding-top: 1rem;
+            justify-content: start;
         }
         .right.open > a{
             color: white;
             height:2rem;
-            padding:0.25rem
+            padding: 0.25rem 0.25rem 0.25rem 1rem;
+        }
+        .right.open > a:last-child{
+            padding-bottom: 8rem;
         }
     }
     </style>
