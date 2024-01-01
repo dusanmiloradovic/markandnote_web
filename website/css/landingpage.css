@@ -256,4 +256,64 @@ img {
         width: 4rem;
         margin-left: 1rem;
     }
+    .container {
+        display: grid;
+        grid-gap: 0.75rem;
+        height: 100%;
+        padding: 0.5rem;
+        grid-template-columns: 1fr;
+        grid-template-rows: 3fr 3fr 7fr 7fr 7fr 1 fr;
+        grid-template-areas:
+            "header"
+            "download"
+            "sharediscuss"
+            "highlight"
+            "comment"
+            "footer"
+    }
+    .header .empty-filler{
+        display: none;
+    }
+    .shareanddiscuss{
+        grid-area: sharediscuss;
+        flex-direction: column-reverse;
+        margin: 0.5rem;
+    }
+    .shareanddiscuss .image {
+        margin-top: 1rem;
+        margin-left: 5px;
+        margin-right:5px;
+        margin-bottom:5px;
+        min-height: 300px;
+    }
+    .shareanddiscuss .text .body {
+        flex: 1;
+        /* margin-left: 6em; */
+        /* max-width: 30%; */
+        max-width: 100%;
+        margin-left: 1.5rem;
+    }
+    .shareanddiscuss .text .title {
+        margin-left: 1.5rem;
+    }
+    .highlight{
+        grid-area: highlight;
+        flex-direction: column-reverse;
+    }
+    .comment{
+        grid-area:comment;
+    }
+    .header {
+        justify-content: space-between;
+    }
+    .header .flex {
+        flex:3;
+    }
+    .highlight .text {
+        margin-top:0.5rem;
+    }
+    .highlight .image {
+        margin: 5px;
+        min-height:300px;
+    }
 }
