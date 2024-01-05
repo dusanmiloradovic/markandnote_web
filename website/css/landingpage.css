@@ -266,9 +266,9 @@ img {
         grid-template-areas:
             "header"
             "download"
-            "sharediscuss"
             "highlight"
             "comment"
+            "sharediscuss"
             "footer"
     }
     .header .empty-filler{
@@ -277,7 +277,6 @@ img {
     .shareanddiscuss{
         grid-area: sharediscuss;
         flex-direction: column-reverse;
-        margin: 0.5rem;
     }
     .shareanddiscuss .image {
         margin-top: 1rem;
@@ -302,6 +301,26 @@ img {
     }
     .comment{
         grid-area:comment;
+        flex-direction:column;
+    }
+    .comment .text{
+        margin-left: 1.5rem;
+    }
+    .comment .imageholder {
+        flex:1;
+        padding:5px;
+        position: static;
+        margin-top: 1rem;
+        padding-bottom: 1rem;
+    }
+    .comment .imageholder .image{
+        position: static;
+        padding: 0px;
+        min-height:300px;
+        margin-bottom: 1rem;
+        margin-left: 1.5rem;
+        float: inherit;
+        background-position: inherit;
     }
     .header {
         justify-content: space-between;
@@ -315,5 +334,8 @@ img {
     .highlight .image {
         margin: 5px;
         min-height:300px;
+    }
+    .footer{
+        height:30px;
     }
 }
