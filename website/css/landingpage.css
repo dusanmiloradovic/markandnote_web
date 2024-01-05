@@ -265,10 +265,10 @@ img {
         grid-template-rows: 3fr 3fr 7fr 7fr 7fr 1 fr;
         grid-template-areas:
             "header"
-            "download"
             "highlight"
             "comment"
             "sharediscuss"
+            "download"
             "footer"
     }
     .header .empty-filler{
