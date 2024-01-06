@@ -33,28 +33,39 @@ export class ShortUserInfo extends HTMLElement {
         display:flex;
         flex-direction: row;
         align-items: center;
-        justify-content: space-around;
+        justify-content: flex-end;
+        margin-right: 2rem;
         flex:1;
     }
     .menu-button{
         display:flex;
         flex-direction: column;
         font-size:14px;
+        margin-left: 1rem
     }
-    a {
-        text-decoration: none;
-        color: black;
+    .right > * {
+        margin-left: 1rem;
     }
-    a:hover{
-        text-decoration: underline;
+     a {
+      text-decoration: none;
+      color: #232f3e;
+      padding-left:2rem;
+      padding-right:2rem;
     }
-    a:visited{
-        color:black;
-    }
-    .name {
+     
+      a:visited{
+          color:#232f3e;
+      }
+     a:hover{
+          background-color: #f5f5f5;
+          color: #0284C7;
+      }    .name {
         
     }
     @media (max-width:800px) {
+        :host{
+            margin-right: 0px;
+        }
         .right{
             display: none;
         }
@@ -63,18 +74,20 @@ export class ShortUserInfo extends HTMLElement {
             position: absolute;
             z-index: 10;
             background: #232f3e;
-            top: 3.5rem;
+            top: 4rem;
             flex: ;
             flex-direction: column;
             width: 100%;
             color: white;
             padding-top: 1rem;
             justify-content: start;
+            margin-left:0px;
         }
         .right.open > a{
             color: white;
             height:2rem;
             padding: 0.25rem 0.25rem 0.25rem 1rem;
+            margin-left: 0px;
         }
         .right.open > a:last-child{
             padding-bottom: 8rem;
@@ -91,7 +104,7 @@ export class ShortUserInfo extends HTMLElement {
               ${
                 this.subscriptionInfo.usertype === "freeTier" ||
                 this.subscriptionInfo.usertype === "tier1"
-                  ? `<a href="./app.html#/subscribe">"Upgrade"</a>`
+                  ? `<a href="./app.html#/subscribe">Upgrade</a>`
                   : `<a href="./app.html#/subscribe">Subscription</a>`
               }
              

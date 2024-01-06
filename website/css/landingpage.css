@@ -13,6 +13,22 @@ img {
     max-height: 100%;
 }
 
+a {
+    text-decoration: none;
+    color: #232f3e;
+    padding-left:2rem;
+    padding-right:2rem;
+}
+
+a:visited{
+    color:#232f3e;
+}
+a:hover{
+    background-color: #f5f5f5;
+    color: #0284C7;
+}
+
+
 .container {
     display: grid;
     grid-template-columns: 2fr 12fr 2fr 4fr 20fr 1fr;
@@ -254,7 +270,6 @@ img {
 @media (max-width:800px) {
     img {
         width: 4rem;
-        margin-left: 1rem;
     }
     .container {
         display: grid;
@@ -262,7 +277,7 @@ img {
         height: 100%;
         padding: 0.5rem;
         grid-template-columns: 1fr;
-        grid-template-rows: 3fr 3fr 7fr 7fr 7fr 1 fr;
+        grid-template-rows: 3fr 3fr 7fr 7fr 7fr 1fr;
         grid-template-areas:
             "header"
             "highlight"
@@ -270,6 +285,17 @@ img {
             "sharediscuss"
             "download"
             "footer"
+    }
+    a {
+        padding-left:0px;
+        padding-right:0px;
+    }
+    .header .left {
+        justify-content: flex-start;
+        flex:2;
+    }
+    .header .left > * {
+        margin-right:0.25rem;
     }
     .header .empty-filler{
         display: none;
