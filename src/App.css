@@ -251,7 +251,7 @@ area::-webkit-scrollbar-thumb {
     background: var(--sl-color-gray-200);
 }
 
-@media (max-width: 400px) {
+@media (max-width: 800px) {
     .nav {
         grid-column: 1/7;
         grid-row: 3;
@@ -260,6 +260,9 @@ area::-webkit-scrollbar-thumb {
         align-items: center;
         justify-content: center;
     }
+    .nav div {
+        padding-left: 0px;
+    }
 
     .nav > * {
         margin: 2rem;
@@ -267,6 +270,17 @@ area::-webkit-scrollbar-thumb {
 
     .root {
         grid-template-rows: 100px auto 50px;
+        grid-template-columns: 1fr 1fr;
+    }
+    .area{
+        grid-column: 1/7;
+    }
+
+    .card-overview{
+        max-width: 100%;
+    }
+    .righto{
+        grid-column: 1/7;
     }
 }
 
