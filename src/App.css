@@ -18,9 +18,9 @@
 
 .noExtension {
     grid-column: 2/6;
-    grid-row-start:1;
-    grid-row-end:2;
-    z-index:10;
+    grid-row-start: 1;
+    grid-row-end: 2;
+    z-index: 10;
 }
 
 .header > * {
@@ -107,6 +107,10 @@ area::-webkit-scrollbar-thumb {
 
 .card-overview small {
     color: var(--sl-color-neutral-500);
+}
+
+.card-overview strong {
+    color: var(--sl-color-neutral-900);
 }
 
 .card-overview [slot="footer"] {
@@ -235,20 +239,48 @@ area::-webkit-scrollbar-thumb {
     padding-left: 1em;
 }
 
-.logo img{
+.logo img {
     margin-left: 0.5em;
     max-height: 3rem;
 }
+
 .nav div:hover {
     background: var(--sl-color-gray-100);
+    color: #0284C7;
 }
 
 .nav a {
     text-decoration: none;
 }
 
+
 .menuSelected {
     background: var(--sl-color-gray-200);
+}
+
+a {
+    color: var(--sl-color-blue-500);
+    text-decoration: none;
+}
+
+a:visited {
+    color: var(--sl-color-blue-500);
+}
+
+a:hover {
+    color: var(--sl-color-blue-700);
+}
+
+.nav .menuSelected a{
+    color: var(--sl-color-blue-800);
+}
+
+.noResults{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    font-weight: bold;
+    color: var(--sl-color-neutral-800);
 }
 
 @media (max-width: 800px) {
@@ -260,6 +292,7 @@ area::-webkit-scrollbar-thumb {
         align-items: center;
         justify-content: center;
     }
+
     .nav div {
         padding-left: 0px;
     }
@@ -272,32 +305,34 @@ area::-webkit-scrollbar-thumb {
         grid-template-rows: 100px auto 50px;
         grid-template-columns: 1fr 1fr;
     }
-    .area{
+
+    .area {
         grid-column: 1/7;
     }
 
-    .card-overview{
+    .card-overview {
         max-width: 100%;
     }
-    .righto{
+
+    .righto {
         grid-column: 1/7;
     }
 }
 
-.subscriptionSection{
+.subscriptionSection {
     margin-top: 2em;
 }
 
-.subscriptionTitle{
+.subscriptionTitle {
     margin-bottom: 1em;
     font-weight: 600;
 }
 
-.subscriptionTitleThin{
+.subscriptionTitleThin {
     margin-bottom: 1em;
 }
 
-.subscriptionCards{
+.subscriptionCards {
     display: flex;
     justify-content: flex-start;
 
