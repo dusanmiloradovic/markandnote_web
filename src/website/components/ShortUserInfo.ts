@@ -143,9 +143,13 @@ export class ShortUserInfo extends HTMLElement {
 
   createElement() {
     const subscriptionInfoStr = localStorage.getItem("subscriptionInfo");
-    const subscriptionInfo: SubscriptionInfo | null =
-      subscriptionInfoStr && JSON.parse(subscriptionInfoStr);
-    this.subscriptionInfo = subscriptionInfo;
+    try {
+      const subscriptionInfo: SubscriptionInfo | null =
+        subscriptionInfoStr && JSON.parse(subscriptionInfoStr);
+      this.subscriptionInfo = subscriptionInfo;
+    } catch (err: any) {
+      console.error("Error when parsing JSON", err);
+    }
     const el = document.createElement("div");
     el.innerHTML = this.getTemplate();
     return (el.firstElementChild as HTMLTemplateElement).content.cloneNode(

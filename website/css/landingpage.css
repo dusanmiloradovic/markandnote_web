@@ -44,6 +44,55 @@ a:hover{
             "footer footer footer footer footer footer";
 }
 
+.plans-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+            "header header header"
+            "free private share"
+}
+
+.price {
+    width: 262px;
+    height: 502px;
+}
+
+.free {
+    grid-area: free;
+}
+.private {
+    grid-area: private;
+}
+.share {
+    grid-area: share
+}
+
+.price .price-header {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+}
+
+.price .price-header .title {
+    font-size: 36px;
+}
+
+.price .price-header .pricing{
+    font-size: 24px;
+}
+
+.free .header {
+    background: #FBE083;
+}
+
+.private .header{
+    background: #D8F0F8;
+}
+
+.share .header{
+    background: #FFACAC;
+}
+
 .flexedImage {
     object-fit: contain;
 }
