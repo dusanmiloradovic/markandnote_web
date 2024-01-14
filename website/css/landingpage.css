@@ -46,50 +46,60 @@ a:hover{
 
 .plans-container {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-areas:
-            "header header header"
-            "free private share"
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    font-family: 'Blinker', sans-serif;
 }
 
 .price {
-    width: 262px;
+    /*width: 262px;*/
     height: 502px;
+    margin: 50px;
 }
 
-.free {
-    grid-area: free;
-}
-.private {
-    grid-area: private;
-}
-.share {
-    grid-area: share
-}
 
 .price .price-header {
     display: flex;
     flex-direction: column;
-    align-content: center;
+    align-items: center;
+    height: 160px;
+    font-weight: bold;
+    justify-content: space-around;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+
+.price-body{
+    background: #fbfbfb;
+    padding-top: 50px;
+    height: 350px;
+    line-height: 50px;
+    border-bottom-left-radius: 20px;
+    border-bottom-right-radius: 20px;
+}
+
+.price-body ul{
+    margin-top: 0px;
+    list-style-type: none;
 }
 
 .price .price-header .title {
-    font-size: 36px;
-}
-
-.price .price-header .pricing{
     font-size: 24px;
 }
 
-.free .header {
+.price .price-header .pricing{
+    font-size: 38px;
+}
+
+.free .price-header {
     background: #FBE083;
 }
 
-.private .header{
+.private .price-header{
     background: #D8F0F8;
 }
 
-.share .header{
+.share .price-header{
     background: #FFACAC;
 }
 
@@ -412,5 +422,9 @@ a:hover{
     }
     .footer{
         height:30px;
+    }
+
+    .price {
+        margin: 10px;
     }
 }
