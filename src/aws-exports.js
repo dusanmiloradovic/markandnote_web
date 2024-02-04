@@ -3,12 +3,12 @@
 
 const awsmobile = {
     "aws_project_region": "us-east-1",
-    "aws_cognito_identity_pool_id": "us-east-1:76c7578d-de42-4de6-8afc-326e9438623e",
+    "aws_cognito_identity_pool_id": "us-east-1:3e2a2eb0-2134-4b59-8907-0ebc12cdb331",
     "aws_cognito_region": "us-east-1",
-    "aws_user_pools_id": "us-east-1_6x97djHM0",
-    "aws_user_pools_web_client_id": "7ol44ov6svfar1rfu9jrjj5lma",
+    "aws_user_pools_id": "us-east-1_uu8bVhq5L",
+    "aws_user_pools_web_client_id": "5condl70kdg7jilgrhio1lskhh",
     "oauth": {
-        "domain": "tagitwebfb80094f-fb80094f-dev.auth.us-east-1.amazoncognito.com",
+        "domain": "markandnotec3adad5a-c3adad5a-prod.auth.us-east-1.amazoncognito.com",
         "scope": [
             "phone",
             "email",
@@ -16,14 +16,12 @@ const awsmobile = {
             "profile",
             "aws.cognito.signin.user.admin"
         ],
-        "redirectSignIn": "https://tagthissite.com/,https://tagthissite.com/",
-        "redirectSignOut": "https://tagthissite.com/,https://tagthissite.com/",
+        "redirectSignIn": "https://markandnote.com/app.html/",
+        "redirectSignOut": "https://markandnote.com/",
         "responseType": "code"
     },
     "federationTarget": "COGNITO_USER_POOLS",
-    "aws_cognito_username_attributes": [
-        "EMAIL"
-    ],
+    "aws_cognito_username_attributes": [],
     "aws_cognito_social_providers": [
         "GOOGLE"
     ],

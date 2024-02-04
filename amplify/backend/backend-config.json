@@ -1,6 +1,6 @@
 {
   "auth": {
-    "tagitwebfb80094f": {
+    "markandnotec3adad5a": {
       "customAuth": false,
       "dependsOn": [],
       "frontendAuthConfig": {
@@ -19,9 +19,7 @@
         "socialProviders": [
           "GOOGLE"
         ],
-        "usernameAttributes": [
-          "EMAIL"
-        ],
+        "usernameAttributes": [],
         "verificationMechanisms": [
           "EMAIL"
         ]

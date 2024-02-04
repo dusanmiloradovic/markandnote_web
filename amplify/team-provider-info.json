@@ -1,4 +1,22 @@
 {
+  "prod": {
+    "awscloudformation": {
+      "AuthRoleName": "amplify-markandnote-prod-95654-authRole",
+      "UnauthRoleArn": "arn:aws:iam::058264067537:role/amplify-markandnote-prod-95654-unauthRole",
+      "AuthRoleArn": "arn:aws:iam::058264067537:role/amplify-markandnote-prod-95654-authRole",
+      "Region": "us-east-1",
+      "DeploymentBucketName": "amplify-markandnote-prod-95654-deployment",
+      "UnauthRoleName": "amplify-markandnote-prod-95654-unauthRole",
+      "StackName": "amplify-markandnote-prod-95654",
+      "StackId": "arn:aws:cloudformation:us-east-1:058264067537:stack/amplify-markandnote-prod-95654/0be20ee0-bda2-11ee-ad34-12def3c4d599",
+      "AmplifyAppId": "d38h37y0q77ajt"
+    },
+    "categories": {
+      "auth": {
+        "markandnotec3adad5a": {}
+      }
+    }
+  },
   "dev": {
     "awscloudformation": {
       "AuthRoleName": "amplify-tagitweb-dev-202710-authRole",
