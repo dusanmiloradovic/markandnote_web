@@ -31,7 +31,7 @@ export default function AddToBrowser() {
     return (
       <SlAlert variant="warning" open>
         <SlIcon slot="icon" name="exclamation-triangle" />
-        Link And Note currently doesn't work on your browser. Use Chrome or Edge
+        Mark and Note currently doesn't work on your browser. Use Chrome or Edge
         for now
       </SlAlert>
     );
