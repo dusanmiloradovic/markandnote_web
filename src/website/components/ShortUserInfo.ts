@@ -104,8 +104,8 @@ export class ShortUserInfo extends HTMLElement {
               ${
                 this.subscriptionInfo.usertype === "freeTier" ||
                 this.subscriptionInfo.usertype === "tier1"
-                  ? `<a href="./app.html#/subscribe">Upgrade</a>`
-                  : `<a href="./app.html#/subscribe">Subscription</a>`
+                  ? `<a href="/app/#subscribe">Upgrade</a>`
+                  : `<a href="/app/#subscribe">Subscription</a>`
               }
              
               <a href="./app.html">Your notes</a>
@@ -118,7 +118,7 @@ export class ShortUserInfo extends HTMLElement {
                       ${getPlanLabel(this.subscriptionInfo.usertype)}
                    </div>
             </div>`
-        : `<a href="./app.html">Login</a>`
+        : `<a href="/app/">Login</a>`
     }   
 </template>
 `;
