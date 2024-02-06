@@ -16,7 +16,7 @@ const awsmobile = {
             "profile",
             "aws.cognito.signin.user.admin"
         ],
-        "redirectSignIn": "https://markandnote.com/",
+        "redirectSignIn": "https://markandnote.com/app/",
         "redirectSignOut": "https://markandnote.com/",
         "responseType": "code"
     },
