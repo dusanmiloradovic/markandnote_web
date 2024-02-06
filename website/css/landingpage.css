@@ -326,6 +326,12 @@ a:hover{
     text-align: center;
 }
 
+@media (max-height: 600px) {
+    margin: 0;
+    box-sizing: border-box;
+    font-size: 20px;
+}
+
 @media (max-width:800px) {
     img {
         width: 4rem;
