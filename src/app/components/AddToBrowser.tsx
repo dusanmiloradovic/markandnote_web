@@ -27,6 +27,16 @@ export default function AddToBrowser() {
       buttonName = "Edge";
     }
   }
+  const el = document.getElementsByTagName(
+    "display-comments"
+  )[0] as HTMLElement;
+  const extensionId = el?.dataset.extid;
+  if (extensionId) {
+    localStorage.setItem("extensionId", extensionId);
+    return null;
+  } else {
+    localStorage.setItem("noExtension", "true"); // for the webpage (outside this application) to display this
+  }
   if (!buttonName) {
     return (
       <SlAlert variant="warning" open>
