@@ -141,12 +141,15 @@ function App(props?: AmplifyProps) {
     }
   },[signOut])
   useEffect(() => {
-    if (subscriptionInfo) {
+    Auth.currentUserInfo().then((ui)=>{
+      if(!ui || !subscriptionInfo){
+        return;
+      }
       localStorage.setItem(
         "subscriptionInfo",
         JSON.stringify(subscriptionInfo)
       );
-    }
+    });
   }, [subscriptionInfo]);
   useEffect(() => {
     if (userInfo) {
