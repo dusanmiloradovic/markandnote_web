@@ -11,7 +11,7 @@ import "@aws-amplify/ui-react/styles.css";
 import awsExports from "./aws-exports";
 import AppHolder from "./app/components/AppHolder";
 
-import { setCurrentUser } from "./app/slices/threadInfo";
+import { setCurrentUser , setSignOutFunction } from "./app/slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { useLocation } from "react-router";
 import { useGetSubscriptionInfoQuery } from "./app/apis/threads";
@@ -89,8 +89,6 @@ async function verifyUser() {
 function App(props?: AmplifyProps) {
   const dispatch = useDispatch();
   const location = useLocation();
-  console.log("Change of the location");
-  console.log(location);
 
   let [userInfo, setUserInfo] = useState<UserInfo | null>(null);
   const [noExtension, setNoExtension] = useState(false);
@@ -137,6 +135,11 @@ function App(props?: AmplifyProps) {
       localStorage.setItem("searchQry", location.search);
     }
   }, [location]);
+  useEffect(()=>{
+    if (signOut){
+      dispatch(setSignOutFunction(signOut));
+    }
+  },[signOut])
   useEffect(() => {
     if (subscriptionInfo) {
       localStorage.setItem(
@@ -166,7 +169,7 @@ function App(props?: AmplifyProps) {
     console.log(`isPassedToWithAuthenticator was not provided`);
   }
 
-  return <AppHolder noExtension={noExtension} />;
+  return <AppHolder noExtension={noExtension} signOut={signOut}/>;
 }
 
 declare global {

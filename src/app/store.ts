@@ -3,16 +3,27 @@ import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import { threadInfoApi } from "./apis/threads";
 import threadInfoReducer from "./slices/threadInfo";
+import {threadSlice} from "./slices/threadInfo";
+
+const signOutActionType = threadSlice.actions.setSignOutFunction.type;
 export const store = configureStore({
   reducer: {
     // Add the generated reducer as a specific top-level slice
     [threadInfoApi.reducerPath]: threadInfoApi.reducer,
     threadInfo: threadInfoReducer,
   },
+
   // Adding the api middleware enables caching, invalidation, polling,
   // and other useful features of `rtk-query`.
   middleware: (getDefaultMiddleware) =>
-    getDefaultMiddleware().concat(threadInfoApi.middleware),
+    getDefaultMiddleware({
+      serializableCheck: {
+        // Ignore these action types
+        ignoredActions: [signOutActionType],
+        // Ignore these paths in the state
+        ignoredPaths: ['threadInfo.signOutFunction'],
+      },
+    }).concat(threadInfoApi.middleware),
 });
 
 // optional, but required for refetchOnFocus/refetchOnReconnect behaviors

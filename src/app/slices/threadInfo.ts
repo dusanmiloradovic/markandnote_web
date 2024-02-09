@@ -6,12 +6,14 @@ export interface Threads {
   currentThread: ThreadInfoDisplay | undefined;
   threadToShare: ThreadInfoDisplay | undefined;
   currentUserName: string | undefined;
+  signOutFunction: (()=>void) | undefined;
 }
 
 const initialState: Threads = {
   currentThread: undefined,
   threadToShare: undefined,
   currentUserName: undefined,
+  signOutFunction: undefined,
 };
 
 export const threadSlice = createSlice({
@@ -33,6 +35,9 @@ export const threadSlice = createSlice({
     setCurrentUser: (state, action: PayloadAction<string>) => {
       state.currentUserName = action.payload;
     },
+    setSignOutFunction:(state, action:PayloadAction<(()=>void)>)=>{
+      state.signOutFunction = action.payload;
+    }
   },
 });
 
@@ -43,6 +48,7 @@ export const {
   setThreadToShare,
   removeThreadToShare,
   setCurrentUser,
+  setSignOutFunction,
 } = threadSlice.actions;
 
 export default threadSlice.reducer;

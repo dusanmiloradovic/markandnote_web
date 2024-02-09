@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import AddToBrowser from "./AddToBrowser";
 import logoimg from "../../assets/logo-no-background.svg";
 
-export default function AppHolder({ noExtension }: { noExtension: boolean }) {
+export default function AppHolder({ noExtension, signOut }: { noExtension: boolean, signOut?: ()=>void }) {
   const currentThread = useSelector(
     (state: RootState) => state.threadInfo.currentThread
   );

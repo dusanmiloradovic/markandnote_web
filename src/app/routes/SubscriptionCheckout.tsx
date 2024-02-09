@@ -2,10 +2,10 @@ import SlButton from "@shoelace-style/shoelace/dist/react/button";
 import SlCard from "@shoelace-style/shoelace/dist/react/card";
 import SlSpinner from "@shoelace-style/shoelace/dist/react/spinner";
 import {
-  useStartSubscriptionMutation,
-  useGetSubscriptionInfoQuery,
-  useChangeSubscriptionMutation,
-  useUpgradeSubscriptionMutation,
+  useStartSubscriptionMutation ,
+  useGetSubscriptionInfoQuery ,
+  useChangeSubscriptionMutation ,
+  useUpgradeSubscriptionMutation ,
 } from "../apis/threads";
 import { useEffect } from "react";
 import { SubscriptionInfo } from "../types";
@@ -13,10 +13,12 @@ import { useNavigate } from "react-router-dom";
 import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
 import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import SlDivider from "@shoelace-style/shoelace/dist/react/divider";
+import { useSelector } from "react-redux";
+import { RootState } from "../store";
 
-const subscriptionPriceIds: Record<"tier1" | "tier2", string> = {
-  tier1: process.env.REACT_APP_PRODUCT_TIER1!,
-  tier2: process.env.REACT_APP_PRODUCT_TIER2!,
+const subscriptionPriceIds: Record<"tier1" | "tier2" , string> = {
+  tier1 : process.env.REACT_APP_PRODUCT_TIER1! ,
+  tier2 : process.env.REACT_APP_PRODUCT_TIER2! ,
 };
 
 const css = `
@@ -41,113 +43,113 @@ interface TierSubscription {
   planDetails: string[];
 }
 
-function SubscripitonInfoCard({
-  planDetails,
-  planLabel,
-  loading,
-  startSubscriptionEvent,
-  buttonLabel,
-}: {
+function SubscripitonInfoCard( {
+                                 planDetails ,
+                                 planLabel ,
+                                 loading ,
+                                 startSubscriptionEvent ,
+                                 buttonLabel ,
+                               }: {
   planDetails: string[];
   planLabel: string;
   loading: boolean;
   startSubscriptionEvent: () => void;
   buttonLabel?: string;
-}) {
+} ) {
   return (
     <>
       <SlCard className="card-overview">
-        <strong>{planLabel}</strong>
-        {planDetails.map((line: string, key: number) => {
+        <strong>{ planLabel }</strong>
+        { planDetails.map( ( line: string , key: number ) => {
           return (
-            <div key={key}>
-              <br />
-              {line}
+            <div key={ key }>
+              <br/>
+              { line }
             </div>
           );
-        })}
+        } ) }
         <div slot="footer">
           <SlButton
             variant="primary"
             pill
-            onClick={startSubscriptionEvent}
-            loading={loading}
+            onClick={ startSubscriptionEvent }
+            loading={ loading }
           >
-            {buttonLabel ?? "Subscribe"}
+            { buttonLabel ?? "Subscribe" }
           </SlButton>
         </div>
       </SlCard>
 
-      <style>{css}</style>
+      <style>{ css }</style>
     </>
   );
 }
 
-const SubscriptionCard = ({
-  tier,
-  planLabel,
-  planDetails,
-}: TierSubscription) => {
-  const [startSubscription, { data, isLoading, isSuccess, error }] =
+const SubscriptionCard = ( {
+                             tier ,
+                             planLabel ,
+                             planDetails ,
+                           }: TierSubscription ) => {
+  const [ startSubscription , { data , isLoading , isSuccess , error } ] =
     useStartSubscriptionMutation();
 
   const startSubscriptionEvent = () => {
-    startSubscription(subscriptionPriceIds[tier]);
+    startSubscription( subscriptionPriceIds[ tier ] );
   };
 
-  useEffect(() => {
-    console.log("Got the location to redirect from stripe");
-    console.log(data);
-    if (data?.location) {
-      window.location.replace(data.location);
+  useEffect( () => {
+    console.log( "Got the location to redirect from stripe" );
+    console.log( data );
+    if ( data?.location ) {
+      window.location.replace( data.location );
     }
-  }, [data]);
+  } , [ data ] );
 
   return (
     <SubscripitonInfoCard
-      planDetails={planDetails}
-      planLabel={planLabel}
-      loading={isLoading}
-      startSubscriptionEvent={startSubscriptionEvent}
+      planDetails={ planDetails }
+      planLabel={ planLabel }
+      loading={ isLoading }
+      startSubscriptionEvent={ startSubscriptionEvent }
     />
   );
 };
 
-function UpgradeSubscriptionCard({
-  tier,
-  planLabel,
-  planDetails,
-}: TierSubscription) {
-  const [upgradeSubscription, { isLoading, isSuccess }] =
+function UpgradeSubscriptionCard( {
+                                    tier ,
+                                    planLabel ,
+                                    planDetails ,
+                                  }: TierSubscription ) {
+  const [ upgradeSubscription , { isLoading , isSuccess } ] =
     useUpgradeSubscriptionMutation();
 
   const navigate = useNavigate();
 
   const startSubscriptionEvent = () => {
-    upgradeSubscription(subscriptionPriceIds[tier]);
+    upgradeSubscription( subscriptionPriceIds[ tier ] );
   };
 
-  if (isSuccess) {
+  if ( isSuccess ) {
     return (
       <div>
         <SlAlert>Subscription successfully updated</SlAlert>
-        <SlButton onClick={() => navigate("/")}>Close</SlButton>
+        <SlButton onClick={ () => navigate( "/" ) }>Close</SlButton>
       </div>
     );
   }
   return (
     <SubscripitonInfoCard
-      planDetails={planDetails}
-      planLabel={planLabel}
-      loading={isLoading}
-      startSubscriptionEvent={startSubscriptionEvent}
-      buttonLabel={"Upgrade"}
+      planDetails={ planDetails }
+      planLabel={ planLabel }
+      loading={ isLoading }
+      startSubscriptionEvent={ startSubscriptionEvent }
+      buttonLabel={ "Upgrade" }
     />
   );
 }
 
-function getTierDisplayName(tier: string): string {
-  switch (tier) {
+function getTierDisplayName( tier: string ): string {
+  switch ( tier ) {
     case "freeTier":
       return "Free Plan";
     case "tier1":
@@ -159,42 +161,50 @@ function getTierDisplayName(tier: string): string {
   }
 }
 
-function UserSubscriptionDisplay({ userInfo }: { userInfo: SubscriptionInfo }) {
+function UserSubscriptionDisplay( { userInfo }: { userInfo: SubscriptionInfo } ) {
+  const signOut = useSelector((state:RootState)=>{
+    return state.threadInfo.signOutFunction;
+  })
   return (
     <div>
-      <div className={"userName"}>User: {userInfo.displayName}</div>
-      <div className={"userEmail"}>Email: {userInfo.email}</div>
-      <div className={"userPlan"}>
-        Plan: {getTierDisplayName(userInfo.usertype)}
+      <div className={ "userName" }>User: { userInfo.displayName }</div>
+      <div className={ "userEmail" }>Email: { userInfo.email }</div>
+      <div className={ "userPlan" }>
+        Plan: { getTierDisplayName( userInfo.usertype ) }
       </div>
-      <div className={"planValidUntil"}>
-        Valid until: {new Date(userInfo.tierExpiresOn!).toLocaleDateString()}
-      </div>
+      { userInfo.tierExpiresOn &&
+          <div className={ "planValidUntil" }>
+              Valid until: { new Date( userInfo.tierExpiresOn! ).toLocaleDateString() }
+          </div>
+      }
+      <SlButton onClick={ signOut }>
+        Sign Out
+      </SlButton>
     </div>
   );
 }
 
 function FreeTierSubscriptionInfo() {
   return (
-    <div className={"subscriptionSection"}>
-      <div className={"subscriptionTitle"}>
+    <div className={ "subscriptionSection" }>
+      <div className={ "subscriptionTitle" }>
         You are currently using the free plan. Switch to paid plan to get the
         most of Mark and Note
       </div>
-      <div className={"subscriptionCards"}>
+      <div className={ "subscriptionCards" }>
         <SubscriptionCard
-          tier={"tier1"}
-          planLabel={"Private plan"}
-          planDetails={["Private highlights and comments"]}
+          tier={ "tier1" }
+          planLabel={ "Private plan" }
+          planDetails={ [ "Private highlights and comments" ] }
         />
         <SubscriptionCard
-          tier={"tier2"}
-          planLabel={"Sharing plan"}
-          planDetails={[
-            "Private highlights and comments",
-            "Invite others",
-            "Share and discuss",
-          ]}
+          tier={ "tier2" }
+          planLabel={ "Sharing plan" }
+          planDetails={ [
+            "Private highlights and comments" ,
+            "Invite others" ,
+            "Share and discuss" ,
+          ] }
         />
       </div>
     </div>
@@ -202,44 +212,44 @@ function FreeTierSubscriptionInfo() {
 }
 
 function ChangeSubscriptionInfo() {
-  const [changeSubscription, { data, isLoading, isSuccess, error }] =
+  const [ changeSubscription , { data , isLoading , isSuccess , error } ] =
     useChangeSubscriptionMutation();
 
-  useEffect(() => {
-    console.log("Got the location to redirect from stripe");
-    console.log(data);
-    if (data?.location) {
-      window.location.replace(data.location);
+  useEffect( () => {
+    console.log( "Got the location to redirect from stripe" );
+    console.log( data );
+    if ( data?.location ) {
+      window.location.replace( data.location );
     }
-  }, [data]);
+  } , [ data ] );
   return (
-    <div className={"subscriptionSection"}>
-      <div className={"subscriptionTitleThin"}>
+    <div className={ "subscriptionSection" }>
+      <div className={ "subscriptionTitleThin" }>
         Change the payment method or cancel the subscription
       </div>
-      <SlButton loading={isLoading} onClick={() => changeSubscription()}>
+      <SlButton loading={ isLoading } onClick={ () => changeSubscription() }>
         Change
       </SlButton>
     </div>
   );
 }
 
-function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
+function UpgradeSubscriptionInfo( { userInfo }: { userInfo: SubscriptionInfo } ) {
   // TODO this is valid until I introduce the tier 3
   return (
-    <div className={"subscriptionSection"}>
-      <div className={"subscriptionTitle"}>
+    <div className={ "subscriptionSection" }>
+      <div className={ "subscriptionTitle" }>
         You are currently subscribed to Private plan. Upgrade to get more of
         Mark and Note
       </div>
       <UpgradeSubscriptionCard
-        tier={"tier2"}
-        planLabel={"Sharing plan"}
-        planDetails={[
-          "Private highlights and comments",
-          "Invite others",
-          "Share and discuss",
-        ]}
+        tier={ "tier2" }
+        planLabel={ "Sharing plan" }
+        planDetails={ [
+          "Private highlights and comments" ,
+          "Invite others" ,
+          "Share and discuss" ,
+        ] }
       />
     </div>
   );
@@ -247,43 +257,43 @@ function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
 
 export default function SubscriptionCheckout() {
   const navigate = useNavigate();
-  const { data: subscriptionInfo, isLoading: subsriptionInfoLoading } =
+  const { data : subscriptionInfo , isLoading : subsriptionInfoLoading } =
     useGetSubscriptionInfoQuery();
-  if (subsriptionInfoLoading) {
+  if ( subsriptionInfoLoading ) {
     return (
       <div>
-        <SlSpinner />
+        <SlSpinner/>
       </div>
     );
   }
-  if (!subscriptionInfo) {
+  if ( !subscriptionInfo ) {
     return <div>Something went wrong</div>;
   }
 
   return (
     <div>
       <div>
-        <SlButton variant="text" size="large" onClick={() => navigate(-1)}>
+        <SlButton variant="text" size="large" onClick={ () => navigate( -1 ) }>
           <SlIcon slot="prefix" name="arrow-left"></SlIcon>
           Go Back
         </SlButton>
       </div>
-      <UserSubscriptionDisplay userInfo={subscriptionInfo} />
-      <SlDivider />
-      {subscriptionInfo.usertype === "freeTier" ? (
-        <FreeTierSubscriptionInfo />
+      <UserSubscriptionDisplay userInfo={ subscriptionInfo }/>
+      <SlDivider/>
+      { subscriptionInfo.usertype === "freeTier" ? (
+        <FreeTierSubscriptionInfo/>
       ) : (
         <div>
-          {subscriptionInfo.usertype === "tier1" ? (
+          { subscriptionInfo.usertype === "tier1" ? (
             <>
-              <UpgradeSubscriptionInfo userInfo={subscriptionInfo} />
-              <SlDivider />
+              <UpgradeSubscriptionInfo userInfo={ subscriptionInfo }/>
+              <SlDivider/>
             </>
-          ) : null}
+          ) : null }
 
-          <ChangeSubscriptionInfo />
+          <ChangeSubscriptionInfo/>
         </div>
-      )}
+      ) }
     </div>
   );
 }
