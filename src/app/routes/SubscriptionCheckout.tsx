@@ -166,7 +166,7 @@ function UserSubscriptionDisplay( { userInfo }: { userInfo: SubscriptionInfo } )
     return state.threadInfo.signOutFunction;
   });
   function signOut(){
-    if (_signOut){
+    if (!_signOut){
       return;
     }
     _signOut!();
