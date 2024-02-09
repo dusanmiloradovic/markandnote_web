@@ -162,9 +162,18 @@ function getTierDisplayName( tier: string ): string {
 }
 
 function UserSubscriptionDisplay( { userInfo }: { userInfo: SubscriptionInfo } ) {
-  const signOut = useSelector((state:RootState)=>{
+  const _signOut = useSelector((state:RootState)=>{
     return state.threadInfo.signOutFunction;
-  })
+  });
+  function signOut(){
+    if (_signOut){
+      return;
+    }
+    _signOut!();
+    localStorage.removeItem("subscriptionInfo");
+    localStorage.removeItem("cognitoUserInfo");
+  }
+
   return (
     <div>
       <div className={ "userName" }>User: { userInfo.displayName }</div>
