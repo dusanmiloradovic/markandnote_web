@@ -169,9 +169,10 @@ function UserSubscriptionDisplay( { userInfo }: { userInfo: SubscriptionInfo } )
     if (!_signOut){
       return;
     }
-    _signOut!();
     localStorage.removeItem("subscriptionInfo");
     localStorage.removeItem("cognitoUserInfo");
+    _signOut!();
+
   }
 
   return (
