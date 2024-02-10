@@ -613,6 +613,20 @@ module.exports = function (webpackEnv) {
           chunks: ["plans"],
           filename: "plans.html",
         }),
+      isEnvProduction &&
+      new HtmlWebpackPlugin({
+        inject: "body",
+        template: paths.webpageTermsHtml,
+        chunks: ["terms"],
+        filename: "terms_and_conditions.html",
+      }),
+      isEnvProduction &&
+      new HtmlWebpackPlugin({
+        inject: "body",
+        template: paths.webpagePolicyHtml,
+        chunks: ["policy"],
+        filename: "privacy_poiicy.html",
+      }),
       // Inlines the webpack runtime script. This script is too small to warrant
       // a network request.
       // https://github.com/facebook/create-react-app/issues/5358

@@ -59,6 +59,8 @@ module.exports = {
   appHtml: resolveApp("public/index.html"),
   webpageIndexHtml: resolveApp("website/index.html"),
   webpagePlansHtml: resolveApp("website/plans.html"),
+  webpagePolicyHtml: resolveApp("website/privacy_policy.html"),
+  webpageTermsHtml: resolveApp("website/terms_and_conditions.html"),
   webSitePath: resolveApp("website"),
   appIndexJs: resolveModule(resolveApp, "src/index"),
   appPackageJson: resolveApp("package.json"),
