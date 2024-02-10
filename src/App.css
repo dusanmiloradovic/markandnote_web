@@ -317,6 +317,9 @@ a:hover {
     .righto {
         grid-column: 1/7;
     }
+    .noExtension {
+        grid-column: 2/2;
+    }
 }
 
 .subscriptionSection {

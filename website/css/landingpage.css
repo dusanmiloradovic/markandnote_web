@@ -198,6 +198,9 @@ a:hover{
 
 .footer {
     grid-area: footer;
+    font-family: 'Bitter', serif;
+    font-size: 12px;
+    color: var(--sl-color-gray-200);
 }
 
 .highlight {
