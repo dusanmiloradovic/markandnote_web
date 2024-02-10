@@ -170,10 +170,10 @@ function UserSubscriptionDisplay( { userInfo }: { userInfo: SubscriptionInfo } )
       return;
     }
     // this is for Google auth, sign out goes out of the page
-    localStorage.removeItem("subscriptionInfo");
-    localStorage.removeItem("cognitoUserInfo");
+    localStorage.setItem("cognitoLoggedOut","true");
     console.log("Signing out");
     _signOut!();
+    localStorage.clear();
     window.location.href="/";
   }
 

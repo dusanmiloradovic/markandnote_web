@@ -122,8 +122,6 @@ function App( props?: AmplifyProps ) {
       } );
     } catch ( e: any ) {
       console.error("Error when getting the user info",e);
-      localStorage.removeItem("subscriptionInfo");
-      localStorage.removeItem("cognitoUserInfo");
     }
 
   };
@@ -200,6 +198,10 @@ export async function getStaticProps() {
 
 Hub.listen( "auth" , ( data ) => {
   switch ( data.payload.event ) {
+    case "signin":
+      console.log("Amplify sign in event");
+      localStorage.removeItem("cognitoLoggedOut");
+      break;
     case "signOut":
       console.log( "removing congitoUserInfo" );
       localStorage.removeItem( "cognitoUserInfo" );
