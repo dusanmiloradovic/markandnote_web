@@ -2,7 +2,6 @@
 html,
 body,
 .container {
-    height: 100%;
     margin: 0;
     box-sizing: border-box;
     font-size: 20px;
@@ -326,10 +325,12 @@ a:hover{
     text-align: center;
 }
 
-@media (max-height: 600px) {
-    margin: 0;
-    box-sizing: border-box;
-    font-size: 20px;
+@media (min-height: 600px) {
+    html,
+    body,
+    .container {
+        height: 100%;
+    }
 }
 
 @media (max-width:800px) {
