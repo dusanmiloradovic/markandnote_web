@@ -104,11 +104,11 @@ export class ShortUserInfo extends HTMLElement {
               ${
                 this.subscriptionInfo.usertype === "freeTier" ||
                 this.subscriptionInfo.usertype === "tier1"
-                  ? `<a href="/app/#subscribe">Upgrade</a>`
-                  : `<a href="/app/#subscribe">Subscription</a>`
+                  ? `<a href="/app/#/subscribe">Upgrade</a>`
+                  : `<a href="/app/#/subscribe">Subscription</a>`
               }
              
-              <a href="./app.html">Your notes</a>
+              <a href="/app/">Your notes</a>
             </div>
             <div class="menu-button">
               <div class="name">
