@@ -625,7 +625,7 @@ module.exports = function (webpackEnv) {
         inject: "body",
         template: paths.webpagePolicyHtml,
         chunks: ["policy"],
-        filename: "privacy_poiicy.html",
+        filename: "privacy_policy.html",
       }),
       // Inlines the webpack runtime script. This script is too small to warrant
       // a network request.
