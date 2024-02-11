@@ -27,6 +27,14 @@ a:hover{
     color: #0284C7;
 }
 
+.footer a{
+    color: var(--sl-color-gray-200)
+}
+
+.footer a:visited{
+    color: var(--sl-color-gray-200)
+}
+
 
 .container {
     display: grid;
