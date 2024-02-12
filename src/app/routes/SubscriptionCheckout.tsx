@@ -9,7 +9,7 @@ import {
 } from "../apis/threads";
 import { useEffect } from "react";
 import { SubscriptionInfo } from "../types";
-import { useNavigate } from "react-router-dom";
+import { useNavigate , useSearchParams } from "react-router-dom";
 import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
 import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import SlDivider from "@shoelace-style/shoelace/dist/react/divider";
@@ -161,21 +161,8 @@ function getTierDisplayName( tier: string ): string {
   }
 }
 
-function UserSubscriptionDisplay( { userInfo }: { userInfo: SubscriptionInfo } ) {
-  const _signOut = useSelector((state:RootState)=>{
-    return state.threadInfo.signOutFunction;
-  });
-  function signOut(){
-    if (!_signOut){
-      return;
-    }
-    // this is for Google auth, sign out goes out of the page
-    localStorage.setItem("cognitoLoggedOut","true");
-    console.log("Signing out");
-    _signOut!();
-    localStorage.clear();
-    window.location.href="/";
-  }
+function UserSubscriptionDisplay( { userInfo, signOut }: { userInfo: SubscriptionInfo, signOut:()=>void } ) {
+
 
   return (
     <div>
@@ -268,7 +255,26 @@ function UpgradeSubscriptionInfo( { userInfo }: { userInfo: SubscriptionInfo } )
 }
 
 export default function SubscriptionCheckout() {
+  const _signOut = useSelector((state:RootState)=>{
+    return state.threadInfo.signOutFunction;
+  });
+  function signOut(){
+    if (!_signOut){
+      return;
+    }
+    // this is for Google auth, sign out goes out of the page
+    localStorage.setItem("cognitoLoggedOut","true");
+    console.log("Signing out");
+    _signOut!();
+    localStorage.clear();
+    window.location.href="/";
+  }
   const navigate = useNavigate();
+  const [searchParams,_] = useSearchParams();
+  if (searchParams.get("logout")==="true"){
+    console.log("Logging out from extension");
+    signOut();
+  }
   const { data : subscriptionInfo , isLoading : subsriptionInfoLoading } =
     useGetSubscriptionInfoQuery();
   if ( subsriptionInfoLoading ) {
@@ -290,7 +296,7 @@ export default function SubscriptionCheckout() {
           Go Back
         </SlButton>
       </div>
-      <UserSubscriptionDisplay userInfo={ subscriptionInfo }/>
+      <UserSubscriptionDisplay userInfo={ subscriptionInfo } signOut={signOut}/>
       <SlDivider/>
       { subscriptionInfo.usertype === "freeTier" ? (
         <FreeTierSubscriptionInfo/>

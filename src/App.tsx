@@ -40,9 +40,6 @@ type UserInfo = {
   refreshToken: string;
 };
 
-// TODO check if the extension is installed in chrome
-// also check what happens if the user browser is edge
-
 async function sendLoginInfoToExtension( userInfo: UserInfo ) {
   const docbookmarkExtensionId = localStorage.getItem( "extensionId" );
   if ( !docbookmarkExtensionId ) {
