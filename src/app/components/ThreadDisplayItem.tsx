@@ -14,7 +14,7 @@ export function ThreadDisplayItem(threadInfo: ThreadInfoDisplayWithAccept) {
 }
 
 export function ThreadDisplayItemHolder(
-  threadInfo: PropsWithChildren<ThreadInfoDisplayWithAccept>
+  threadInfo: PropsWithChildren<ThreadInfoDisplayWithAccept>,
 ) {
   const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
   const [invalidImage, setInvalidImage] = useState(false);

@@ -28,7 +28,7 @@ export default function AddToBrowser() {
     }
   }
   const el = document.getElementsByTagName(
-    "display-comments"
+    "display-comments",
   )[0] as HTMLElement;
   const extensionId = el?.dataset.extid;
   if (extensionId) {

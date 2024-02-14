@@ -30,7 +30,7 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
   } = useGetCommentsQuery(threadInfo.threadId);
 
   const { data: oneThread, isLoading: oneThreadLoading } = useGetOneThreadQuery(
-    threadInfo.threadId
+    threadInfo.threadId,
   );
 
   return (

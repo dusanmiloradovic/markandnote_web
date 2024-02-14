@@ -28,7 +28,7 @@ function ContactsAutocomplete({
   const [suggestions, setSuggestions] = useState<Contact[]>([]);
   const [value, setValue] = useState<string>("");
   const [errorMessage, setErrorMessage] = useState<string | undefined>(
-    undefined
+    undefined,
   );
   const getSuggestions = (value: string) => {
     const inputValue = value?.trim()?.toLowerCase();
@@ -36,7 +36,7 @@ function ContactsAutocomplete({
       return [];
     }
     return contacts.filter(
-      ({ displayName }) => displayName.toLowerCase().indexOf(inputValue) !== -1
+      ({ displayName }) => displayName.toLowerCase().indexOf(inputValue) !== -1,
     );
   };
 
@@ -81,7 +81,7 @@ function ContactsAutocomplete({
 
 export default function InviteDialog() {
   const threadToShare = useSelector(
-    (state: RootState) => state.threadInfo.threadToShare
+    (state: RootState) => state.threadInfo.threadToShare,
   );
   const {
     data: invited,
@@ -94,7 +94,7 @@ export default function InviteDialog() {
   const dispatch = useDispatch();
   const [showContacts, setShowContacts] = useState(false);
   const [selectedContact, setSelectedContact] = useState<Contact | undefined>(
-    undefined
+    undefined,
   );
   const [trigger, result] = useLazyGetOneThreadQuery();
 

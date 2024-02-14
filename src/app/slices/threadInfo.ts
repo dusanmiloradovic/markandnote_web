@@ -1,12 +1,12 @@
 import { createSlice } from "@reduxjs/toolkit";
 import type { PayloadAction } from "@reduxjs/toolkit";
-import {ThreadInfo, ThreadInfoDisplay} from "../types";
+import { ThreadInfo, ThreadInfoDisplay } from "../types";
 
 export interface Threads {
   currentThread: ThreadInfoDisplay | undefined;
   threadToShare: ThreadInfoDisplay | undefined;
   currentUserName: string | undefined;
-  signOutFunction: (()=>void) | undefined;
+  signOutFunction: (() => void) | undefined;
 }
 
 const initialState: Threads = {
@@ -35,9 +35,9 @@ export const threadSlice = createSlice({
     setCurrentUser: (state, action: PayloadAction<string>) => {
       state.currentUserName = action.payload;
     },
-    setSignOutFunction:(state, action:PayloadAction<(()=>void)>)=>{
+    setSignOutFunction: (state, action: PayloadAction<() => void>) => {
       state.signOutFunction = action.payload;
-    }
+    },
   },
 });
 

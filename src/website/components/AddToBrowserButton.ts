@@ -1,7 +1,6 @@
 import { detect } from "detect-browser";
 
 export class AddToBrowserButton extends HTMLElement {
-
   createElement() {
     if (/Android|iPhone/i.test(navigator.userAgent)) {
       // This checks if the current device is in a mobile device
@@ -59,7 +58,7 @@ export class AddToBrowserButton extends HTMLElement {
       el.innerHTML = innerHTML;
     }
     return (el.firstElementChild as HTMLTemplateElement).content.cloneNode(
-      true
+      true,
     );
   }
 

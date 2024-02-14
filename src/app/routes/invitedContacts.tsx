@@ -35,8 +35,8 @@ export default function InvitedContacts() {
                 {d.accepted
                   ? "Accepted"
                   : d.declined
-                  ? "Declined"
-                  : "No response"}
+                    ? "Declined"
+                    : "No response"}
               </small>
             </div>
           </ThreadDisplayItemHolder>

@@ -3,7 +3,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import { setupListeners } from "@reduxjs/toolkit/query";
 import { threadInfoApi } from "./apis/threads";
 import threadInfoReducer from "./slices/threadInfo";
-import {threadSlice} from "./slices/threadInfo";
+import { threadSlice } from "./slices/threadInfo";
 
 const signOutActionType = threadSlice.actions.setSignOutFunction.type;
 export const store = configureStore({
@@ -21,7 +21,7 @@ export const store = configureStore({
         // Ignore these action types
         ignoredActions: [signOutActionType],
         // Ignore these paths in the state
-        ignoredPaths: ['threadInfo.signOutFunction'],
+        ignoredPaths: ["threadInfo.signOutFunction"],
       },
     }).concat(threadInfoApi.middleware),
 });
