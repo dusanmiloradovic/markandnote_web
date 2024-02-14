@@ -212,6 +212,32 @@ function FreeTierSubscriptionInfo() {
   );
 }
 
+function TrialSubscriptionInfo() {
+  return (
+    <div className={"subscriptionSection"}>
+      <div className={"subscriptionTitle"}>
+        Your trial will expire soon. Subscribe now.
+      </div>
+      <div className={"subscriptionCards"}>
+        <SubscriptionCard
+          tier={"tier1"}
+          planLabel={"Private plan"}
+          planDetails={["Private highlights and comments"]}
+        />
+        <SubscriptionCard
+          tier={"tier2"}
+          planLabel={"Sharing plan"}
+          planDetails={[
+            "Private highlights and comments",
+            "Invite others",
+            "Share and discuss",
+          ]}
+        />
+      </div>
+    </div>
+  );
+}
+
 function ChangeSubscriptionInfo() {
   const [changeSubscription, { data, isLoading, isSuccess, error }] =
     useChangeSubscriptionMutation();
@@ -312,8 +338,11 @@ export default function SubscriptionCheckout() {
               <SlDivider />
             </>
           ) : null}
-
-          <ChangeSubscriptionInfo />
+          {subscriptionInfo.lastPayedUserStatus ? (
+            <ChangeSubscriptionInfo />
+          ) : (
+            <TrialSubscriptionInfo />
+          )}
         </div>
       )}
     </div>
