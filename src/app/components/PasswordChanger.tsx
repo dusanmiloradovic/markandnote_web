@@ -17,9 +17,11 @@ export default function PasswordChanger({
     if (event.detail.source === "overlay") {
       event.preventDefault();
     }
+    console.log("calling handleRequestClose close");
   }
 
   function handleSubmit(event: any) {
+    console.log("Calling handle submit");
     event.preventDefault();
     alert("All fields are valid!");
   }
@@ -27,8 +29,14 @@ export default function PasswordChanger({
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [repeatNewPassword, setRepeatNewPassword] = useState("");
-
-  const passwordsDontMatch = newPassword !== oldPassword;
+  function _onClose() {
+    console.log("Calling onClose");
+    setOldPassword("");
+    setNewPassword("");
+    setRepeatNewPassword("");
+    onClose();
+  }
+  const passwordsDontMatch = newPassword !== repeatNewPassword;
 
   const passwordStrengthBad =
     "" !== newPassword &&
@@ -45,7 +53,7 @@ export default function PasswordChanger({
       label="Change password"
       open={visible}
       onSlRequestClose={handleRequestClose}
-      onSlAfterHide={onClose}
+      onSlAfterHide={_onClose}
     >
       <SlAlert
         variant={"danger"}
@@ -56,6 +64,7 @@ export default function PasswordChanger({
           {passwordsDontMatch ? "Passwords don't match" : "Weak password"}
         </strong>
       </SlAlert>
+      <br />
       <form onSubmit={handleSubmit}>
         <SlInput
           type="password"
@@ -68,6 +77,7 @@ export default function PasswordChanger({
             setOldPassword((ev?.target as HTMLInputElement).value)
           }
         />
+        <br />
         <SlInput
           type="password"
           placeholder="New password"
@@ -78,6 +88,7 @@ export default function PasswordChanger({
             setNewPassword((ev?.target as HTMLInputElement).value)
           }
         />
+        <br />
         <SlInput
           type="password"
           placeholder="Repeat new password"
@@ -88,6 +99,7 @@ export default function PasswordChanger({
             setRepeatNewPassword((ev?.target as HTMLInputElement).value)
           }
         />
+        <br />
         <SlButton
           slot="footer"
           variant="primary"
@@ -95,9 +107,6 @@ export default function PasswordChanger({
           disabled={changePasswordDisabled}
         >
           Change password
-        </SlButton>
-        <SlButton slot="footer" variant="default" onClick={onClose}>
-          Close
         </SlButton>
       </form>
     </SlDialog>

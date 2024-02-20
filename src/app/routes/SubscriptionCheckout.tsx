@@ -7,7 +7,7 @@ import {
   useChangeSubscriptionMutation,
   useUpgradeSubscriptionMutation,
 } from "../apis/threads";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { SubscriptionInfo } from "../types";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
@@ -15,6 +15,7 @@ import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import SlDivider from "@shoelace-style/shoelace/dist/react/divider";
 import { useSelector } from "react-redux";
 import { RootState } from "../store";
+import PasswordChanger from "../components/PasswordChanger";
 
 const subscriptionPriceIds: Record<"tier1" | "tier2", string> = {
   tier1: process.env.REACT_APP_PRODUCT_TIER1!,
@@ -168,6 +169,7 @@ function UserSubscriptionDisplay({
   userInfo: SubscriptionInfo;
   signOut: () => void;
 }) {
+  const [changePasswordDisplayed, setChangePasswordDisplayed] = useState(false);
   return (
     <div>
       <div className={"userName"}>User: {userInfo.displayName}</div>
@@ -181,6 +183,16 @@ function UserSubscriptionDisplay({
         </div>
       )}
       <SlButton onClick={signOut}>Sign Out</SlButton>
+      <SlButton
+        onClick={() => setChangePasswordDisplayed(true)}
+        variant={"text"}
+      >
+        Change Password
+      </SlButton>
+      <PasswordChanger
+        onClose={() => setChangePasswordDisplayed(false)}
+        visible={changePasswordDisplayed}
+      />
     </div>
   );
 }
