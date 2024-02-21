@@ -1,10 +1,35 @@
 import SlButton from "@shoelace-style/shoelace/dist/react/button";
-import SlDialog from "@shoelace-style/shoelace/dist/react/dialog";
 import SlInput from "@shoelace-style/shoelace/dist/react/input";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
 import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import { passwordStrength } from "check-password-strength";
+
+interface NonClosableDialogProps {
+  open: boolean;
+  label: string;
+}
+
+function NonClosableDialog({
+  open,
+  label,
+  children,
+}: React.PropsWithChildren<NonClosableDialogProps>) {
+  //only property change can close it, unlike shoelace
+  if (!open) {
+    return null;
+  }
+  return (
+    <div className={"nd-wrapper"}>
+      <div className={"nd-modal"}>
+        <div className={"nd-title"}>
+          <h3>{label}</h3>
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
 
 export default function PasswordChanger({
   onClose,
@@ -29,39 +54,45 @@ export default function PasswordChanger({
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [repeatNewPassword, setRepeatNewPassword] = useState("");
+  const [dialogVisible, setDialogVisible] = useState(false);
+  useEffect(() => {
+    // only opens when dialogVisible = false, I prevent the property change from the parent component messing up the state
+    if (visible === true && dialogVisible === false) {
+      setDialogVisible(true);
+    }
+  }, [visible]);
+
   function _onClose() {
     console.log("Calling onClose");
     setOldPassword("");
     setNewPassword("");
     setRepeatNewPassword("");
+    setDialogVisible(false);
     onClose();
   }
+
   const passwordsDontMatch = newPassword !== repeatNewPassword;
 
   const passwordStrengthBad =
     "" !== newPassword &&
     (passwordStrength(newPassword).id === 0 ||
       passwordStrength(newPassword).id === 1);
-  const passwordStrengthMedium =
-    "" !== newPassword &&
-    (passwordStrength(newPassword).id === 0 ||
-      passwordStrength(newPassword).id === 2);
+
   const changePasswordDisabled =
     "" === newPassword || passwordsDontMatch || passwordStrengthBad;
   return (
-    <SlDialog
-      label="Change password"
-      open={visible}
-      onSlRequestClose={handleRequestClose}
-      onSlAfterHide={_onClose}
-    >
+    <NonClosableDialog label="Change password" open={dialogVisible}>
       <SlAlert
         variant={"danger"}
         open={passwordsDontMatch || passwordStrengthBad}
       >
         <SlIcon slot="icon" name="exclamation-octagon" />
         <strong>
-          {passwordsDontMatch ? "Passwords don't match" : "Weak password"}
+          {"" === oldPassword
+            ? "You forgot to enter the old password"
+            : passwordsDontMatch
+              ? "Passwords don't match"
+              : "Weak password"}
         </strong>
       </SlAlert>
       <br />
@@ -72,7 +103,6 @@ export default function PasswordChanger({
           size="medium"
           password-toggle
           value={oldPassword}
-          autofocus={true}
           onSlChange={(ev) =>
             setOldPassword((ev?.target as HTMLInputElement).value)
           }
@@ -105,10 +135,12 @@ export default function PasswordChanger({
           variant="primary"
           type={"submit"}
           disabled={changePasswordDisabled}
+          style={{ marginRight: "5px" }}
         >
           Change password
         </SlButton>
+        <SlButton onClick={() => _onClose()}>Close</SlButton>
       </form>
-    </SlDialog>
+    </NonClosableDialog>
   );
 }
