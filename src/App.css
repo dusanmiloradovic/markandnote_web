@@ -306,6 +306,16 @@ a:hover {
   color: var(--sl-color-gray-800);
 }
 
+.plain-password{
+  width: 350px;
+  height: 40px;
+  margin-bottom: 20px;
+  padding-left: 10px;
+  border-color: var(--sl-color-neutral-300);
+  border-style: solid;
+  border-width: 1px;
+}
+
 @media (max-width: 800px) {
   .nav {
     grid-column: 1/7;

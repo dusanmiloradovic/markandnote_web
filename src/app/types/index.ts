@@ -94,6 +94,11 @@ export interface AcceptInvite {
   accept: boolean;
 }
 
+export interface ChangePassword {
+  oldPassword: string;
+  newPassword: string;
+}
+
 export interface ThreadsDisplay {
   threads: ThreadInfoDisplay[] | undefined;
   isLoading: boolean;

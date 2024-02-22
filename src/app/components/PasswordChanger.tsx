@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
 import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import { passwordStrength } from "check-password-strength";
+import { useChangePasswordMutation } from "../apis/threads";
 
 interface NonClosableDialogProps {
   open: boolean;
@@ -45,87 +46,100 @@ export default function PasswordChanger({
     console.log("calling handleRequestClose close");
   }
 
-  function handleSubmit(event: any) {
-    console.log("Calling handle submit");
-    event.preventDefault();
-    alert("All fields are valid!");
-  }
-
+  const [changePassword, { isLoading, isSuccess, error, reset }] =
+    useChangePasswordMutation();
   const [oldPassword, setOldPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
   const [repeatNewPassword, setRepeatNewPassword] = useState("");
-  const [dialogVisible, setDialogVisible] = useState(false);
-  useEffect(() => {
-    // only opens when dialogVisible = false, I prevent the property change from the parent component messing up the state
-    if (visible === true && dialogVisible === false) {
-      setDialogVisible(true);
-    }
-  }, [visible]);
 
   function _onClose() {
     console.log("Calling onClose");
     setOldPassword("");
     setNewPassword("");
     setRepeatNewPassword("");
-    setDialogVisible(false);
+    reset();
     onClose();
+  }
+
+  useEffect(() => {
+    if (!isSuccess) {
+      return;
+    }
+    setTimeout(() => {
+      _onClose();
+    }, 3000);
+  }, [isSuccess]);
+
+  function handleSubmit(event: any) {
+    console.log("Calling handle submit");
+    event.preventDefault();
+    changePassword({ oldPassword, newPassword });
   }
 
   const passwordsDontMatch = newPassword !== repeatNewPassword;
 
   const passwordStrengthBad =
-    "" !== newPassword &&
-    (passwordStrength(newPassword).id === 0 ||
-      passwordStrength(newPassword).id === 1);
+    "" !== newPassword && passwordStrength(newPassword).id === 0;
 
   const changePasswordDisabled =
     "" === newPassword || passwordsDontMatch || passwordStrengthBad;
+
+  let errMsg: string | undefined;
+  if (error) {
+    if ("status" in error) {
+      errMsg = (error as any).data.message;
+    } else {
+      errMsg = error.message;
+    }
+  }
+  if (!errMsg) {
+    if (passwordsDontMatch) {
+      errMsg = "Passwords don't math";
+    } else if (passwordStrengthBad) {
+      errMsg = "Weak password";
+    }
+  }
+
   return (
-    <NonClosableDialog label="Change password" open={dialogVisible}>
-      <SlAlert
-        variant={"danger"}
-        open={passwordsDontMatch || passwordStrengthBad}
-      >
+    <NonClosableDialog label="Change password" open={visible}>
+      {isSuccess ? (
+        <SlAlert variant={"success"} open={isSuccess}>
+          <SlIcon slot="icon" name="check2-circle" />
+          <strong>Password changed successfully</strong>
+        </SlAlert>
+      ) : null}
+      <SlAlert variant={"danger"} open={!!errMsg}>
         <SlIcon slot="icon" name="exclamation-octagon" />
-        <strong>
-          {"" === oldPassword
-            ? "You forgot to enter the old password"
-            : passwordsDontMatch
-              ? "Passwords don't match"
-              : "Weak password"}
-        </strong>
+        <strong>{errMsg}</strong>
       </SlAlert>
       <br />
       <form onSubmit={handleSubmit}>
-        <SlInput
+        <input
           type="password"
           placeholder="Old password"
-          size="medium"
-          password-toggle
+          className={"plain-password"}
           value={oldPassword}
-          onSlChange={(ev) =>
+          onChange={(ev) =>
             setOldPassword((ev?.target as HTMLInputElement).value)
           }
         />
         <br />
-        <SlInput
+        <input
           type="password"
           placeholder="New password"
-          size="medium"
-          password-toggle
+          className={"plain-password"}
           value={newPassword}
-          onSlChange={(ev) =>
+          onChange={(ev) =>
             setNewPassword((ev?.target as HTMLInputElement).value)
           }
         />
         <br />
-        <SlInput
+        <input
           type="password"
           placeholder="Repeat new password"
-          size="medium"
-          password-toggle
+          className={"plain-password"}
           value={repeatNewPassword}
-          onSlChange={(ev) =>
+          onChange={(ev) =>
             setRepeatNewPassword((ev?.target as HTMLInputElement).value)
           }
         />
@@ -134,12 +148,14 @@ export default function PasswordChanger({
           slot="footer"
           variant="primary"
           type={"submit"}
-          disabled={changePasswordDisabled}
+          disabled={changePasswordDisabled || isLoading}
           style={{ marginRight: "5px" }}
         >
           Change password
         </SlButton>
-        <SlButton onClick={() => _onClose()}>Close</SlButton>
+        <SlButton onClick={() => _onClose()} disabled={isLoading}>
+          Close
+        </SlButton>
       </form>
     </NonClosableDialog>
   );

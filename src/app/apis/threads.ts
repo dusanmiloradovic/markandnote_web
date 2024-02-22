@@ -8,6 +8,7 @@ import {
   ThreadInfo,
   ThreadInfoDisplay,
   ThreadInfoDisplayWithAccept,
+  ChangePassword,
 } from "../types";
 import { Auth } from "aws-amplify";
 
@@ -109,6 +110,14 @@ export const threadInfoApi = createApi({
       }),
       invalidatesTags: ["SubscriptionInfo"],
     }),
+    changePassword: builder.mutation<void, ChangePassword>({
+      query: (changePassword: ChangePassword) => ({
+        url: "change-password",
+        method: "POST",
+        body: changePassword,
+      }),
+      invalidatesTags: ["SubscriptionInfo"],
+    }),
   }),
 });
 
@@ -128,4 +137,5 @@ export const {
   useGetSubscriptionInfoQuery,
   useChangeSubscriptionMutation,
   useUpgradeSubscriptionMutation,
+  useChangePasswordMutation,
 } = threadInfoApi;

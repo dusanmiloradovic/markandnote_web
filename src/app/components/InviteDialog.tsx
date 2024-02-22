@@ -27,9 +27,7 @@ function ContactsAutocomplete({
 }) {
   const [suggestions, setSuggestions] = useState<Contact[]>([]);
   const [value, setValue] = useState<string>("");
-  const [errorMessage, setErrorMessage] = useState<string | undefined>(
-    undefined,
-  );
+
   const getSuggestions = (value: string) => {
     const inputValue = value?.trim()?.toLowerCase();
     if (inputValue.length === 0) {
