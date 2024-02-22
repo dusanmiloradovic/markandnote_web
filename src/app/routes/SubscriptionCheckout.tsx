@@ -169,6 +169,10 @@ function UserSubscriptionDisplay({
   userInfo: SubscriptionInfo;
   signOut: () => void;
 }) {
+  function isExternalUser(userName: string) {
+    return userName?.startsWith("google"); // only external provider so far
+  }
+
   const [changePasswordDisplayed, setChangePasswordDisplayed] = useState(false);
   return (
     <div>
@@ -183,12 +187,14 @@ function UserSubscriptionDisplay({
         </div>
       )}
       <SlButton onClick={signOut}>Sign Out</SlButton>
-      <SlButton
-        onClick={() => setChangePasswordDisplayed(true)}
-        variant={"text"}
-      >
-        Change Password
-      </SlButton>
+      {!isExternalUser(userInfo.user) ? (
+        <SlButton
+          onClick={() => setChangePasswordDisplayed(true)}
+          variant={"text"}
+        >
+          Change Password
+        </SlButton>
+      ) : null}
       <PasswordChanger
         onClose={() => setChangePasswordDisplayed(false)}
         visible={changePasswordDisplayed}
