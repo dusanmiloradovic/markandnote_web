@@ -129,3 +129,10 @@ export interface SubscriptionInfo {
   lastPayedDate?: number;
   nextPayedDate?: number;
 }
+
+export type UserInfo = {
+  name?: string;
+  jwt: string;
+  sub: string;
+  refreshToken: string;
+};

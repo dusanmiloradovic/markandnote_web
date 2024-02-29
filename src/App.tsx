@@ -15,6 +15,11 @@ import { setCurrentUser, setSignOutFunction } from "./app/slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { useLocation } from "react-router";
 import { useGetSubscriptionInfoQuery } from "./app/apis/threads";
+import { UserInfo } from "./app/types";
+import {
+  sendLoginInfoToExtension,
+  sendLogoffToExtension,
+} from "./app/utils/extensionComunication";
 
 setBasePath(
   "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/",
@@ -32,45 +37,6 @@ type AmplifyProps = {
   signOut?: any;
   user?: any;
 };
-
-type UserInfo = {
-  name?: string;
-  jwt: string;
-  sub: string;
-  refreshToken: string;
-};
-
-async function sendLoginInfoToExtension(userInfo: UserInfo) {
-  const docbookmarkExtensionId = localStorage.getItem("extensionId");
-  if (!docbookmarkExtensionId) {
-    console.log("Could not find an extension to send the login message to");
-    return;
-  }
-  try {
-    await chrome.runtime.sendMessage(docbookmarkExtensionId!, {
-      message: "login",
-      userInfo,
-    });
-  } catch (error) {
-    console.log("error when sending the login information to the extension");
-    console.log(error);
-  }
-}
-
-async function sendLogoffToExtension() {
-  const docbookmarkExtensionId = localStorage.getItem("extensionId");
-  if (!docbookmarkExtensionId) {
-    console.log("Could not find an extension to send the login message to");
-    return;
-  }
-  try {
-    await chrome.runtime.sendMessage(docbookmarkExtensionId, {
-      message: "logoff",
-    });
-  } catch (error) {
-    console.log("error when sending the log off information to the extension");
-  }
-}
 
 async function verifyUser() {
   // Instead of creating the Cognito callback in aws(very difficult), we call this after login to insert the user data if not already exist
