@@ -4,13 +4,14 @@ import SlButton from "@shoelace-style/shoelace/dist/react/button";
 import SlSpinner from "@shoelace-style/shoelace/dist/react/spinner";
 import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
-import { ThreadInfoDisplayWithAccept } from "../types";
+import { ChosenThread, ThreadInfoDisplayWithAccept } from "../types";
 import {
   useAcceptOrRejectInvitationMutation,
   useLazyGetOneThreadQuery,
   useRemoveThreadMutation,
 } from "../apis/threads";
 import { useEffect } from "react";
+import { sendChosenThreadToExtension } from "../utils/extensionComunication";
 
 const DELETE = "trash";
 const VISIT = "box-arrow-up-right";
@@ -49,9 +50,23 @@ export default function ThreadDisplayActions({
   }, [isSuccess]);
 
   useEffect(() => {
+    // this is the result of trigger (click on open the site from the menu), and it contains the url to open the site
     const data = result?.data;
     if (data?.siteurl) {
-      window.open(data.siteurl, "_true");
+      let chosenThread: ChosenThread = {
+        url: data.siteUrl,
+        threadInfo,
+      };
+      sendChosenThreadToExtension(chosenThread)
+        .then(() => {
+          window.open(data.siteurl, "_true");
+        })
+        .catch((err) => {
+          console.error(
+            "Sending the chosen thread to extension failed with ",
+            err,
+          );
+        });
     }
   }, [result]);
   if (isLoading || removeThreadIsLoading) {

@@ -1,4 +1,4 @@
-import { UserInfo } from "../types";
+import { ChosenThread, UserInfo } from "../types";
 
 interface ExtensionPayload<T> {
   payload: T;
@@ -40,5 +40,13 @@ export async function sendLogoffToExtension() {
     messageCode: "login",
     payload: undefined,
     payloadKey: "userInfo",
+  });
+}
+
+export async function sendChosenThreadToExtension(chosenThread: ChosenThread) {
+  await sendToExtension({
+    messageCode: "chosenThread",
+    payload: chosenThread,
+    payloadKey: "chosenThread",
   });
 }

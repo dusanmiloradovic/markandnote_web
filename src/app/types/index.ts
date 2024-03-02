@@ -136,3 +136,10 @@ export type UserInfo = {
   sub: string;
   refreshToken: string;
 };
+
+export interface ChosenThread {
+  // used to communicate with the extension
+  // when the new user joined the thread, the extension still doesn't know about the discussions, so it needs to load the comments for this discussion
+  url: string; // we need to match the url from the extension with the thread, if the user opens another url there should be no change
+  threadInfo: ThreadInfoDisplay;
+}

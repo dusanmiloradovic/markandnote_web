@@ -2,6 +2,7 @@
   "name": "tagit-web",
   "version": "0.1.0",
   "private": true,
+  "license": "Proprietary",
   "dependencies": {
     "@aws-amplify/ui-react": "^3.0.3",
     "@babel/core": "^7.16.0",
