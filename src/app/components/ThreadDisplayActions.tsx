@@ -54,7 +54,7 @@ export default function ThreadDisplayActions({
     const data = result?.data;
     if (data?.siteurl) {
       let chosenThread: ChosenThread = {
-        url: data.siteUrl,
+        url: data.siteurl,
         threadInfo,
       };
       sendChosenThreadToExtension(chosenThread)
