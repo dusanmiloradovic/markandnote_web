@@ -57,7 +57,10 @@ export default function ThreadDisplayActions({
         url: data.siteurl,
         threadInfo,
       };
-      sendChosenThreadToExtension(chosenThread)
+      const timeoutPromise = new Promise((resolve) => {
+        setTimeout(resolve, 200, true); //if for some reason the extension doesn't call back, don't block the user
+      });
+      Promise.race([timeoutPromise, sendChosenThreadToExtension(chosenThread)])
         .then(() => {
           window.open(data.siteurl, "_true");
         })
@@ -69,7 +72,7 @@ export default function ThreadDisplayActions({
         });
     }
   }, [result]);
-  if (isLoading || removeThreadIsLoading) {
+  if (isLoading || removeThreadIsLoading || result.isLoading) {
     return (
       <div className={"threadDisplayAction"}>
         <SlSpinner />
