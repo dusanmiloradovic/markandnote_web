@@ -1,4 +1,9 @@
-import { ChosenThread, UserInfo } from "../types";
+import {
+  ChosenThread,
+  ThreadInfo,
+  ThreadInfoDisplay,
+  UserInfo,
+} from "../types";
 
 interface ExtensionPayload<T> {
   payload: T;
@@ -48,5 +53,15 @@ export async function sendChosenThreadToExtension(chosenThread: ChosenThread) {
     messageCode: "chosenThread",
     payload: chosenThread,
     payloadKey: "chosenThread",
+  });
+}
+
+export async function sendThreadDeletedToExtension(
+  threadInfo: ThreadInfoDisplay,
+) {
+  await sendToExtension({
+    messageCode: "removeThread",
+    payload: threadInfo,
+    payloadKey: "removeThread",
   });
 }

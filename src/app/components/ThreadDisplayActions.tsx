@@ -11,7 +11,10 @@ import {
   useRemoveThreadMutation,
 } from "../apis/threads";
 import { useEffect } from "react";
-import { sendChosenThreadToExtension } from "../utils/extensionComunication";
+import {
+  sendChosenThreadToExtension,
+  sendThreadDeletedToExtension,
+} from "../utils/extensionComunication";
 
 const DELETE = "trash";
 const VISIT = "box-arrow-up-right";
@@ -35,8 +38,10 @@ export default function ThreadDisplayActions({
     { data: acceptOrRejectConfirmation, isLoading, isSuccess, error, reset },
   ] = useAcceptOrRejectInvitationMutation();
 
-  const [removeThread, { isLoading: removeThreadIsLoading }] =
-    useRemoveThreadMutation();
+  const [
+    removeThread,
+    { isLoading: removeThreadIsLoading, isSuccess: removeThreadSuccess },
+  ] = useRemoveThreadMutation();
 
   async function clickTrigger() {
     await trigger(threadInfo.threadId, true);
@@ -48,6 +53,21 @@ export default function ThreadDisplayActions({
       window.location.href = applicationRoot!;
     }
   }, [isSuccess]);
+
+  useEffect(() => {
+    if (removeThreadSuccess) {
+      const timeoutPromise = new Promise((resolve) => {
+        setTimeout(resolve, 200, true); //if for some reason the extension doesn't call back, don't block the user
+      });
+      Promise.race([timeoutPromise, sendThreadDeletedToExtension(threadInfo)])
+        .then(() => {
+          console.log("Successfully remove thread from extension");
+        })
+        .catch((err: any) => {
+          console.error("Error when removing the thread from extension", err);
+        });
+    }
+  }, [removeThreadSuccess]);
 
   useEffect(() => {
     // this is the result of trigger (click on open the site from the menu), and it contains the url to open the site
