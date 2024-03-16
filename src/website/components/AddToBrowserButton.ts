@@ -9,11 +9,16 @@ export class AddToBrowserButton extends HTMLElement {
     const browser = detect();
     let innerHTML = "";
     let buttonName: string | undefined = undefined;
+    let extensionUrl: string | undefined = undefined;
     if (browser) {
       if (browser.name === "chrome") {
         buttonName = "Chrome";
+        extensionUrl =
+          "https://chromewebstore.google.com/detail/mark-and-note/glknaloegapcddfimfmfmcmipgmophpb";
       } else if (browser.name === "edge" || browser.name === "edge-chromium") {
         buttonName = "Edge";
+        extensionUrl =
+          "https://chromewebstore.google.com/detail/mark-and-note/glknaloegapcddfimfmfmcmipgmophpb";
       }
     }
     const el = document.createElement("div");
@@ -51,15 +56,24 @@ export class AddToBrowserButton extends HTMLElement {
                 width: 100%;
                 text-align: center;
             }
+            a {
+                text-decoration: none;
+            }
+            a:visited {
+                color:white;
+            }
         </style>
-            <div>Download for ${buttonName}</div>
+            <div>
+                <a href="${extensionUrl}">Download for ${buttonName}</a>
+            </div>
         </template>
         `;
       el.innerHTML = innerHTML;
     }
-    return (el.firstElementChild as HTMLTemplateElement).content.cloneNode(
-      true,
-    );
+    const buttonNode = (
+      el.firstElementChild as HTMLTemplateElement
+    ).content.cloneNode(true);
+    return buttonNode;
   }
 
   connectedCallback() {
