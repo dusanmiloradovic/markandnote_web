@@ -20,9 +20,12 @@ export default function AddToBrowser() {
   }
   const browser = detect();
   let buttonName: string | undefined = undefined;
+  let extensionUrl: string | undefined = undefined;
   if (browser) {
     if (browser.name === "chrome") {
       buttonName = "Chrome";
+      extensionUrl =
+        "https://chromewebstore.google.com/detail/mark-and-note/glknaloegapcddfimfmfmcmipgmophpb";
     } else if (browser.name === "edge" || browser.name === "edge-chromium") {
       buttonName = "Edge";
     }
@@ -53,7 +56,7 @@ export default function AddToBrowser() {
         <div className="card-footer">
           <div>Note, discuss and share. Works on any website.</div>
           <div>
-            <SlButton slot="footer" variant="primary">
+            <SlButton slot="footer" variant="primary" href={extensionUrl}>
               {buttonName && `Add to ${buttonName}`}
             </SlButton>
           </div>
