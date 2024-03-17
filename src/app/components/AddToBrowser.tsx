@@ -27,6 +27,8 @@ export default function AddToBrowser() {
       extensionUrl =
         "https://chromewebstore.google.com/detail/mark-and-note/glknaloegapcddfimfmfmcmipgmophpb";
     } else if (browser.name === "edge" || browser.name === "edge-chromium") {
+      extensionUrl =
+        "https://chromewebstore.google.com/detail/mark-and-note/glknaloegapcddfimfmfmcmipgmophpb";
       buttonName = "Edge";
     }
   }
