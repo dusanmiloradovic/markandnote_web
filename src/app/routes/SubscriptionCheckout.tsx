@@ -2,9 +2,10 @@ import SlButton from "@shoelace-style/shoelace/dist/react/button";
 import SlCard from "@shoelace-style/shoelace/dist/react/card";
 import SlSpinner from "@shoelace-style/shoelace/dist/react/spinner";
 import {
-  useStartSubscriptionMutation,
-  useGetSubscriptionInfoQuery,
+  threadInfoApi,
   useChangeSubscriptionMutation,
+  useGetSubscriptionInfoQuery,
+  useStartSubscriptionMutation,
   useUpgradeSubscriptionMutation,
 } from "../apis/threads";
 import { useEffect, useState } from "react";
@@ -13,7 +14,7 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
 import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import SlDivider from "@shoelace-style/shoelace/dist/react/divider";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store";
 import PasswordChanger from "../components/PasswordChanger";
 
@@ -301,6 +302,7 @@ function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
 }
 
 export default function SubscriptionCheckout() {
+  const dispatch = useDispatch();
   const _signOut = useSelector((state: RootState) => {
     return state.threadInfo.signOutFunction;
   });
@@ -332,8 +334,14 @@ export default function SubscriptionCheckout() {
       </div>
     );
   }
+
   if (!subscriptionInfo) {
-    return <div>Something went wrong</div>;
+    dispatch(threadInfoApi.util?.invalidateTags(["SubscriptionInfo"]));
+    return (
+      <div>
+        <SlSpinner />
+      </div>
+    );
   }
 
   return (
