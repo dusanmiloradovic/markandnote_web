@@ -49,6 +49,7 @@ export class AddToBrowserButton extends HTMLElement {
                 border-radius: 50px;
                 font-size: 26px;
                 margin-bottom: 0.5em;
+                margin-top: 1em;
             }
             :host div {
                 justify-content: center;

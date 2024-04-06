@@ -153,10 +153,13 @@ a:hover{
     display: flex;
     flex-direction: column;
     font-family: 'Blinker', sans-serif;
-    font-weight: bold;
-    font-size: 26px;
+    font-size: 18px;
     margin-top: 2em;
     padding-left: 1em;
+}
+
+.tagline{
+    margin-bottom: 0.2em;
 }
 
 .shareanddiscuss {
