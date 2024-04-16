@@ -57,12 +57,15 @@ a:hover{
     font-family: 'Blinker', sans-serif;
 }
 
+.highlighter {
+    background-color: #E9f8d0;
+}
+
 .price {
     /*width: 262px;*/
     height: 502px;
     margin: 50px;
 }
-
 
 .price .price-header {
     display: flex;
@@ -360,10 +363,10 @@ a:hover{
         grid-template-rows: 3fr 3fr 7fr 7fr 7fr 1fr;
         grid-template-areas:
             "header"
+            "download"
             "highlight"
             "comment"
             "sharediscuss"
-            "download"
             "footer"
     }
     a {

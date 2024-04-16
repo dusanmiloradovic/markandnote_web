@@ -1,4 +1,4 @@
-import { Comment, ThreadInfoDisplay } from "../types";
+import { Comment, SerializedTextFragment, ThreadInfoDisplay } from "../types";
 import { useGetCommentsQuery, useGetOneThreadQuery } from "../apis/threads";
 import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
 import SlSkeleton from "@shoelace-style/shoelace/dist/react/skeleton";
@@ -6,6 +6,7 @@ import { removeCurrentThread } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { sanitize } from "isomorphic-dompurify";
 import React from "react";
+import hash from "object-hash";
 
 function CommentsSkeleton() {
   return (
@@ -17,6 +18,33 @@ function CommentsSkeleton() {
       <SlSkeleton effect={"sheen"} />
     </div>
   );
+}
+
+function groupComments(comments: Comment[]): Comment[][] {
+  const ret: Record<string, Comment[]> = {};
+  for (const comment of comments) {
+    const uid = hash(comment.highligthedRange);
+    const existing = ret[uid];
+    if (!existing) {
+      ret[uid] = [comment];
+    } else {
+      ret[uid] = [...existing, comment];
+    }
+  }
+  return Object.values(ret);
+}
+
+function getSelection(comment: Comment) {
+  if (!Array.isArray(comment.highligthedRange)) {
+    return comment.highligthedRange.selection;
+  }
+  const flatHighlights: SerializedTextFragment[] = [];
+  for (const c of comment.highligthedRange) {
+    for (const cc of c) {
+      flatHighlights.push(cc);
+    }
+  }
+  return flatHighlights.map((f) => f.selectedText).join(" ");
 }
 
 export function Comments(threadInfo: ThreadInfoDisplay) {
@@ -33,6 +61,7 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
     threadInfo.threadId,
   );
 
+  const groupedByHighlighted = comments && groupComments(comments);
   return (
     <div className={"visibleComments"}>
       <div
@@ -50,23 +79,27 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
           <div className={"threadDescription"}>{oneThread?.description}</div>
 
           {oneThread &&
-            comments?.map((c: Comment) => {
+            groupedByHighlighted?.map((cc: Comment[]) => {
               return (
                 <>
                   <div className={"threadHighlighted"}>
-                    {c?.highligthedRange?.selection}
+                    {getSelection(cc[0])}
                   </div>
-                  <div className={"oneComment"}>
-                    <div
-                      dangerouslySetInnerHTML={{ __html: sanitize(c.comment) }}
-                    ></div>
-                    <div className={"author"}>
-                      <div>{c.displayname}</div>
-                      <small className="thread-start">
-                        {new Date(c.commentDate).toLocaleDateString()}
-                      </small>
+                  {cc.map((c) => (
+                    <div className={"oneComment"}>
+                      <div
+                        dangerouslySetInnerHTML={{
+                          __html: sanitize(c.comment),
+                        }}
+                      ></div>
+                      <div className={"author"}>
+                        <div>{c.displayname}</div>
+                        <small className="thread-start">
+                          {new Date(c.commentDate).toLocaleDateString()}
+                        </small>
+                      </div>
                     </div>
-                  </div>
+                  ))}
                 </>
               );
             })}
