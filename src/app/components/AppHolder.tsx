@@ -53,7 +53,7 @@ export default function AppHolder({
             <Link to={"/invitations"}>Invitations</Link>
           </div>
           <div className={isContacts ? "menuSelected" : ""}>
-            <Link to={"/invited-contacts"}>Contacts</Link>
+            <Link to={"/invited-contacts"}>Stuff you shared</Link>
           </div>
         </nav>
       ) : null}
