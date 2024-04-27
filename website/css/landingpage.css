@@ -35,6 +35,10 @@ a:hover{
     color: var(--sl-color-gray-200)
 }
 
+.manage-extensions{
+    height: 35px;
+    margin: 2px;
+}
 
 .container {
     display: grid;
@@ -340,6 +344,17 @@ a:hover{
 .download .downloadtext {
     width: 300px;
     text-align: center;
+}
+
+.image-container{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.help-body{
+    max-width:1024px;
+    margin: auto;
+    font-family: 'Blinker', sans-serif;
 }
 
 @media (min-height: 600px) {
