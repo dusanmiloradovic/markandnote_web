@@ -18,7 +18,7 @@ const resolveApp = (relativePath) => path.resolve(appDirectory, relativePath);
 const publicUrlOrPath = getPublicUrlOrPath(
   process.env.NODE_ENV === "development",
   require(resolveApp("package.json")).homepage,
-  process.env.PUBLIC_URL
+  process.env.PUBLIC_URL,
 );
 
 const buildPath = process.env.BUILD_PATH || "build";
@@ -40,7 +40,7 @@ const moduleFileExtensions = [
 // Resolve file paths in the same order as webpack
 const resolveModule = (resolveFn, filePath) => {
   const extension = moduleFileExtensions.find((extension) =>
-    fs.existsSync(resolveFn(`${filePath}.${extension}`))
+    fs.existsSync(resolveFn(`${filePath}.${extension}`)),
   );
 
   if (extension) {
@@ -61,6 +61,7 @@ module.exports = {
   webpagePlansHtml: resolveApp("website/plans.html"),
   webpagePolicyHtml: resolveApp("website/privacy_policy.html"),
   webpageTermsHtml: resolveApp("website/terms_and_conditions.html"),
+  webpageHowToUse: resolveApp("website/getting_started.html"),
   webSitePath: resolveApp("website"),
   appIndexJs: resolveModule(resolveApp, "src/index"),
   appPackageJson: resolveApp("package.json"),
