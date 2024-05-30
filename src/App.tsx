@@ -123,9 +123,13 @@ function App(props?: AmplifyProps) {
     }
   }, [userInfo]);
   useLayoutEffect(() => {
-    const el = document.getElementsByTagName(
+    let el = document.getElementsByTagName(
       "display-comments",
-    )[0] as HTMLElement;
+    )[0] as HTMLElement | null;
+    if (!el) {
+      // new version
+      el = document.getElementById("markAndNoteExtensionRoot");
+    }
     const extensionId = el?.dataset.extid;
     if (extensionId) {
       localStorage.setItem("extensionId", extensionId);
