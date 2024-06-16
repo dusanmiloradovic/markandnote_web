@@ -30,6 +30,10 @@ export default function AddToBrowser() {
       extensionUrl =
         "https://chromewebstore.google.com/detail/mark-and-note/glknaloegapcddfimfmfmcmipgmophpb";
       buttonName = "Edge";
+    } else if (browser.name === "firefox") {
+      buttonName = "Firefox";
+      extensionUrl =
+        "https://addons.mozilla.org/en-US/firefox/addon/markandnote"; //TODO check after publishing
     }
   }
   const el = document.getElementsByTagName(
@@ -46,8 +50,7 @@ export default function AddToBrowser() {
     return (
       <SlAlert variant="warning" open>
         <SlIcon slot="icon" name="exclamation-triangle" />
-        Mark and Note currently doesn't work on your browser. Use Chrome or Edge
-        for now
+        Mark and Note currently doesn't work on Safari yet, coming soon
       </SlAlert>
     );
   }
