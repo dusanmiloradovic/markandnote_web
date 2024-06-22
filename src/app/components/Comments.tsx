@@ -76,7 +76,7 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
         </div>
       ) : (
         <div className={"inner-visible-comments"}>
-          <div className={"threadDescription"}>{oneThread?.description}</div>
+          <div className={"threadDescription"}>{oneThread?.pageTitle}</div>
 
           {oneThread &&
             groupedByHighlighted?.map((cc: Comment[]) => {
