@@ -44,7 +44,7 @@ export default function ThreadDisplayActions({
   ] = useRemoveThreadMutation();
 
   async function clickTrigger() {
-    await trigger(threadInfo.threadId, true);
+    await trigger(threadInfo.threadId, false);
   }
 
   useEffect(() => {
