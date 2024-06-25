@@ -19,6 +19,9 @@ export class AddToBrowserButton extends HTMLElement {
         buttonName = "Edge";
         extensionUrl =
           "https://chromewebstore.google.com/detail/mark-and-note/glknaloegapcddfimfmfmcmipgmophpb";
+      } else if (browser.name === "firefox") {
+        buttonName = "Firefox";
+        extensionUrl = "https://markandnote.com"; //TODO change this when approved in Firefox
       }
     }
     const el = document.createElement("div");
