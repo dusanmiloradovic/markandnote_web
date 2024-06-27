@@ -1,6 +1,0 @@
-ngrok http https://tagthissite.com --response-header-add="Access-Control-Allow-Origin: '*'" --host-header=rewrite
-remove proxy from package.json
-Change REACT_APP_ROOT_API_URL in .env file to ngrok address
-yarn start
-another tab ngrok http --host-header=rewrite 3000
-In the devconfigfirefox/.env of the extension changteh vite_application_root to the last ngrok
