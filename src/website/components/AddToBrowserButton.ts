@@ -63,6 +63,7 @@ export class AddToBrowserButton extends HTMLElement {
             }
             a {
                 text-decoration: none;
+                color:white;
             }
             a:visited {
                 color:white;
