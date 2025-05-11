@@ -179,7 +179,7 @@ function UserSubscriptionDisplay({
   const [changePasswordDisplayed, setChangePasswordDisplayed] = useState(false);
 
   function getSubscriptionExpiryDateString() {
-    const fd = new Date("2050-01-01");
+    const fd = new Date("2030-01-01");
     const d = new Date(userInfo.tierExpiresOn!);
     if (d > fd) {
       return "Free forever";
@@ -314,7 +314,7 @@ function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
 }
 
 function isNonExpiringTrial(subscriptionInfo: SubscriptionInfo): boolean {
-  const fd = new Date("2050-01-01");
+  const fd = new Date("2030-01-01");
   if (!subscriptionInfo?.tierExpiresOn) {
     return false;
   }
