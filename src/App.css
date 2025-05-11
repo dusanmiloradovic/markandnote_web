@@ -100,6 +100,10 @@ area::-webkit-scrollbar-thumb {
   height: 300px;
 }
 
+.planWrapper {
+  height: 150px;
+}
+
 .card-overview {
   max-width: 300px;
 }

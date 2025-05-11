@@ -62,14 +62,16 @@ function SubscripitonInfoCard({
     <>
       <SlCard className="card-overview">
         <strong>{planLabel}</strong>
-        {planDetails.map((line: string, key: number) => {
-          return (
-            <div key={key}>
-              <br />
-              {line}
-            </div>
-          );
-        })}
+        <div className={"planWrapper"}>
+          {planDetails.map((line: string, key: number) => {
+            return (
+              <div key={key}>
+                <br />
+                {line}
+              </div>
+            );
+          })}
+        </div>
         <div slot="footer">
           <SlButton
             variant="primary"
@@ -175,6 +177,16 @@ function UserSubscriptionDisplay({
   }
 
   const [changePasswordDisplayed, setChangePasswordDisplayed] = useState(false);
+
+  function getSubscriptionExpiryDateString() {
+    const fd = new Date("2050-01-01");
+    const d = new Date(userInfo.tierExpiresOn!);
+    if (d > fd) {
+      return "Free forever";
+    }
+    return d.toLocaleDateString();
+  }
+
   return (
     <div>
       <div className={"userName"}>User: {userInfo.displayName}</div>
@@ -184,7 +196,7 @@ function UserSubscriptionDisplay({
       </div>
       {userInfo.tierExpiresOn && (
         <div className={"planValidUntil"}>
-          Valid until: {new Date(userInfo.tierExpiresOn!).toLocaleDateString()}
+          Valid until: {getSubscriptionExpiryDateString()}
         </div>
       )}
       <SlButton onClick={signOut}>Sign Out</SlButton>
@@ -301,6 +313,44 @@ function UpgradeSubscriptionInfo({ userInfo }: { userInfo: SubscriptionInfo }) {
   );
 }
 
+function isNonExpiringTrial(subscriptionInfo: SubscriptionInfo): boolean {
+  const fd = new Date("2050-01-01");
+  if (!subscriptionInfo?.tierExpiresOn) {
+    return false;
+  }
+  return new Date(subscriptionInfo!.tierExpiresOn) > fd;
+}
+
+function isPaid(subscriptionInfo: SubscriptionInfo) {
+  // Forever license is just a trial that never ends
+
+  return !!subscriptionInfo?.lastPayedUserStatus;
+}
+
+function ChangeSubscription(props: { subscriptionInfo: SubscriptionInfo }) {
+  if (isNonExpiringTrial(props.subscriptionInfo)) {
+    return null;
+  }
+  const paid = isPaid(props.subscriptionInfo);
+  return (
+    <>
+      {props.subscriptionInfo.usertype === "freeTier" ? (
+        <FreeTierSubscriptionInfo />
+      ) : (
+        <div>
+          {props.subscriptionInfo.usertype === "tier1" ? (
+            <>
+              <UpgradeSubscriptionInfo userInfo={props.subscriptionInfo} />
+              <SlDivider />
+            </>
+          ) : null}
+          {paid ? <ChangeSubscriptionInfo /> : <TrialSubscriptionInfo />}
+        </div>
+      )}
+    </>
+  );
+}
+
 export default function SubscriptionCheckout() {
   const dispatch = useDispatch();
   const _signOut = useSelector((state: RootState) => {
@@ -325,6 +375,8 @@ export default function SubscriptionCheckout() {
     console.log("Logging out from extension");
     signOut();
   }
+
+  const fromExtension = searchParams.get("fromExtension") === "true";
   const { data: subscriptionInfo, isLoading: subsriptionInfoLoading } =
     useGetSubscriptionInfoQuery();
   if (subsriptionInfoLoading) {
@@ -347,30 +399,16 @@ export default function SubscriptionCheckout() {
   return (
     <div>
       <div>
-        <SlButton variant="text" size="large" onClick={() => navigate(-1)}>
-          <SlIcon slot="prefix" name="arrow-left"></SlIcon>
-          Go Back
-        </SlButton>
+        {fromExtension ? null : (
+          <SlButton variant="text" size="large" onClick={() => navigate(-1)}>
+            <SlIcon slot="prefix" name="arrow-left"></SlIcon>
+            Go Back
+          </SlButton>
+        )}
       </div>
       <UserSubscriptionDisplay userInfo={subscriptionInfo} signOut={signOut} />
       <SlDivider />
-      {subscriptionInfo.usertype === "freeTier" ? (
-        <FreeTierSubscriptionInfo />
-      ) : (
-        <div>
-          {subscriptionInfo.usertype === "tier1" ? (
-            <>
-              <UpgradeSubscriptionInfo userInfo={subscriptionInfo} />
-              <SlDivider />
-            </>
-          ) : null}
-          {subscriptionInfo.lastPayedUserStatus ? (
-            <ChangeSubscriptionInfo />
-          ) : (
-            <TrialSubscriptionInfo />
-          )}
-        </div>
-      )}
+      <ChangeSubscription subscriptionInfo={subscriptionInfo} />
     </div>
   );
 }
