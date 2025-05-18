@@ -122,7 +122,7 @@ function App(props?: AmplifyProps) {
     if (userInfo) {
     }
   }, [userInfo]);
-  useLayoutEffect(() => {
+  useEffect(() => {
     let el = document.getElementsByTagName(
       "display-comments",
     )[0] as HTMLElement | null;
