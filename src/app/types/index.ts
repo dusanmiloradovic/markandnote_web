@@ -29,6 +29,11 @@ export interface ThreadInfoDisplay {
   isOwner: boolean;
 }
 
+export interface ListOfThreadsResponse {
+  threads: ThreadInfoDisplay[];
+  next?: Record<string, any>; // Dynamo DB cursor
+}
+
 export type ThreadInfoDisplayWithAccept = ThreadInfoDisplay & {
   showAccept?: boolean;
   invitedUser?: string;
@@ -123,6 +128,7 @@ export interface ThreadsDisplay {
   showAccept?: boolean;
   invitedUser?: string;
   emptyText: string;
+  next?: Record<string, any>; // Dynamo DB cursor
 }
 
 export interface Location {

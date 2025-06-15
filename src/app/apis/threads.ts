@@ -9,6 +9,7 @@ import {
   ThreadInfoDisplay,
   ThreadInfoDisplayWithAccept,
   ChangePassword,
+  ListOfThreadsResponse,
 } from "../types";
 import { Auth } from "aws-amplify";
 
@@ -35,11 +36,11 @@ export const threadInfoApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    getAllAccessibleThreads: builder.query<ThreadInfoDisplay[], void>({
+    getAllAccessibleThreads: builder.query<ListOfThreadsResponse, void>({
       query: () => `get-threads`,
       providesTags: (result, error, arg) => ["Threads"],
     }),
-    getThreadsForUrl: builder.query<ThreadInfoDisplay[], string>({
+    getThreadsForUrl: builder.query<ListOfThreadsResponse, string>({
       query: (url: string) => `get-threads/${url}`,
       providesTags: (result, error, arg) => [{ type: "Threads", id: arg }],
     }),
