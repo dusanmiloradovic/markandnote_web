@@ -128,7 +128,9 @@ export interface ThreadsDisplay {
   showAccept?: boolean;
   invitedUser?: string;
   emptyText: string;
-  next?: Record<string, any>; // Dynamo DB cursor
+  hasNextPage?: boolean;
+  isFetchingNextPage?: boolean;
+  fetchNextPage?: () => void;
 }
 
 export interface Location {

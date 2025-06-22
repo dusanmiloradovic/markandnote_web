@@ -8,7 +8,7 @@ export default function Invitations() {
     isSuccess,
     isError,
     error,
-  } = useGetAllInvitesQuery();
+  } = useGetAllInvitesQuery(); //TODO use the pagination also here
   return (
     <ThreadDisplay
       threads={threads}
@@ -18,6 +18,8 @@ export default function Invitations() {
       error={error}
       showAccept={true}
       emptyText={"No pending invitations"}
+      hasNextPage={false}
+      isFetchingNextPage={false}
     />
   );
 }

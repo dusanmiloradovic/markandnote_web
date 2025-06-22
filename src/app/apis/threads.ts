@@ -36,12 +36,40 @@ export const threadInfoApi = createApi({
     },
   }),
   endpoints: (builder) => ({
-    getAllAccessibleThreads: builder.query<ListOfThreadsResponse, void>({
-      query: () => `get-threads`,
+    getAllThreads: builder.infiniteQuery<
+      ListOfThreadsResponse,
+      void,
+      Record<string, any> | undefined
+    >({
+      extraOptions: undefined,
+      queryFn: async (arg, _, extraOptions, baseQuery) => {
+        const _nextToken = arg.pageParam;
+        const nextToken = _nextToken && JSON.stringify(_nextToken);
+        const result = await baseQuery(
+          nextToken ? `get-threads?nextToken=${nextToken}` : "get-threads",
+        );
+        return result as { data: ListOfThreadsResponse };
+      },
+      infiniteQueryOptions: {
+        initialPageParam: undefined,
+        getNextPageParam: function (
+          lastPage: ListOfThreadsResponse,
+        ): Record<string, any> | undefined {
+          return lastPage.next;
+        },
+      },
+    }),
+    getAllAccessibleThreads: builder.query<
+      ListOfThreadsResponse,
+      string | undefined
+    >({
+      query: (nextToken: string | undefined) =>
+        nextToken ? `get-threads?nextToken=${nextToken}` : "get-threads",
       providesTags: (result, error, arg) => ["Threads"],
     }),
     getThreadsForUrl: builder.query<ListOfThreadsResponse, string>({
-      query: (url: string) => `get-threads/${url}`,
+      query: (url: string, nextToken?: string) =>
+        nextToken ? `get-threads/${url}` : `get-threads/${url}`,
       providesTags: (result, error, arg) => [{ type: "Threads", id: arg }],
     }),
     getComments: builder.query<Comment[], string>({
@@ -139,4 +167,5 @@ export const {
   useChangeSubscriptionMutation,
   useUpgradeSubscriptionMutation,
   useChangePasswordMutation,
+  useGetAllThreadsInfiniteQuery,
 } = threadInfoApi;

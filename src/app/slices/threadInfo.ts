@@ -7,6 +7,9 @@ export interface Threads {
   threadToShare: ThreadInfoDisplay | undefined;
   currentUserName: string | undefined;
   signOutFunction: (() => void) | undefined;
+  allThreads: ThreadInfoDisplay[];
+  lastFetchedKey: Record<string, any> | undefined;
+  reachedEndOfThreads: boolean;
 }
 
 const initialState: Threads = {
@@ -14,6 +17,9 @@ const initialState: Threads = {
   threadToShare: undefined,
   currentUserName: undefined,
   signOutFunction: undefined,
+  allThreads: [],
+  lastFetchedKey: undefined,
+  reachedEndOfThreads: false,
 };
 
 export const threadSlice = createSlice({
@@ -38,6 +44,15 @@ export const threadSlice = createSlice({
     setSignOutFunction: (state, action: PayloadAction<() => void>) => {
       state.signOutFunction = action.payload;
     },
+    setAllThreads: (state, action: PayloadAction<ThreadInfoDisplay[]>) => {
+      state.allThreads = action.payload;
+    },
+    setLastFetchedKey: (state, action: PayloadAction<Record<string, any>>) => {
+      state.lastFetchedKey = action.payload;
+    },
+    setReachedEndForThreads: (state, action: PayloadAction<boolean>) => {
+      state.reachedEndOfThreads = action.payload;
+    },
   },
 });
 
@@ -49,6 +64,9 @@ export const {
   removeThreadToShare,
   setCurrentUser,
   setSignOutFunction,
+  setAllThreads,
+  setLastFetchedKey,
+  setReachedEndForThreads,
 } = threadSlice.actions;
 
 export default threadSlice.reducer;
