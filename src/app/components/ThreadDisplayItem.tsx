@@ -20,7 +20,7 @@ export function ThreadDisplayItemHolder(
   const [invalidImage, setInvalidImage] = useState(false);
   return (
     <>
-      <Card className="card-overview">
+      <Card className="card-overview" sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
         {invalidImage ? (
           <CardMedia
             component="img"
@@ -42,7 +42,7 @@ export function ThreadDisplayItemHolder(
             alt={threadInfo.pageTitle}
           />
         )}
-        <CardContent>
+        <CardContent sx={{ flexGrow: 1 }}>
           <div>
             <small>{threadInfo.pageTitle}</small>
           </div>

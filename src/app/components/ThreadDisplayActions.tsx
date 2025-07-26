@@ -104,7 +104,7 @@ export default function ThreadDisplayActions({
           <Tooltip title="Accept">
             <Button
               variant="text"
-              size="large"
+              size="small"
               onClick={() =>
                 acceptOrReject({
                   invitedUser: threadInfo.invitedUser,
@@ -113,13 +113,13 @@ export default function ThreadDisplayActions({
                 })
               }
             >
-              <CheckBoxIcon />
+              <CheckBoxIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
             </Button>
           </Tooltip>
           <Tooltip title="Decline">
             <Button
               variant="text"
-              size="large"
+              size="small"
               onClick={() =>
                 acceptOrReject({
                   invitedUser: threadInfo.invitedUser,
@@ -128,16 +128,12 @@ export default function ThreadDisplayActions({
                 })
               }
             >
-              <DisabledByDefaultIcon />
+              <DisabledByDefaultIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
             </Button>
           </Tooltip>
           <Tooltip title="Visit the page">
-            <Button
-              variant="text"
-              size="large"
-              onClick={() => clickTrigger()}
-            >
-              <LaunchIcon />
+            <Button variant="text" size="small" onClick={() => clickTrigger()}>
+              <LaunchIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
             </Button>
           </Tooltip>
         </>
@@ -146,39 +142,35 @@ export default function ThreadDisplayActions({
           <Tooltip title="Read the discussion">
             <Button
               variant="text"
-              size="large"
+              size="small"
               onClick={() => dispatch(setCurrentThread(threadInfo))}
             >
-              <TextsmsIcon />
+              <TextsmsIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
             </Button>
           </Tooltip>
           {(threadInfo.threadId.endsWith("_public") || threadInfo.isOwner) && (
             <Tooltip title="Share discussion">
               <Button
                 variant="text"
-                size="large"
+                size="small"
                 onClick={() => dispatch(setThreadToShare(threadInfo))}
               >
-                <ShareIcon />
+                <ShareIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
               </Button>
             </Tooltip>
           )}
           <Tooltip title="Visit the page">
-            <Button
-              variant="text"
-              size="large"
-              onClick={() => clickTrigger()}
-            >
-              <LaunchIcon />
+            <Button variant="text" size="small" onClick={() => clickTrigger()}>
+              <LaunchIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
             </Button>
           </Tooltip>
           <Tooltip title="Stop following the discussion">
             <Button
               variant="text"
-              size="large"
+              size="small"
               onClick={() => removeThread(threadInfo)}
             >
-              <DeleteIcon />
+              <DeleteIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
             </Button>
           </Tooltip>
         </>
