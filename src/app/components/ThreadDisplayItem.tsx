@@ -21,16 +21,23 @@ export function ThreadDisplayItemHolder(
   return (
     <>
       <SlCard className="card-overview">
-        <img
-          slot="image"
-          src={
-            threadInfo.thumbnailKey && !invalidImage
-              ? thumbnailRoot + threadInfo.thumbnailKey
-              : penandpaper
-          }
-          onError={() => setInvalidImage(true)}
-          alt={threadInfo.pageTitle}
-        />
+        {invalidImage ? (
+          <img slot={"image"} src={penandpaper} alt={threadInfo.pageTitle} />
+        ) : (
+          <img
+            slot="image"
+            src={
+              threadInfo.thumbnailKey
+                ? thumbnailRoot + threadInfo.thumbnailKey
+                : penandpaper
+            }
+            onError={(error) => {
+              console.log("Image loading error", error);
+              setInvalidImage(true);
+            }}
+            alt={threadInfo.pageTitle}
+          />
+        )}
         <div>
           <small>{threadInfo.pageTitle}</small>
         </div>
