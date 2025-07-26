@@ -1,19 +1,20 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import {
   AcceptInvite,
+  ChangePassword,
   Comment,
   Invite,
+  ListOfThreadsResponse,
   Location,
   SubscriptionInfo,
   ThreadInfo,
   ThreadInfoDisplay,
   ThreadInfoDisplayWithAccept,
-  ChangePassword,
-  ListOfThreadsResponse,
 } from "../types";
 import { Auth } from "aws-amplify";
 
 const rootApiURL = process.env.REACT_APP_ROOT_API_URL;
+
 export const threadInfoApi = createApi({
   reducerPath: "threadInfoApi",
   tagTypes: [
@@ -38,16 +39,29 @@ export const threadInfoApi = createApi({
   endpoints: (builder) => ({
     getAllThreads: builder.infiniteQuery<
       ListOfThreadsResponse,
-      void,
+      string,
       Record<string, any> | undefined
     >({
       extraOptions: undefined,
       queryFn: async (arg, _, extraOptions, baseQuery) => {
         const _nextToken = arg.pageParam;
+        let searchString: string | undefined = arg.queryArg;
+        if (searchString.trim() === "") {
+          searchString = undefined;
+        }
         const nextToken = _nextToken && JSON.stringify(_nextToken);
-        const result = await baseQuery(
-          nextToken ? `get-threads?nextToken=${nextToken}` : "get-threads",
-        );
+        let result;
+        if (searchString) {
+          result = await baseQuery(
+            nextToken
+              ? `get-threads?nextToken=${nextToken}&searchString=${searchString}`
+              : `get-threads?searchString=${searchString}`,
+          );
+        } else {
+          result = await baseQuery(
+            nextToken ? `get-threads?nextToken=${nextToken}` : "get-threads",
+          );
+        }
         return result as { data: ListOfThreadsResponse };
       },
       infiniteQueryOptions: {
