@@ -1,7 +1,7 @@
-import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
-import SlButton from "@shoelace-style/shoelace/dist/react/button";
-import SlDialog from "@shoelace-style/shoelace/dist/react/dialog";
-import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
+import { Alert, Button, Dialog, DialogTitle, DialogContent, DialogActions } from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import ErrorIcon from "@mui/icons-material/Error";
+import WarningIcon from "@mui/icons-material/Warning";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store";
 import { removeThreadToShare } from "../slices/threadInfo";
@@ -173,36 +173,36 @@ export default function InviteDialog() {
   const Buttons = () => {
     if (showContacts && normalizedList && normalizedList.length > 0) {
       return (
-        <SlButton
-          slot={"footer"}
-          variant={"primary"}
-          disabled={!selectedContact}
-          loading={isLoading}
+        <Button
+          variant="contained"
+          color="primary"
+          disabled={!selectedContact || isLoading}
           onClick={inviteContact}
         >
-          Send
-        </SlButton>
+          {isLoading ? "Sending..." : "Send"}
+        </Button>
       );
     }
     if (!invitedUserId && !error) {
       return (
         <>
-          <SlButton
-            slot="footer"
-            variant="primary"
+          <Button
+            variant="contained"
+            color="primary"
             onClick={getInviteLink}
-            loading={isLoading}
-          >
-            Copy Link
-          </SlButton>
-          <SlButton
-            slot="footer"
-            variant="primary"
-            onClick={() => setShowContacts(true)}
             disabled={isLoading}
           >
+            {isLoading ? "Copying..." : "Copy Link"}
+          </Button>
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={() => setShowContacts(true)}
+            disabled={isLoading}
+            sx={{ ml: 1 }}
+          >
             Contacts
-          </SlButton>
+          </Button>
         </>
       );
     }
@@ -217,43 +217,56 @@ export default function InviteDialog() {
     }
   }
   return (
-    <SlDialog
+    <Dialog
       open={!!threadToShare}
-      label={"Share the discussion"}
-      onSlHide={closeDialog}
+      onClose={closeDialog}
     >
-      Copy the link or share with your contacts
-      {showContacts && normalizedList && normalizedList.length > 0 && (
-        <ContactsAutocomplete
-          contacts={normalizedList}
-          onSelectedContact={setSelectedContact}
-        />
-      )}
-      <Buttons />
-      <SlButton slot="footer" onClick={closeDialog} disabled={isLoading}>
-        Close
-      </SlButton>
-      <div className={"alertMessages"}>
-        <SlAlert variant={"success"} open={!!invitedUserId}>
-          <SlIcon slot={"icon"} name={"check2-circle"} />
-          <strong>{successMessage}</strong>
-        </SlAlert>
-        <SlAlert variant={"danger"} open={!!error}>
-          <SlIcon slot="icon" name="exclamation-octagon" />
-          <strong>{errMsg}</strong>
-        </SlAlert>
-        <SlAlert
-          variant={"warning"}
-          open={
-            showContacts && (!normalizedList || normalizedList.length === 0)
-          }
-        >
-          <SlIcon slot="icon" name="exclamation-triangle" />
-          <strong>You don't have any contacts yet</strong>
-          <br />
-          Send the invitation link to someone you know
-        </SlAlert>
-      </div>
-    </SlDialog>
+      <DialogTitle>Share the discussion</DialogTitle>
+      <DialogContent>
+        <p>Copy the link or share with your contacts</p>
+        {showContacts && normalizedList && normalizedList.length > 0 && (
+          <ContactsAutocomplete
+            contacts={normalizedList}
+            onSelectedContact={setSelectedContact}
+          />
+        )}
+        <div className={"alertMessages"}>
+          <Alert 
+            severity="success" 
+            icon={<CheckCircleIcon />}
+            sx={{ display: invitedUserId ? 'flex' : 'none', mb: 1 }}
+          >
+            <strong>{successMessage}</strong>
+          </Alert>
+          <Alert 
+            severity="error" 
+            icon={<ErrorIcon />}
+            sx={{ display: error ? 'flex' : 'none', mb: 1 }}
+          >
+            <strong>{errMsg}</strong>
+          </Alert>
+          <Alert 
+            severity="warning" 
+            icon={<WarningIcon />}
+            sx={{ 
+              display: showContacts && (!normalizedList || normalizedList.length === 0) ? 'flex' : 'none',
+              mb: 1 
+            }}
+          >
+            <div>
+              <strong>You don't have any contacts yet</strong>
+              <br />
+              Send the invitation link to someone you know
+            </div>
+          </Alert>
+        </div>
+      </DialogContent>
+      <DialogActions>
+        <Buttons />
+        <Button onClick={closeDialog} disabled={isLoading} sx={{ ml: 1 }}>
+          Close
+        </Button>
+      </DialogActions>
+    </Dialog>
   );
 }

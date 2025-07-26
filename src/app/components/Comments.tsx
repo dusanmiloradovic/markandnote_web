@@ -1,7 +1,7 @@
 import { Comment, SerializedTextFragment, ThreadInfoDisplay } from "../types";
 import { useGetCommentsQuery, useGetOneThreadQuery } from "../apis/threads";
-import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
-import SlSkeleton from "@shoelace-style/shoelace/dist/react/skeleton";
+import { Skeleton } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import { removeCurrentThread } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { sanitize } from "isomorphic-dompurify";
@@ -11,11 +11,11 @@ import hash from "object-hash";
 function CommentsSkeleton() {
   return (
     <div className="comments-skeleton-paragraphs">
-      <SlSkeleton effect={"sheen"} />
-      <SlSkeleton effect={"sheen"} />
-      <SlSkeleton effect={"sheen"} />
-      <SlSkeleton effect={"sheen"} />
-      <SlSkeleton effect={"sheen"} />
+      <Skeleton variant="text" animation="wave" height={30} sx={{ mb: 1 }} />
+      <Skeleton variant="text" animation="wave" height={30} sx={{ mb: 1 }} />
+      <Skeleton variant="text" animation="wave" height={30} sx={{ mb: 1 }} />
+      <Skeleton variant="text" animation="wave" height={30} sx={{ mb: 1 }} />
+      <Skeleton variant="text" animation="wave" height={30} sx={{ mb: 1 }} />
     </div>
   );
 }
@@ -68,7 +68,7 @@ export function Comments(threadInfo: ThreadInfoDisplay) {
         className="closeButton"
         onClick={() => dispatch(removeCurrentThread())}
       >
-        <SlIcon name={"x-lg"} />
+        <CloseIcon />
       </div>
       {isLoading || oneThreadLoading ? (
         <div className={"inner-visible-comments"}>

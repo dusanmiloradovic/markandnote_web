@@ -1,8 +1,7 @@
-import SlButton from "@shoelace-style/shoelace/dist/react/button";
-import SlInput from "@shoelace-style/shoelace/dist/react/input";
 import { useEffect, useState } from "react";
-import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
-import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
+import { Button, Alert, AlertTitle } from "@mui/material";
+import CheckCircleIcon from "@mui/icons-material/CheckCircle";
+import ErrorIcon from "@mui/icons-material/Error";
 import { passwordStrength } from "check-password-strength";
 import { useChangePasswordMutation } from "../apis/threads";
 
@@ -103,15 +102,22 @@ export default function PasswordChanger({
   return (
     <NonClosableDialog label="Change password" open={visible}>
       {isSuccess ? (
-        <SlAlert variant={"success"} open={isSuccess}>
-          <SlIcon slot="icon" name="check2-circle" />
+        <Alert 
+          severity="success" 
+          icon={<CheckCircleIcon />}
+          sx={{ display: isSuccess ? 'flex' : 'none' }}
+        >
           <strong>Password changed successfully</strong>
-        </SlAlert>
+        </Alert>
       ) : null}
-      <SlAlert variant={"danger"} open={!!errMsg}>
-        <SlIcon slot="icon" name="exclamation-octagon" />
-        <strong>{errMsg}</strong>
-      </SlAlert>
+      {errMsg && (
+        <Alert 
+          severity="error" 
+          icon={<ErrorIcon />}
+        >
+          <strong>{errMsg}</strong>
+        </Alert>
+      )}
       <br />
       <form onSubmit={handleSubmit}>
         <input
@@ -144,18 +150,22 @@ export default function PasswordChanger({
           }
         />
         <br />
-        <SlButton
-          slot="footer"
-          variant="primary"
-          type={"submit"}
+        <Button
+          variant="contained"
+          color="primary"
+          type="submit"
           disabled={changePasswordDisabled || isLoading}
-          style={{ marginRight: "5px" }}
+          sx={{ marginRight: "5px" }}
         >
           Change password
-        </SlButton>
-        <SlButton onClick={() => _onClose()} disabled={isLoading}>
+        </Button>
+        <Button 
+          variant="outlined"
+          onClick={() => _onClose()} 
+          disabled={isLoading}
+        >
           Close
-        </SlButton>
+        </Button>
       </form>
     </NonClosableDialog>
   );

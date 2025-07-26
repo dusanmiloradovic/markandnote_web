@@ -4,8 +4,7 @@ import SkeletonThreads from "./SkeletonThreads";
 import { ThreadDisplayItem } from "./ThreadDisplayItem";
 import { useOutletContext } from "react-router";
 import { useEffect } from "react";
-import SlCard from "@shoelace-style/shoelace/dist/react/card";
-import SlSpinner from "@shoelace-style/shoelace/dist/react/spinner";
+import { Card, CircularProgress } from "@mui/material";
 
 export default ({
   threads,
@@ -18,7 +17,7 @@ export default ({
   fetchNextPage,
 }: ThreadsDisplay) => {
   const { scrollPercentage } = useOutletContext<{ scrollPercentage: number }>();
-  console.log("Scroll percentage????????????????", scrollPercentage);
+  //console.log("Scroll percentage????????????????", scrollPercentage);
   const shouldFetchNext =
     scrollPercentage > 90 && hasNextPage && !isFetchingNextPage;
   useEffect(() => {
@@ -48,9 +47,12 @@ export default ({
           );
         })}
         {isFetchingNextPage && (
-          <SlCard className="card-overview">
-            <SlSpinner />
-          </SlCard>
+          <Card
+            className="card-overview"
+            sx={{ display: "flex", justifyContent: "center", padding: 2 }}
+          >
+            <CircularProgress />
+          </Card>
         )}
       </div>
       <InviteDialog />

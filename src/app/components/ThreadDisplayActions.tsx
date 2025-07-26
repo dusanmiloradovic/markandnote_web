@@ -1,7 +1,10 @@
-import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
-import SlTooltip from "@shoelace-style/shoelace/dist/react/tooltip";
-import SlButton from "@shoelace-style/shoelace/dist/react/button";
-import SlSpinner from "@shoelace-style/shoelace/dist/react/spinner";
+import { Tooltip, Button, CircularProgress } from "@mui/material";
+import DeleteIcon from "@mui/icons-material/Delete";
+import LaunchIcon from "@mui/icons-material/Launch";
+import ShareIcon from "@mui/icons-material/Share";
+import TextsmsIcon from "@mui/icons-material/Textsms";
+import CheckBoxIcon from "@mui/icons-material/CheckBox";
+import DisabledByDefaultIcon from "@mui/icons-material/DisabledByDefault";
 import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
 import { ChosenThread, ThreadInfoDisplayWithAccept } from "../types";
@@ -16,12 +19,7 @@ import {
   sendThreadDeletedToExtension,
 } from "../utils/extensionComunication";
 
-const DELETE = "trash";
-const VISIT = "box-arrow-up-right";
-const SHARE = "share";
-const COMMENTS = "journal-text";
-const ACCEPT = "check2-square";
-const REJECT = "x-square";
+// Using MUI icon components directly
 export default function ThreadDisplayActions({
   threadInfo,
 }: {
@@ -95,7 +93,7 @@ export default function ThreadDisplayActions({
   if (isLoading || removeThreadIsLoading || result.isLoading) {
     return (
       <div className={"threadDisplayAction"}>
-        <SlSpinner />
+        <CircularProgress />
       </div>
     );
   }
@@ -103,10 +101,10 @@ export default function ThreadDisplayActions({
     <div className={"threadDisplayAction"}>
       {threadInfo.showAccept ? (
         <>
-          <SlTooltip content={"Accept"}>
-            <SlButton
-              variant={"text"}
-              size={"large"}
+          <Tooltip title="Accept">
+            <Button
+              variant="text"
+              size="large"
               onClick={() =>
                 acceptOrReject({
                   invitedUser: threadInfo.invitedUser,
@@ -115,13 +113,13 @@ export default function ThreadDisplayActions({
                 })
               }
             >
-              <SlIcon name={ACCEPT} />
-            </SlButton>
-          </SlTooltip>
-          <SlTooltip content={"Decline"}>
-            <SlButton
-              variant={"text"}
-              size={"large"}
+              <CheckBoxIcon />
+            </Button>
+          </Tooltip>
+          <Tooltip title="Decline">
+            <Button
+              variant="text"
+              size="large"
               onClick={() =>
                 acceptOrReject({
                   invitedUser: threadInfo.invitedUser,
@@ -130,59 +128,59 @@ export default function ThreadDisplayActions({
                 })
               }
             >
-              <SlIcon name={REJECT} />
-            </SlButton>
-          </SlTooltip>
-          <SlTooltip content={"Visit the page"}>
-            <SlButton
-              variant={"text"}
-              size={"large"}
+              <DisabledByDefaultIcon />
+            </Button>
+          </Tooltip>
+          <Tooltip title="Visit the page">
+            <Button
+              variant="text"
+              size="large"
               onClick={() => clickTrigger()}
             >
-              <SlIcon name={VISIT} />
-            </SlButton>
-          </SlTooltip>
+              <LaunchIcon />
+            </Button>
+          </Tooltip>
         </>
       ) : (
         <>
-          <SlTooltip content={"Read the discussion"}>
-            <SlButton
-              variant={"text"}
-              size={"large"}
+          <Tooltip title="Read the discussion">
+            <Button
+              variant="text"
+              size="large"
               onClick={() => dispatch(setCurrentThread(threadInfo))}
             >
-              <SlIcon name={COMMENTS} />
-            </SlButton>
-          </SlTooltip>
+              <TextsmsIcon />
+            </Button>
+          </Tooltip>
           {(threadInfo.threadId.endsWith("_public") || threadInfo.isOwner) && (
-            <SlTooltip content={"Share discussion"}>
-              <SlButton
-                variant={"text"}
-                size={"large"}
+            <Tooltip title="Share discussion">
+              <Button
+                variant="text"
+                size="large"
                 onClick={() => dispatch(setThreadToShare(threadInfo))}
               >
-                <SlIcon name={SHARE} />
-              </SlButton>
-            </SlTooltip>
+                <ShareIcon />
+              </Button>
+            </Tooltip>
           )}
-          <SlTooltip content={"Visit the page"}>
-            <SlButton
-              variant={"text"}
-              size={"large"}
+          <Tooltip title="Visit the page">
+            <Button
+              variant="text"
+              size="large"
               onClick={() => clickTrigger()}
             >
-              <SlIcon name={VISIT} />
-            </SlButton>
-          </SlTooltip>
-          <SlTooltip content={"Stop following the discussion"}>
-            <SlButton
-              variant={"text"}
-              size={"large"}
+              <LaunchIcon />
+            </Button>
+          </Tooltip>
+          <Tooltip title="Stop following the discussion">
+            <Button
+              variant="text"
+              size="large"
               onClick={() => removeThread(threadInfo)}
             >
-              <SlIcon name={DELETE} />
-            </SlButton>
-          </SlTooltip>
+              <DeleteIcon />
+            </Button>
+          </Tooltip>
         </>
       )}
     </div>

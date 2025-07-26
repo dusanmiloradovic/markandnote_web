@@ -1,8 +1,8 @@
 import { useGetInviteForATemporaryUserQuery } from "../apis/threads";
 import { useParams } from "react-router";
 import ThreadDisplay from "../components/ThreadDisplay";
-import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
-import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
+import { Alert } from "@mui/material";
+import ErrorIcon from "@mui/icons-material/Error";
 
 export function Invite() {
   const { userId } = useParams();
@@ -31,12 +31,14 @@ export function Invite() {
         emptyText={"No invitation"}
       />
       {isError && (
-        <SlAlert variant="danger" open>
-          <SlIcon slot="icon" name="exclamation-octagon" />
+        <Alert 
+          severity="error"
+          icon={<ErrorIcon />}
+        >
           <strong>Your account has been deleted</strong>
           <br />
           We're very sorry to see you go!
-        </SlAlert>
+        </Alert>
       )}
     </>
   );

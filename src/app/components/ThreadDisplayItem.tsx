@@ -1,5 +1,5 @@
 import { ThreadInfoDisplayWithAccept } from "../types";
-import SlCard from "@shoelace-style/shoelace/dist/react/card";
+import { Card, CardMedia, CardContent, CardActions } from "@mui/material";
 import ThreadDisplayActions from "./ThreadDisplayActions";
 import { PropsWithChildren, useState } from "react";
 import penandpaper from "../../assets/penandpaper.jpg";
@@ -20,13 +20,17 @@ export function ThreadDisplayItemHolder(
   const [invalidImage, setInvalidImage] = useState(false);
   return (
     <>
-      <SlCard className="card-overview">
+      <Card className="card-overview">
         {invalidImage ? (
-          <img slot={"image"} src={penandpaper} alt={threadInfo.pageTitle} />
+          <CardMedia
+            component="img"
+            image={penandpaper}
+            alt={threadInfo.pageTitle}
+          />
         ) : (
-          <img
-            slot="image"
-            src={
+          <CardMedia
+            component="img"
+            image={
               threadInfo.thumbnailKey
                 ? thumbnailRoot + threadInfo.thumbnailKey
                 : penandpaper
@@ -38,20 +42,24 @@ export function ThreadDisplayItemHolder(
             alt={threadInfo.pageTitle}
           />
         )}
-        <div>
-          <small>{threadInfo.pageTitle}</small>
-        </div>
-        <strong>{threadInfo.threadName}</strong>
-        <small className="thread-start">
-          {new Date(threadInfo.actionDate).toLocaleDateString()}
-        </small>
-        {threadInfo.showAccept && (
-          <div className={"inviteText"}>
-            {threadInfo.inviterDisplayName} invited you
+        <CardContent>
+          <div>
+            <small>{threadInfo.pageTitle}</small>
           </div>
-        )}
-        <div slot="footer">{threadInfo.children}</div>
-      </SlCard>
+          <strong>{threadInfo.threadName}</strong>
+          <small className="thread-start">
+            {new Date(threadInfo.actionDate).toLocaleDateString()}
+          </small>
+          {threadInfo.showAccept && (
+            <div className={"inviteText"}>
+              {threadInfo.inviterDisplayName} invited you
+            </div>
+          )}
+        </CardContent>
+        <CardActions>
+          {threadInfo.children}
+        </CardActions>
+      </Card>
     </>
   );
 }

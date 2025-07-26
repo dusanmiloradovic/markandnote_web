@@ -1,6 +1,13 @@
-import SlButton from "@shoelace-style/shoelace/dist/react/button";
-import SlCard from "@shoelace-style/shoelace/dist/react/card";
-import SlSpinner from "@shoelace-style/shoelace/dist/react/spinner";
+import {
+  Button,
+  Card,
+  CardContent,
+  CardActions,
+  CircularProgress,
+  Alert,
+  Divider,
+} from "@mui/material";
+import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import {
   threadInfoApi,
   useChangeSubscriptionMutation,
@@ -11,9 +18,6 @@ import {
 import { useEffect, useState } from "react";
 import { SubscriptionInfo } from "../types";
 import { useNavigate, useSearchParams } from "react-router-dom";
-import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
-import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
-import SlDivider from "@shoelace-style/shoelace/dist/react/divider";
 import { useDispatch, useSelector } from "react-redux";
 import { RootState } from "../store";
 import PasswordChanger from "../components/PasswordChanger";
@@ -29,13 +33,7 @@ const css = `
   }
 
   .card-overview small {
-    color: var(--sl-color-neutral-500);
-  }
-
-  .card-overview [slot="footer"] {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+    color: rgba(0, 0, 0, 0.6);
   }
 `;
 
@@ -60,29 +58,33 @@ function SubscripitonInfoCard({
 }) {
   return (
     <>
-      <SlCard className="card-overview">
-        <strong>{planLabel}</strong>
-        <div className={"planWrapper"}>
-          {planDetails.map((line: string, key: number) => {
-            return (
-              <div key={key}>
-                <br />
-                {line}
-              </div>
-            );
-          })}
-        </div>
-        <div slot="footer">
-          <SlButton
-            variant="primary"
-            pill
+      <Card className="card-overview">
+        <CardContent>
+          <strong>{planLabel}</strong>
+          <div className={"planWrapper"}>
+            {planDetails.map((line: string, key: number) => {
+              return (
+                <div key={key}>
+                  <br />
+                  {line}
+                </div>
+              );
+            })}
+          </div>
+        </CardContent>
+        <CardActions sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+          <Button
+            variant="contained"
+            color="primary"
+            sx={{ borderRadius: '50px' }}
             onClick={startSubscriptionEvent}
-            loading={loading}
+            disabled={loading}
+            startIcon={loading ? <CircularProgress size={20} /> : null}
           >
             {buttonLabel ?? "Subscribe"}
-          </SlButton>
-        </div>
-      </SlCard>
+          </Button>
+        </CardActions>
+      </Card>
 
       <style>{css}</style>
     </>
@@ -136,8 +138,8 @@ function UpgradeSubscriptionCard({
   if (isSuccess) {
     return (
       <div>
-        <SlAlert>Subscription successfully updated</SlAlert>
-        <SlButton onClick={() => navigate("/")}>Close</SlButton>
+        <Alert severity="success">Subscription successfully updated</Alert>
+        <Button variant="contained" onClick={() => navigate("/")}>Close</Button>
       </div>
     );
   }
@@ -199,14 +201,14 @@ function UserSubscriptionDisplay({
           Valid until: {getSubscriptionExpiryDateString()}
         </div>
       )}
-      <SlButton onClick={signOut}>Sign Out</SlButton>
+      <Button variant="contained" onClick={signOut}>Sign Out</Button>
       {!isExternalUser(userInfo.user) ? (
-        <SlButton
+        <Button
           onClick={() => setChangePasswordDisplayed(true)}
-          variant={"text"}
+          variant="text"
         >
           Change Password
-        </SlButton>
+        </Button>
       ) : null}
       <PasswordChanger
         onClose={() => setChangePasswordDisplayed(false)}
@@ -285,9 +287,14 @@ function ChangeSubscriptionInfo() {
       <div className={"subscriptionTitleThin"}>
         Change the payment method or cancel the subscription
       </div>
-      <SlButton loading={isLoading} onClick={() => changeSubscription()}>
+      <Button 
+        variant="contained"
+        disabled={isLoading}
+        onClick={() => changeSubscription()}
+        startIcon={isLoading ? <CircularProgress size={20} /> : null}
+      >
         Change
-      </SlButton>
+      </Button>
     </div>
   );
 }
@@ -341,7 +348,7 @@ function ChangeSubscription(props: { subscriptionInfo: SubscriptionInfo }) {
           {props.subscriptionInfo.usertype === "tier1" ? (
             <>
               <UpgradeSubscriptionInfo userInfo={props.subscriptionInfo} />
-              <SlDivider />
+              <Divider />
             </>
           ) : null}
           {paid ? <ChangeSubscriptionInfo /> : <TrialSubscriptionInfo />}
@@ -381,8 +388,8 @@ export default function SubscriptionCheckout() {
     useGetSubscriptionInfoQuery();
   if (subsriptionInfoLoading) {
     return (
-      <div>
-        <SlSpinner />
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '20px' }}>
+        <CircularProgress />
       </div>
     );
   }
@@ -390,8 +397,8 @@ export default function SubscriptionCheckout() {
   if (!subscriptionInfo) {
     dispatch(threadInfoApi.util?.invalidateTags(["SubscriptionInfo"]));
     return (
-      <div>
-        <SlSpinner />
+      <div style={{ display: 'flex', justifyContent: 'center', padding: '20px' }}>
+        <CircularProgress />
       </div>
     );
   }
@@ -400,14 +407,18 @@ export default function SubscriptionCheckout() {
     <div>
       <div>
         {fromExtension ? null : (
-          <SlButton variant="text" size="large" onClick={() => navigate(-1)}>
-            <SlIcon slot="prefix" name="arrow-left"></SlIcon>
+          <Button 
+            variant="text" 
+            size="large" 
+            onClick={() => navigate(-1)}
+            startIcon={<ArrowBackIcon />}
+          >
             Go Back
-          </SlButton>
+          </Button>
         )}
       </div>
       <UserSubscriptionDisplay userInfo={subscriptionInfo} signOut={signOut} />
-      <SlDivider />
+      <Divider />
       <ChangeSubscription subscriptionInfo={subscriptionInfo} />
     </div>
   );

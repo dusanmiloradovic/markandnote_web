@@ -1,6 +1,5 @@
 import "./App.css";
-import "@shoelace-style/shoelace/dist/themes/light.css";
-import { setBasePath } from "@shoelace-style/shoelace/dist/utilities/base-path";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
 
 import { Amplify, Auth, Hub } from "aws-amplify";
 import { CognitoUserSession } from "amazon-cognito-identity-js";
@@ -21,9 +20,12 @@ import {
   sendLogoffToExtension,
 } from "./app/utils/extensionComunication";
 
-setBasePath(
-  "https://cdn.jsdelivr.net/npm/@shoelace-style/shoelace@2.0.0/dist/",
-);
+// Create a theme instance
+const theme = createTheme({
+  palette: {
+    mode: 'light',
+  },
+});
 
 const updatedAwsExports = {
   ...awsExports,
@@ -143,7 +145,11 @@ function App(props?: AmplifyProps) {
     console.log(`isPassedToWithAuthenticator was not provided`);
   }
 
-  return <AppHolder noExtension={noExtension} signOut={signOut} />;
+  return (
+    <ThemeProvider theme={theme}>
+      <AppHolder noExtension={noExtension} signOut={signOut} />
+    </ThemeProvider>
+  );
 }
 
 declare global {

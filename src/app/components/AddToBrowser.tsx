@@ -1,17 +1,8 @@
-import SlButton from "@shoelace-style/shoelace/dist/react/button";
+import { Button, Alert, Box } from "@mui/material";
 import { detect } from "detect-browser";
-import SlAlert from "@shoelace-style/shoelace/dist/react/alert";
-import SlIcon from "@shoelace-style/shoelace/dist/react/icon";
+import InfoIcon from "@mui/icons-material/Info";
+import WarningIcon from "@mui/icons-material/Warning";
 
-const css = `
-  .card-footer {
-    width:100%;
-    display:flex;
-    flex-direction: row;
-    justify-content: space-between;
-    align-items: center;
-  }
-`;
 
 export default function AddToBrowser() {
   if (/Android|iPhone/i.test(navigator.userAgent)) {
@@ -48,26 +39,39 @@ export default function AddToBrowser() {
   }
   if (!buttonName) {
     return (
-      <SlAlert variant="warning" open>
-        <SlIcon slot="icon" name="exclamation-triangle" />
+      <Alert 
+        severity="warning"
+        icon={<WarningIcon />}
+      >
         Mark and Note currently doesn't work on Safari yet, coming soon
-      </SlAlert>
+      </Alert>
     );
   }
   return (
     <>
-      <SlAlert variant="primary" open>
-        <SlIcon slot="icon" name="info-circle" />
-        <div className="card-footer">
+      <Alert 
+        severity="info" 
+        icon={<InfoIcon />}
+        action={
+          <Button 
+            variant="contained" 
+            color="primary" 
+            href={extensionUrl}
+          >
+            {buttonName && `Add to ${buttonName}`}
+          </Button>
+        }
+      >
+        <Box sx={{ 
+          display: 'flex',
+          flexDirection: 'row',
+          justifyContent: 'space-between',
+          alignItems: 'center',
+          width: '100%'
+        }}>
           <div>Note, discuss and share. Works on any website.</div>
-          <div>
-            <SlButton slot="footer" variant="primary" href={extensionUrl}>
-              {buttonName && `Add to ${buttonName}`}
-            </SlButton>
-          </div>
-        </div>
-      </SlAlert>
-      <style>{css}</style>
+        </Box>
+      </Alert>
     </>
   );
 }

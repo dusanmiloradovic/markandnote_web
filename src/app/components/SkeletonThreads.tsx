@@ -1,19 +1,14 @@
-import SlSkeleton from "@shoelace-style/shoelace/dist/react/skeleton";
+import { Skeleton } from "@mui/material";
 
 export default function SkeletonThreads() {
-  const css = `.areagridcontent sl-skeleton{
-    height: 300px;
-    --border-radius: 5;
-    }`;
   return (
     <>
       <div className="areagridcontent">
-        <SlSkeleton effect={"pulse"} />
-        <SlSkeleton effect={"pulse"} />
-        <SlSkeleton effect={"pulse"} />
-        <SlSkeleton effect={"pulse"} />
+        <Skeleton variant="rectangular" height={300} animation="pulse" sx={{ borderRadius: 1, margin: 1 }} />
+        <Skeleton variant="rectangular" height={300} animation="pulse" sx={{ borderRadius: 1, margin: 1 }} />
+        <Skeleton variant="rectangular" height={300} animation="pulse" sx={{ borderRadius: 1, margin: 1 }} />
+        <Skeleton variant="rectangular" height={300} animation="pulse" sx={{ borderRadius: 1, margin: 1 }} />
       </div>
-      <style>{css}</style>
     </>
   );
 }

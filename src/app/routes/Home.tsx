@@ -1,8 +1,7 @@
 import { useGetAllThreadsInfiniteQuery } from "../apis/threads";
 import ThreadDisplay from "../components/ThreadDisplay";
 import { ThreadInfoDisplay } from "../types";
-import SlInput from "@shoelace-style/shoelace/dist/react/input";
-import SlButton from "@shoelace-style/shoelace/dist/react/button";
+import { TextField, Button } from "@mui/material";
 import React, { useRef, useState } from "react";
 
 export default function Home() {
@@ -32,8 +31,8 @@ export default function Home() {
     <div>
       <form onSubmit={onFormSubmit}>
         <div style={{ display: "flex", marginBottom: "1rem" }}>
-          <SlInput name={"search"} style={{ flex: 1, marginRight: "0.5rem" }} />
-          <SlButton type="submit">Search</SlButton>
+          <TextField name="search" sx={{ flex: 1, marginRight: "0.5rem" }} />
+          <Button type="submit" variant="contained">Search</Button>
         </div>
       </form>
       <ThreadDisplay
