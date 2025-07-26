@@ -54,8 +54,8 @@ export const threadInfoApi = createApi({
         if (searchString) {
           result = await baseQuery(
             nextToken
-              ? `get-threads?nextToken=${nextToken}&searchString=${searchString}`
-              : `get-threads?searchString=${searchString}`,
+              ? `get-threads?nextToken=${nextToken}&search=${searchString}`
+              : `get-threads?search=${searchString}`,
           );
         } else {
           result = await baseQuery(
