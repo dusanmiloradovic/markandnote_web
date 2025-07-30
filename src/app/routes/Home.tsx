@@ -30,9 +30,17 @@ export default function Home() {
   return (
     <div>
       <form onSubmit={onFormSubmit}>
-        <div style={{ display: "flex", marginBottom: "1rem" }}>
+        <div
+          style={{
+            display: "flex",
+            marginBottom: "1rem",
+            marginTop: "1rem",
+          }}
+        >
           <TextField name="search" sx={{ flex: 1, marginRight: "0.5rem" }} />
-          <Button type="submit" variant="contained">Search</Button>
+          <Button type="submit" variant="contained">
+            Search
+          </Button>
         </div>
       </form>
       <ThreadDisplay

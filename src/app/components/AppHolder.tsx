@@ -33,9 +33,6 @@ export default function AppHolder({
           <img src={logoimg} />
         </div>
       </header>
-      <div className={"noExtension"}>
-        {noExtension && <AddToBrowser key={"addToBrowser"} />}
-      </div>
       {!isAccount ? (
         <div className="userInfo">
           <div className="profile">
