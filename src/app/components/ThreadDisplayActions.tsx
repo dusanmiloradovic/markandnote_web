@@ -47,7 +47,7 @@ export default function ThreadDisplayActions({
 
   useEffect(() => {
     if (isSuccess) {
-      const applicationRoot = `${process.env.REACT_APP_APPLICATION_ROOT}/`;
+      const applicationRoot = `${import.meta.env.VITE_APPLICATION_ROOT}/`;
       window.location.href = applicationRoot!;
     }
   }, [isSuccess]);

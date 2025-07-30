@@ -23,7 +23,7 @@ import {
 // Create a theme instance
 const theme = createTheme({
   palette: {
-    mode: 'light',
+    mode: "light",
   },
 });
 
@@ -40,11 +40,12 @@ type AmplifyProps = {
   user?: any;
 };
 
+const rootApi = import.meta.env.VITE_ROOT_API_URL;
 async function verifyUser() {
   // Instead of creating the Cognito callback in aws(very difficult), we call this after login to insert the user data if not already exist
   const currentSession = await Auth.currentSession();
   const accessToken = currentSession.getAccessToken()?.getJwtToken();
-  await fetch(`${process.env.REACT_APP_ROOT_API_URL}/verify-user`, {
+  await fetch(`${rootApi}/verify-user`, {
     credentials: "include",
     method: "POST",
     headers: new Headers({ authorization: `Bearer ${accessToken}` }),

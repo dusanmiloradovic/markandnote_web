@@ -23,8 +23,8 @@ import { RootState } from "../store";
 import PasswordChanger from "../components/PasswordChanger";
 
 const subscriptionPriceIds: Record<"tier1" | "tier2", string> = {
-  tier1: process.env.REACT_APP_PRODUCT_TIER1!,
-  tier2: process.env.REACT_APP_PRODUCT_TIER2!,
+  tier1: import.meta.env.VITE_PRODUCT_TIER1!,
+  tier2: import.meta.env.VITE_PRODUCT_TIER2!,
 };
 
 const css = `

@@ -13,7 +13,7 @@ import {
 } from "../types";
 import { Auth } from "aws-amplify";
 
-const rootApiURL = process.env.REACT_APP_ROOT_API_URL;
+const rootApiURL = import.meta.env.VITE_ROOT_API_URL;
 
 export const threadInfoApi = createApi({
   reducerPath: "threadInfoApi",

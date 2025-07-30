@@ -5,7 +5,7 @@ import { PropsWithChildren, useState } from "react";
 import penandpaper from "../../assets/penandpaper.jpg";
 
 export function ThreadDisplayItem(threadInfo: ThreadInfoDisplayWithAccept) {
-  const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
+  const thumbnailRoot = import.meta.env.VITE_THUMBNAILS_ROOT;
   return (
     <ThreadDisplayItemHolder {...threadInfo}>
       <ThreadDisplayActions threadInfo={threadInfo} />
@@ -16,7 +16,7 @@ export function ThreadDisplayItem(threadInfo: ThreadInfoDisplayWithAccept) {
 export function ThreadDisplayItemHolder(
   threadInfo: PropsWithChildren<ThreadInfoDisplayWithAccept>,
 ) {
-  const thumbnailRoot = process.env.REACT_APP_THUMBNAILS_ROOT;
+  const thumbnailRoot = import.meta.env.VITE_THUMBNAILS_ROOT;
   const [invalidImage, setInvalidImage] = useState(false);
   return (
     <>
