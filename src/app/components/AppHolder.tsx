@@ -6,6 +6,9 @@ import { Link } from "react-router-dom";
 import AddToBrowser from "./AddToBrowser";
 import logoimg from "../../assets/logo-no-background.svg";
 import { useState } from "react";
+import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
+import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
+import MultipleStopIcon from "@mui/icons-material/MultipleStop";
 
 export default function AppHolder({
   noExtension,
@@ -60,13 +63,28 @@ export default function AppHolder({
       {!isAccount ? (
         <nav className="nav">
           <div className={!isContacts && !isInvitations ? "menuSelected" : ""}>
-            <Link to="/">Discussions</Link>
+            <Link to="/">
+              <div style={{ display: "flex", alignItems: "center" }}>
+                <LibraryBooksIcon />
+                <span style={{ marginLeft: "10px" }}>Discussions</span>
+              </div>
+            </Link>
           </div>
           <div className={isInvitations ? "menuSelected" : ""}>
-            <Link to={"/invitations"}>Invitations</Link>
+            <Link to={"/invitations"}>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                <MultipleStopIcon />
+                <span style={{ marginLeft: "10px" }}>Invitations</span>
+              </div>
+            </Link>
           </div>
           <div className={isContacts ? "menuSelected" : ""}>
-            <Link to={"/invited-contacts"}>Stuff you shared</Link>
+            <Link to={"/invited-contacts"}>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                <PeopleAltIcon />
+                <span style={{ marginLeft: "10px" }}>Stuff you shared</span>
+              </div>
+            </Link>
           </div>
         </nav>
       ) : null}
