@@ -72,11 +72,13 @@ function SubscripitonInfoCard({
             })}
           </div>
         </CardContent>
-        <CardActions sx={{ justifyContent: 'space-between', alignItems: 'center' }}>
+        <CardActions
+          sx={{ justifyContent: "space-between", alignItems: "center" }}
+        >
           <Button
             variant="contained"
             color="primary"
-            sx={{ borderRadius: '50px' }}
+            sx={{ borderRadius: "50px" }}
             onClick={startSubscriptionEvent}
             disabled={loading}
             startIcon={loading ? <CircularProgress size={20} /> : null}
@@ -139,7 +141,9 @@ function UpgradeSubscriptionCard({
     return (
       <div>
         <Alert severity="success">Subscription successfully updated</Alert>
-        <Button variant="contained" onClick={() => navigate("/")}>Close</Button>
+        <Button variant="contained" onClick={() => navigate("/")}>
+          Close
+        </Button>
       </div>
     );
   }
@@ -191,22 +195,19 @@ function UserSubscriptionDisplay({
 
   return (
     <div>
-      <div className={"userName"}>User: {userInfo.displayName}</div>
-      <div className={"userEmail"}>Email: {userInfo.email}</div>
-      <div className={"userPlan"}>
-        Plan: {getTierDisplayName(userInfo.usertype)}
-      </div>
+      <div className={"userName"}>Hello, {userInfo.displayName}</div>
+      <div className={"userEmail"}>{userInfo.email}</div>
+      <div className={"userPlan"}>{getTierDisplayName(userInfo.usertype)}</div>
       {userInfo.tierExpiresOn && (
         <div className={"planValidUntil"}>
           Valid until: {getSubscriptionExpiryDateString()}
         </div>
       )}
-      <Button variant="contained" onClick={signOut}>Sign Out</Button>
+      <Button variant="contained" onClick={signOut}>
+        Sign Out
+      </Button>
       {!isExternalUser(userInfo.user) ? (
-        <Button
-          onClick={() => setChangePasswordDisplayed(true)}
-          variant="text"
-        >
+        <Button onClick={() => setChangePasswordDisplayed(true)} variant="text">
           Change Password
         </Button>
       ) : null}
@@ -287,7 +288,7 @@ function ChangeSubscriptionInfo() {
       <div className={"subscriptionTitleThin"}>
         Change the payment method or cancel the subscription
       </div>
-      <Button 
+      <Button
         variant="contained"
         disabled={isLoading}
         onClick={() => changeSubscription()}
@@ -358,7 +359,11 @@ function ChangeSubscription(props: { subscriptionInfo: SubscriptionInfo }) {
   );
 }
 
-export default function SubscriptionCheckout() {
+export default function SubscriptionCheckout({
+  noCloseButton,
+}: {
+  noCloseButton?: boolean;
+}) {
   const dispatch = useDispatch();
   const _signOut = useSelector((state: RootState) => {
     return state.threadInfo.signOutFunction;
@@ -388,7 +393,9 @@ export default function SubscriptionCheckout() {
     useGetSubscriptionInfoQuery();
   if (subsriptionInfoLoading) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '20px' }}>
+      <div
+        style={{ display: "flex", justifyContent: "center", padding: "20px" }}
+      >
         <CircularProgress />
       </div>
     );
@@ -397,7 +404,9 @@ export default function SubscriptionCheckout() {
   if (!subscriptionInfo) {
     dispatch(threadInfoApi.util?.invalidateTags(["SubscriptionInfo"]));
     return (
-      <div style={{ display: 'flex', justifyContent: 'center', padding: '20px' }}>
+      <div
+        style={{ display: "flex", justifyContent: "center", padding: "20px" }}
+      >
         <CircularProgress />
       </div>
     );
@@ -406,10 +415,10 @@ export default function SubscriptionCheckout() {
   return (
     <div>
       <div>
-        {fromExtension ? null : (
-          <Button 
-            variant="text" 
-            size="large" 
+        {fromExtension || noCloseButton ? null : (
+          <Button
+            variant="text"
+            size="large"
             onClick={() => navigate(-1)}
             startIcon={<ArrowBackIcon />}
           >
@@ -418,8 +427,8 @@ export default function SubscriptionCheckout() {
         )}
       </div>
       <UserSubscriptionDisplay userInfo={subscriptionInfo} signOut={signOut} />
-      <Divider />
-      <ChangeSubscription subscriptionInfo={subscriptionInfo} />
+      {/*<Divider />*/}
+      {/*<ChangeSubscription subscriptionInfo={subscriptionInfo} />*/}
     </div>
   );
 }

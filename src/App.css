@@ -382,3 +382,9 @@ a:hover {
 .subscriptionCards > * {
   margin-right: 2em;
 }
+.userName{
+  font-weight: 600;
+}
+.userPlan{
+  padding-bottom: 1em;
+}

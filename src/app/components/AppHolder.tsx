@@ -8,8 +8,7 @@ import { useState } from "react";
 import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import MultipleStopIcon from "@mui/icons-material/MultipleStop";
-import PersonIcon from "@mui/icons-material/Person";
-import { IconButton, Tooltip } from "@mui/material";
+import UserInfoButton from "./UserInfoButton";
 
 export default function AppHolder({
   noExtension,
@@ -40,17 +39,7 @@ export default function AppHolder({
       {!isAccount ? (
         <div className="userInfo">
           <div className="profile">
-            <Link to={"/subscribe"}>
-              <Tooltip title={"Your account"}>
-                <IconButton
-                  color={"primary"}
-                  aria-label={"your account"}
-                  size={"large"}
-                >
-                  <PersonIcon fontSize={"large"} />
-                </IconButton>
-              </Tooltip>
-            </Link>
+            <UserInfoButton />
           </div>
         </div>
       ) : null}
