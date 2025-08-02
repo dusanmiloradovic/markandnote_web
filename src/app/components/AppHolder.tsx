@@ -3,14 +3,13 @@ import { useSelector } from "react-redux";
 import { Comments } from "./Comments";
 import { Outlet, useMatch } from "react-router";
 import { Link } from "react-router-dom";
-import AddToBrowser from "./AddToBrowser";
 import logoimg from "../../assets/logo-no-background.svg";
 import { useState } from "react";
 import LibraryBooksIcon from "@mui/icons-material/LibraryBooks";
 import PeopleAltIcon from "@mui/icons-material/PeopleAlt";
 import MultipleStopIcon from "@mui/icons-material/MultipleStop";
 import PersonIcon from "@mui/icons-material/Person";
-import { IconButton } from "@mui/material";
+import { IconButton, Tooltip } from "@mui/material";
 
 export default function AppHolder({
   noExtension,
@@ -42,13 +41,15 @@ export default function AppHolder({
         <div className="userInfo">
           <div className="profile">
             <Link to={"/subscribe"}>
-              <IconButton
-                color={"primary"}
-                aria-label={"your account"}
-                size={"large"}
-              >
-                <PersonIcon fontSize={"large"} />
-              </IconButton>
+              <Tooltip title={"Your account"}>
+                <IconButton
+                  color={"primary"}
+                  aria-label={"your account"}
+                  size={"large"}
+                >
+                  <PersonIcon fontSize={"large"} />
+                </IconButton>
+              </Tooltip>
             </Link>
           </div>
         </div>
