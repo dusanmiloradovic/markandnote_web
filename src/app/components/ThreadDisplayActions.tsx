@@ -20,6 +20,7 @@ import {
   sendThreadDeletedToExtension,
 } from "../utils/extensionComunication";
 import TagPicker from "./TagPicker";
+import { generate } from "random-words";
 
 // Using MUI icon components directly
 export default function ThreadDisplayActions({
@@ -30,7 +31,9 @@ export default function ThreadDisplayActions({
   const dispatch = useDispatch();
   const [trigger, result] = useLazyGetOneThreadQuery();
   const [tagPickerDisplayed, setTagPickerDisplayed] = useState(false);
+  const [existingTags, setExistingTags] = useState<string[]>(["java", "ts"]); //TODO get from backend
 
+  const possible = generate(100) as string[];
   // const currentUser = useSelector(
   //   (state: RootState) => state.threadInfo.currentUserName
   // );
@@ -206,14 +209,23 @@ export default function ThreadDisplayActions({
         onClose={() => setTagPickerDisplayed(false)}
       >
         <TagPicker
-          fetchExistingTags={async function (input: string): Promise<string[]> {
-            return [];
+          fetchTags={async function (input: string): Promise<string[]> {
+            if (!input || input.trim().length === 0) {
+              return [];
+            }
+            return possible.filter((t) =>
+              t.toLowerCase().includes(input.toLowerCase()),
+            );
           }}
           onChosenTags={function (tags: string[]): void {
             console.log("Tags chosen", tags);
             setTagPickerDisplayed(false);
           }}
           close={() => setTagPickerDisplayed(false)}
+          existingTags={existingTags}
+          removeExistingTag={(tag) =>
+            setExistingTags(existingTags.filter((t) => t !== tag))
+          }
         />
       </Drawer>
     </>
