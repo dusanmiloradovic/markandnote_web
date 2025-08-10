@@ -18,7 +18,7 @@ interface TagPickerProps {
   removeExistingTag: (tag: string) => void;
 }
 
-const PROMOTE_TO_TAG_TIME = 3000;
+const PROMOTE_TO_TAG_TIME = 23000;
 const MAX_TAGS = 5;
 
 export default function TagPicker({
@@ -110,7 +110,14 @@ export default function TagPicker({
   }
 
   return (
-    <div style={{ display: "flex", flexWrap: "wrap", margin: "1rem" }}>
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        margin: "1rem",
+        flexDirection: "row",
+      }}
+    >
       <div style={{ flexDirection: "column", flex: 1 }}>
         {tags.size + existingTags.length <= MAX_TAGS ? null : (
           <Alert
@@ -153,7 +160,14 @@ export default function TagPicker({
         )}
       </div>
       {tags.size + existingTags.length > MAX_TAGS ? null : (
-        <div style={{ display: "flex", flexDirection: "row" }}>
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "row",
+            alignSelf: "flex-start",
+            paddingTop: "0.5rem",
+          }}
+        >
           <Button
             style={{ marginLeft: "1rem" }}
             variant={"contained"}
