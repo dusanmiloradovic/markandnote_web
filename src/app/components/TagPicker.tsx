@@ -18,7 +18,7 @@ interface TagPickerProps {
   removeExistingTag: (tag: string) => void;
 }
 
-const PROMOTE_TO_TAG_TIME = 23000;
+const PROMOTE_TO_TAG_TIME = 3000;
 const MAX_TAGS = 5;
 
 export default function TagPicker({
