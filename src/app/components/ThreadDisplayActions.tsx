@@ -1,9 +1,10 @@
-import { Tooltip, Button, CircularProgress } from "@mui/material";
+import { CircularProgress, Drawer, IconButton, Tooltip } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
 import LaunchIcon from "@mui/icons-material/Launch";
 import ShareIcon from "@mui/icons-material/Share";
 import TextsmsIcon from "@mui/icons-material/Textsms";
 import CheckBoxIcon from "@mui/icons-material/CheckBox";
+import TagIcon from "@mui/icons-material/Tag";
 import DisabledByDefaultIcon from "@mui/icons-material/DisabledByDefault";
 import { setCurrentThread, setThreadToShare } from "../slices/threadInfo";
 import { useDispatch } from "react-redux";
@@ -13,11 +14,12 @@ import {
   useLazyGetOneThreadQuery,
   useRemoveThreadMutation,
 } from "../apis/threads";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import {
   sendChosenThreadToExtension,
   sendThreadDeletedToExtension,
 } from "../utils/extensionComunication";
+import TagPicker from "./TagPicker";
 
 // Using MUI icon components directly
 export default function ThreadDisplayActions({
@@ -27,6 +29,7 @@ export default function ThreadDisplayActions({
 }) {
   const dispatch = useDispatch();
   const [trigger, result] = useLazyGetOneThreadQuery();
+  const [tagPickerDisplayed, setTagPickerDisplayed] = useState(false);
 
   // const currentUser = useSelector(
   //   (state: RootState) => state.threadInfo.currentUserName
@@ -98,83 +101,121 @@ export default function ThreadDisplayActions({
     );
   }
   return (
-    <div className={"threadDisplayAction"}>
-      {threadInfo.showAccept ? (
-        <>
-          <Tooltip title="Accept">
-            <Button
-              variant="text"
-              size="small"
-              onClick={() =>
-                acceptOrReject({
-                  invitedUser: threadInfo.invitedUser,
-                  threadId: threadInfo.threadId,
-                  accept: true,
-                })
-              }
-            >
-              <CheckBoxIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
-            </Button>
-          </Tooltip>
-          <Tooltip title="Decline">
-            <Button
-              variant="text"
-              size="small"
-              onClick={() =>
-                acceptOrReject({
-                  invitedUser: threadInfo.invitedUser,
-                  threadId: threadInfo.threadId,
-                  accept: false,
-                })
-              }
-            >
-              <DisabledByDefaultIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
-            </Button>
-          </Tooltip>
-          <Tooltip title="Visit the page">
-            <Button variant="text" size="small" onClick={() => clickTrigger()}>
-              <LaunchIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
-            </Button>
-          </Tooltip>
-        </>
-      ) : (
-        <>
-          <Tooltip title="Read the discussion">
-            <Button
-              variant="text"
-              size="small"
-              onClick={() => dispatch(setCurrentThread(threadInfo))}
-            >
-              <TextsmsIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
-            </Button>
-          </Tooltip>
-          {(threadInfo.threadId.endsWith("_public") || threadInfo.isOwner) && (
-            <Tooltip title="Share discussion">
-              <Button
-                variant="text"
+    <>
+      <div className={"threadDisplayAction"}>
+        {threadInfo.showAccept ? (
+          <>
+            <Tooltip title="Accept">
+              <IconButton
                 size="small"
-                onClick={() => dispatch(setThreadToShare(threadInfo))}
+                onClick={() =>
+                  acceptOrReject({
+                    invitedUser: threadInfo.invitedUser,
+                    threadId: threadInfo.threadId,
+                    accept: true,
+                  })
+                }
+                sx={{ color: "grey", "&:hover": { color: "inherit" } }}
               >
-                <ShareIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
-              </Button>
+                <CheckBoxIcon fontSize={"small"} />
+              </IconButton>
             </Tooltip>
-          )}
-          <Tooltip title="Visit the page">
-            <Button variant="text" size="small" onClick={() => clickTrigger()}>
-              <LaunchIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
-            </Button>
-          </Tooltip>
-          <Tooltip title="Stop following the discussion">
-            <Button
-              variant="text"
-              size="small"
-              onClick={() => removeThread(threadInfo)}
-            >
-              <DeleteIcon sx={{ color: 'grey', '&:hover': { color: 'inherit' } }} />
-            </Button>
-          </Tooltip>
-        </>
-      )}
-    </div>
+            <Tooltip title="Decline">
+              <IconButton
+                size="small"
+                onClick={() =>
+                  acceptOrReject({
+                    invitedUser: threadInfo.invitedUser,
+                    threadId: threadInfo.threadId,
+                    accept: false,
+                  })
+                }
+                sx={{ color: "grey", "&:hover": { color: "inherit" } }}
+              >
+                <DisabledByDefaultIcon fontSize={"small"} />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Visit the page">
+              <IconButton
+                size="small"
+                onClick={() => clickTrigger()}
+                sx={{ color: "grey", "&:hover": { color: "inherit" } }}
+              >
+                <LaunchIcon fontSize={"small"} />
+              </IconButton>
+            </Tooltip>
+          </>
+        ) : (
+          <>
+            <Tooltip title="Read the discussion">
+              <IconButton
+                size="small"
+                onClick={() => dispatch(setCurrentThread(threadInfo))}
+                sx={{ color: "grey", "&:hover": { color: "inherit" } }}
+              >
+                <TextsmsIcon fontSize={"small"} />
+              </IconButton>
+            </Tooltip>
+            {(threadInfo.threadId.endsWith("_public") ||
+              threadInfo.isOwner) && (
+              <Tooltip title="Share discussion">
+                <IconButton
+                  size="small"
+                  onClick={() => dispatch(setThreadToShare(threadInfo))}
+                >
+                  <ShareIcon
+                    fontSize={"small"}
+                    sx={{ color: "grey", "&:hover": { color: "inherit" } }}
+                  />
+                </IconButton>
+              </Tooltip>
+            )}
+            <Tooltip title="Visit the page">
+              <IconButton size="small" onClick={() => clickTrigger()}>
+                <LaunchIcon
+                  fontSize={"small"}
+                  sx={{ color: "grey", "&:hover": { color: "inherit" } }}
+                />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Add tags">
+              <IconButton
+                size="small"
+                onClick={() => setTagPickerDisplayed(true)}
+              >
+                <TagIcon
+                  fontSize={"small"}
+                  sx={{ color: "grey", "&:hover": { color: "inherit" } }}
+                />
+              </IconButton>
+            </Tooltip>
+            <Tooltip title="Stop following the discussion">
+              <IconButton size="small" onClick={() => removeThread(threadInfo)}>
+                <DeleteIcon
+                  fontSize={"small"}
+                  sx={{ color: "grey", "&:hover": { color: "inherit" } }}
+                />
+              </IconButton>
+            </Tooltip>
+          </>
+        )}
+      </div>
+      <Drawer
+        open={tagPickerDisplayed}
+        anchor={"bottom"}
+        onClose={() => setTagPickerDisplayed(false)}
+      >
+        <TagPicker
+          fetchExistingTags={async function (input: string): Promise<string[]> {
+            return [];
+          }}
+          onChosenTags={function (tags: string[]): void {
+            console.log("Tags chosen", tags);
+            setTagPickerDisplayed(false);
+          }}
+          close={() => setTagPickerDisplayed(false)}
+        />
+      </Drawer>
+    </>
   );
 }
