@@ -15,6 +15,11 @@ import { Auth } from "aws-amplify";
 
 const rootApiURL = import.meta.env.VITE_ROOT_API_URL;
 
+export interface AddTagsRequest {
+  threadId: string;
+  tags: string[];
+}
+
 export const threadInfoApi = createApi({
   reducerPath: "threadInfoApi",
   tagTypes: [
@@ -161,6 +166,14 @@ export const threadInfoApi = createApi({
       }),
       invalidatesTags: ["SubscriptionInfo"],
     }),
+    addTags: builder.mutation<void, AddTagsRequest>({
+      query: ({ threadId, tags }: AddTagsRequest) => ({
+        url: `add-tags?threadId=${threadId}`,
+        method: "POST",
+        body: tags,
+      }),
+      invalidatesTags: ["SubscriptionInfo"],
+    }),
   }),
 });
 
@@ -182,4 +195,5 @@ export const {
   useUpgradeSubscriptionMutation,
   useChangePasswordMutation,
   useGetAllThreadsInfiniteQuery,
+  useAddTagsMutation,
 } = threadInfoApi;

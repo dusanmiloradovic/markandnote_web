@@ -13,6 +13,7 @@ import {
   useAcceptOrRejectInvitationMutation,
   useLazyGetOneThreadQuery,
   useRemoveThreadMutation,
+  useAddTagsMutation,
 } from "../apis/threads";
 import { useEffect, useState } from "react";
 import {
@@ -32,6 +33,10 @@ export default function ThreadDisplayActions({
   const [trigger, result] = useLazyGetOneThreadQuery();
   const [tagPickerDisplayed, setTagPickerDisplayed] = useState(false);
   const [existingTags, setExistingTags] = useState<string[]>(["java", "ts"]); //TODO get from backend
+  const [
+    addTags,
+    { isLoading: addTagsIsLoading, isSuccess: addTagsIsSuccess },
+  ] = useAddTagsMutation();
 
   const possible = generate(100) as string[];
   // const currentUser = useSelector(
@@ -217,8 +222,9 @@ export default function ThreadDisplayActions({
               t.toLowerCase().includes(input.toLowerCase()),
             );
           }}
-          onChosenTags={function (tags: string[]): void {
-            console.log("Tags chosen", tags);
+          onChosenTags={(tags: string[]) => {
+            console.log("On chosen tags", threadInfo.threadId);
+            addTags({ threadId: threadInfo.threadId, tags });
             setTagPickerDisplayed(false);
           }}
           close={() => setTagPickerDisplayed(false)}
@@ -226,6 +232,7 @@ export default function ThreadDisplayActions({
           removeExistingTag={(tag) =>
             setExistingTags(existingTags.filter((t) => t !== tag))
           }
+          tagsUploading={addTagsIsLoading}
         />
       </Drawer>
     </>

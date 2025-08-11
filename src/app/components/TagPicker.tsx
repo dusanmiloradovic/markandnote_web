@@ -16,6 +16,7 @@ interface TagPickerProps {
   close: () => void;
   existingTags: string[]; // already chosen tags
   removeExistingTag: (tag: string) => void;
+  tagsUploading: boolean;
 }
 
 const PROMOTE_TO_TAG_TIME = 3000;
@@ -27,6 +28,7 @@ export default function TagPicker({
   close,
   existingTags,
   removeExistingTag,
+  tagsUploading,
 }: TagPickerProps) {
   const [tags, setTags] = useState<Set<string>>(new Set<string>());
   const inputRef = useRef<HTMLInputElement>(null);
@@ -174,6 +176,7 @@ export default function TagPicker({
             onClick={() => {
               onChosenTags([...tags]);
             }}
+            disabled={tagsUploading}
           >
             Add
           </Button>
