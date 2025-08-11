@@ -14,6 +14,7 @@ import {
   useLazyGetOneThreadQuery,
   useRemoveThreadMutation,
   useAddTagsMutation,
+  useGetSubscriptionInfoQuery,
 } from "../apis/threads";
 import { useEffect, useState } from "react";
 import {
@@ -37,8 +38,9 @@ export default function ThreadDisplayActions({
     addTags,
     { isLoading: addTagsIsLoading, isSuccess: addTagsIsSuccess },
   ] = useAddTagsMutation();
+  const { data: userInfo } = useGetSubscriptionInfoQuery();
 
-  const possible = generate(100) as string[];
+  const possible = userInfo?.tags ?? [];
   // const currentUser = useSelector(
   //   (state: RootState) => state.threadInfo.currentUserName
   // );

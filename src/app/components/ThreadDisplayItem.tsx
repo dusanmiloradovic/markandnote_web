@@ -5,7 +5,6 @@ import { PropsWithChildren, useState } from "react";
 import penandpaper from "../../assets/penandpaper.jpg";
 
 export function ThreadDisplayItem(threadInfo: ThreadInfoDisplayWithAccept) {
-  const thumbnailRoot = import.meta.env.VITE_THUMBNAILS_ROOT;
   return (
     <ThreadDisplayItemHolder {...threadInfo}>
       <ThreadDisplayActions threadInfo={threadInfo} />
@@ -20,7 +19,10 @@ export function ThreadDisplayItemHolder(
   const [invalidImage, setInvalidImage] = useState(false);
   return (
     <>
-      <Card className="card-overview" sx={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+      <Card
+        className="card-overview"
+        sx={{ display: "flex", flexDirection: "column", height: "100%" }}
+      >
         {invalidImage ? (
           <CardMedia
             component="img"
@@ -56,9 +58,7 @@ export function ThreadDisplayItemHolder(
             </div>
           )}
         </CardContent>
-        <CardActions>
-          {threadInfo.children}
-        </CardActions>
+        <CardActions>{threadInfo.children}</CardActions>
       </Card>
     </>
   );

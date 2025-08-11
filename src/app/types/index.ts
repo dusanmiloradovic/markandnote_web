@@ -151,6 +151,7 @@ export interface SubscriptionInfo {
   payedUserStatusExpiredOn?: number;
   lastPayedDate?: number;
   nextPayedDate?: number;
+  tags?: string[];
 }
 
 export type UserInfo = {
