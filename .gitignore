@@ -58,3 +58,8 @@ amplifytools.xcconfig
 !.env.example
 !.env.sample
 !.env.template
+
+# Other secret files — keep local only, never commit
+google-secrets.txt
+*secret*.txt
+*secrets*.json
